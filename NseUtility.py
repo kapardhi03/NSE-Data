@@ -385,6 +385,62 @@ class NseUtils:
         # Return the full 52 Week High/Low list of all stocks
         return df
 
+    def get_agms(self, from_date_str: str, to_date_str: str):
+        """
+        Fetch corporate actions for subject=AGM for the given date range (dd-mm-YYYY).
+        Returns a pandas DataFrame.
+        """
+        try:
+            url = "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=29-08-2025&to_date=29-11-2025&subject=AGM"
+            ref_url = "https://www.nseindia.com/companies-listing/corporate-filings-actions"
+            ref = requests.get(ref_url, headers=self.headers)
+            url = (
+                f"https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date={from_date_str}&to_date={to_date_str}&subject=AGM"
+            )
+            data = self.session.get(url, headers=self.headers, cookies=ref.cookies.get_dict()).json()
+            return data
+        except Exception as e:
+            print("Error fetching AGM corporate actions:", e)
+            return None
+        
+    def get_dividends(self, from_date_str: str, to_date_str: str):
+        """
+        Fetch corporate actions for subject=Dividend for the given date range (dd-mm-YYYY).
+        Returns a pandas DataFrame.
+        """
+        try:
+            url = "https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=29-08-2025&to_date=29-11-2025&subject=AGM"
+            ref_url = "https://www.nseindia.com/companies-listing/corporate-filings-actions"
+            ref = requests.get(ref_url, headers=self.headers)
+            url = (
+                f"https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date={from_date_str}&to_date={to_date_str}&subject=Dividend"
+            )
+            data = self.session.get(url, headers=self.headers, cookies=ref.cookies.get_dict()).json()
+            return data
+        except Exception as e:
+            print("Error fetching Dividend corporate actions:", e)
+            return None
+
+    def get_agms(self, from_date_str: str, to_date_str: str):
+        """
+        Fetch corporate actions for subject=AGM for the given date range (dd-mm-YYYY).
+        Returns a pandas DataFrame.
+        """
+        try:
+            ref_url = "https://www.nseindia.com/companies-listing/corporate-filings-actions"
+            ref = requests.get(ref_url, headers=self.headers)
+            url = (
+                "https://www.nseindia.com/api/corporates-corporateActions"
+                f"?index=equities&from_date={from_date_str}&to_date={to_date_str}&subject=AGM"
+            )
+            response = self.session.get(url, headers=self.headers, cookies=ref.cookies.get_dict())
+            df = pd.DataFrame(response.json())
+            return df
+        except Exception as e:
+            print("Error fetching AGM corporate actions:", e)
+            return None
+
+
     def fno_bhav_copy(self, trade_date: str = ""):
         """
         Get the NSE FNO bhav copy data as per the traded date

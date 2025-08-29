@@ -1,7 +1,7 @@
 import NseUtility
 import pandas as pd
 from pprint import pprint
-
+import json
 #Create a NSE instance of NSEUtility
 nse = NseUtility.NseUtils()
 
@@ -62,7 +62,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # print(nse.is_nse_trading_holiday())
 # print(nse.is_nse_trading_holiday('26-JAN-2025'))
 #-----------------------------  coorporate fillings  ---------------------------#
-pprint(nse.get_corporate_filings())
+# pprint(nse.get_corporate_filings())
 #-----------------------------  Equity Info  ---------------------------#
 # pprint(nse.equity_info('INFY'))
 
@@ -139,3 +139,39 @@ pprint(nse.get_corporate_filings())
 # print(nse.get_upcoming_results_calendar())
 #----------------------------        Get List of ETFs    --------------------------#
 # print(nse.get_etf_list())
+
+
+#----------------------------        Dividends and AGM's    --------------------------#
+
+import json
+from pprint import pprint
+
+with open("market_caps_large.json", "r") as f:
+    market_caps_large = json.load(f)
+
+large_caps = set(market_caps_large)
+
+# Fetch
+div_df = nse.get_dividends("29-08-2025", "29-11-2025")
+agm_df = nse.get_agms("29-08-2025", "29-11-2025") 
+
+dividend_syms = set()
+dividend_rows = []
+
+for row in div_df:
+    sym = row.get("symbol")
+    if sym in large_caps:
+        dividend_syms.add(sym)
+        dividend_rows.append(row)
+
+print("Dividends in Large Cap:")
+for sym in sorted(dividend_syms):
+    pprint(sym)
+
+print("-*-"*50)
+print("AGMs in Large Cap that ALSO have dividends:")
+
+for row in agm_df:
+    sym = row.get("symbol")
+    if sym in dividend_syms:
+        pprint(sym)

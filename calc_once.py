@@ -104,6 +104,12 @@ MARKET_CAP_CANDIDATES = get_market_caps(CANDIDATES, max_workers=12)
 # print("Large Caps (sample):", list(MARKET_CAP_LARGE.items()))
 # print("Candidate Caps (sample):", list(MARKET_CAP_CANDIDATES.items()))
 
+def build_large_and_candidate_caches(refresh: bool = False) -> Tuple[Dict[str, float], Set[str], Dict[str, float], Set[str]]:
+    mcap_large, large_set = build_cache(LARGE_CAPS, "market_caps_large.json", refresh=refresh)
+    mcap_cands, cand_set = build_cache(CANDIDATES, "market_caps_candidates.json", refresh=refresh)
+    return mcap_large, large_set, mcap_cands, cand_set
+
+
 import json
 with open("market_caps_large.json","w") as f:
     json.dump(MARKET_CAP_LARGE, f, indent=2)
