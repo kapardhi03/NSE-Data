@@ -6,7 +6,6 @@ openpyxl
 
 # Performance optimizations
 streamlit-autorefresh
-st-cache-busting
 
 # Optional: For better error handling
 retry
