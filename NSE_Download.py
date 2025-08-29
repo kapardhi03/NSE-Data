@@ -2,6 +2,7 @@ import NseUtility
 import pandas as pd
 from pprint import pprint
 import json
+from datetime import datetime
 #Create a NSE instance of NSEUtility
 nse = NseUtility.NseUtils()
 
@@ -66,6 +67,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 #-----------------------------  Equity Info  ---------------------------#
 # pprint(nse.equity_info('INFY'))
 
+
 # pprint(nse.get_eps('INFY'))
 #-----------------------------  Sector Info  ---------------------------#
 # pprint(nse.get_Sector('INFY'))
@@ -81,7 +83,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # pprint(nse.get_market_cap('INFY'))
 # pprint(nse.get_category('ANANDRATHI'))
 #----------------------  PE Ratio -------------------#
-# pprint(nse.get_pe('INFY'))
+# pprint(nse.get_stock_pe('INFY'))
 #-----------------------------  Options Data ---------------------------#
 # In case of indices, use the indices=True parameter
 # print(nse.get_option_chain('INFY').head())
@@ -143,35 +145,40 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 
 #----------------------------        Dividends and AGM's    --------------------------#
 
-import json
-from pprint import pprint
+# import json
+# from pprint import pprint
 
-with open("market_caps_large.json", "r") as f:
-    market_caps_large = json.load(f)
+# with open("market_caps_large.json", "r") as f:
+#     market_caps_large = json.load(f)
 
-large_caps = set(market_caps_large)
+# large_caps = set(market_caps_large)
 
-# Fetch
-div_df = nse.get_dividends("29-08-2025", "29-11-2025")
-agm_df = nse.get_agms("29-08-2025", "29-11-2025") 
+# # Fetch
+# div_df = nse.get_dividends("29-08-2025", "29-11-2025")
+# agm_df = nse.get_agms("29-08-2025", "29-11-2025") 
 
-dividend_syms = set()
-dividend_rows = []
+# dividend_syms = set()
+# dividend_rows = []
 
-for row in div_df:
-    sym = row.get("symbol")
-    if sym in large_caps:
-        dividend_syms.add(sym)
-        dividend_rows.append(row)
+# for row in div_df:
+#     sym = row.get("symbol")
+#     if sym in large_caps:
+#         dividend_syms.add(sym)
+#         dividend_rows.append(row)
 
-print("Dividends in Large Cap:")
-for sym in sorted(dividend_syms):
-    pprint(sym)
+# print("Dividends in Large Cap:")
+# for sym in sorted(dividend_syms):
+#     pprint(sym)
 
-print("-*-"*50)
-print("AGMs in Large Cap that ALSO have dividends:")
+# print("-*-"*50)
+# print("AGMs in Large Cap that ALSO have dividends:")
 
-for row in agm_df:
-    sym = row.get("symbol")
-    if sym in dividend_syms:
-        pprint(sym)
+# for row in agm_df:
+#     sym = row.get("symbol")
+#     if sym in dividend_syms:
+#         pprint(sym)
+
+
+
+data = nse.get_Promotors_Pledge('INFY')
+pprint(data)

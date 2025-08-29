@@ -213,6 +213,7 @@ class NseUtils:
             "VWAP": data['priceInfo']['vwap'],
             "UpperCircuit": data['priceInfo']['upperCP'],
             "LowerCircuit": data['priceInfo']['lowerCP'],
+            "data": data,
         }
     
     def get_market_cap(self, symbol):
@@ -264,7 +265,7 @@ class NseUtils:
         """
         data = self.equity_info(symbol)
         sector = data['industryInfo']['sector']
-        return f"{symbol}'s sector: {sector}"
+        return sector
     
     def get_eps(self, symbol, pat):
         """
@@ -300,7 +301,52 @@ class NseUtils:
         else:
             print(f"Error {response.status_code}: {response.text}")
             return None
+        
+    def get_Promotors_Pledge(self, symbol):
+        """
+        Fetch promoter encumbrance (pledge) details from NSE corp-info.
+        Returns list[dict] (raw rows) or None if unavailable.
+        """
+        try:
+            # Encode like your other methods
+            symbol = symbol.replace(' ', '%20').replace('&', '%26')
 
+            # Prime cookies via UI page (similar to price_info)
+            ref_url = 'https://www.nseindia.com/get-quotes/equity?symbol=' + symbol
+            ref = requests.get(ref_url, headers=self.headers)
+            # Actual API
+            url = f'https://www.nseindia.com/api/corp-info?symbol={symbol}&corpType=promoterenc&market=equities'
+            resp = requests.get(url, headers=self.headers, cookies=ref.cookies.get_dict(), timeout=20)
+            data = resp.json()
+            return data[0]['per2']
+
+
+        except Exception:
+            return None
+    def get_Promotors_and_Public(self, symbol):
+        """
+        Fetch promoter encumbrance (pledge) details from NSE corp-info.
+        Returns list[dict] (raw rows) or None if unavailable.
+        """
+        try:
+            symbol = symbol.replace(' ', '%20').replace('&', '%26')
+            ref_url = 'https://www.nseindia.com/get-quotes/equity?symbol=' + symbol
+            ref = requests.get(ref_url, headers=self.headers)
+            url = f"https://www.nseindia.com/api/corp-info?symbol={symbol}&corpType=shp&market=equities"
+            resp = requests.get(url, headers=self.headers, cookies=ref.cookies.get_dict(), timeout=20)
+            data = resp.json()
+            latest_date = max(data.keys(), key=lambda d: datetime.strptime(d, "%d-%b-%Y"))
+            latest_records = data[latest_date]
+
+            flat = {list(item.keys())[0]: list(item.values())[0] for item in latest_records}
+
+            result = {
+                "Promoter & Promoter Group": flat.get("Promoter & Promoter Group", "").strip(),
+                "Public": flat.get("Public", "").strip()
+            }
+            return {"Promotor":result['Promoter & Promoter Group'], "Public": result['Public']}
+        except Exception:
+            return None
 
     def futures_data(self, symbol, indices=False):
         """

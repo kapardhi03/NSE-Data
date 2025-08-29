@@ -18,7 +18,7 @@ def _client() -> NseUtils:
     return _tls.nse
 
 # ------------------ Symbol loaders ------------------
-def load_symbol_sets() -> Tuple[List[str], List[str]]:
+def load_symbol_sets():
     """
     Load symbol sets for large caps and candidates.
     If caches exist (market_caps_*.json), derive keys; else fall back to JSON lists or hardcoded lists.
@@ -58,7 +58,7 @@ def load_symbol_sets() -> Tuple[List[str], List[str]]:
 
     return list(dict.fromkeys(large)), list(dict.fromkeys(cand))
 
-def load_mcap_cache(cache_path: str) -> Optional[Dict[str, float]]:
+def load_mcap_cache(cache_path: str):
     try:
         with open(cache_path, "r") as f:
             data = json.load(f)
@@ -67,7 +67,7 @@ def load_mcap_cache(cache_path: str) -> Optional[Dict[str, float]]:
         return None
 
 # ------------------ Fetch helpers ------------------
-def _pe_slab(pe: Optional[float]) -> Optional[str]:
+def _pe_slab(pe: Optional[float]) :
     try:
         if pe is None: return None
         if pe < 10: return "0-10"
@@ -80,7 +80,7 @@ def _pe_slab(pe: Optional[float]) -> Optional[str]:
     except Exception:
         return None
 
-def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None, max_workers: int = 12, timeout_per: float = 10.0, force_refresh: bool = False) -> pd.DataFrame:
+def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None, max_workers: int = 12, timeout_per: float = 10.0, force_refresh: bool = False) :
     """
     Fetch per-symbol data in parallel and return a DataFrame with columns:
     Symbol, Name, MarketCap, CMP, PE, Sector, PE Slab
@@ -90,25 +90,28 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
         return pd.DataFrame(columns=["Symbol","Name","MarketCap","CMP","PE","Sector","PE Slab"])
 
     def _work(sym: str):
+        w = NseUtils()
         try:
+            equity_infodata = w.equity_info(sym)
             # Market Cap
             mcap = None
             if mcap_cache and not force_refresh:
                 mcap = mcap_cache.get(sym)
 
             if mcap is None:
-                mcap = _client().get_market_cap(sym)
+                mcap = equity_infodata["tradeData"]["marketDeptOrderBook"]["tradeInfo"]["totalMarketCap"]
 
             # Price & PE
             info = _client().price_info(sym) or {}
             cmp = None
             pe_val = None
             try:
-                cmp = info.get("priceInfo", {}).get("lastPrice")
+                # cmp = info.get("priceInfo", {}).get("lastPrice")
+                cmp = info['data']['priceInfo']['lastPrice']
             except Exception:
                 pass
             try:
-                pe_val = info.get("metadata", {}).get("pdSectorPe")
+                pe_val = equity_infodata['metadata']['pdSectorPe']
             except Exception:
                 pe_val = None
             if pe_val is None:
@@ -130,7 +133,47 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 sector = _client().get_Sector(sym)
             except Exception:
                 pass
-
+            
+            _52wh = None
+            _52wl = None
+            try:
+                res = w.get_52week_high_low(sym)
+                _52wh = res['52 Week High']
+                _52wl = res['52 Week Low']
+            except Exception:
+                pass
+            
+            VWAP = None
+            try:
+                VWAP = equity_infodata['priceInfo']['vwap']
+            except Exception:
+                pass
+            
+            totalTradedVolume = None
+            try:
+                totalTradedVolume = equity_infodata['tradeData']['marketDeptOrderBook']['tradeInfo']['totalTradedVolume']
+            except Exception:
+                pass
+            pChange = None
+            try:
+                pChange = equity_infodata["priceInfo"]["pChange"]
+            except Exception:
+                pass
+            
+            prom_per, public_per = None, None
+            prompub = w.get_Promotors_and_Public(sym)
+            try:
+                prom_per = prompub["Promotor"]
+                public_per = prompub["Public"]
+            except Exception:
+                pass
+            
+            promps = w.get_Promotors_Pledge(sym)
+            prom_pledge = None
+            try:
+                prom_pledge = promps
+            except Exception:
+                pass
             return {
                 "Symbol": sym,
                 "Name": name,
@@ -139,6 +182,14 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "PE": pe_val,
                 "Sector": sector,
                 "PE Slab": _pe_slab(float(pe_val)) if isinstance(pe_val, (int, float)) else None,
+                "52WH": _52wh,
+                "52WL": _52wl,
+                "VWAP": VWAP,
+                "TradeVolume": totalTradedVolume,
+                "Change%": pChange,
+                "Public Holding %": public_per,
+                "Promotor Holding %": prom_per,
+                "Promotor Pledge %": prom_pledge,
             }
         except Exception:
             return {
@@ -149,6 +200,14 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "PE": None,
                 "Sector": None,
                 "PE Slab": None,
+                "52WH": None,
+                "52WL": None,
+                "VWAP": None,
+                "TradeVolume": None,
+                "Change%": None,
+                "Public Holding %": None,
+                "Promotor Holding %": None,
+                "Promotor Pledge %": None,
             }
 
     rows = []
@@ -167,21 +226,29 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                     "PE": None,
                     "Sector": None,
                     "PE Slab": None,
+                    "52WH": None,
+                    "52WL": None,
+                    "VWAP": None,
+                    "TradeVolume": None,
+                    "Change%": None,
+                    "Public Holding %": None,
+                    "Promotor Holding %": None,
+                    "Promotor Pledge %": None
                 })
 
     return pd.DataFrame(rows)
 
 # ------------------ Corp actions from TODAY (IST) ------------------
-def _date_str(dt) -> str:
+def _date_str(dt):
     return dt.strftime("%d-%m-%Y")
 
-def _today_ist_str() -> str:
+def _today_ist_str():
     return _date_str(datetime.now(IST))
 
-def _end_date_ist_str(days_ahead: int) -> str:
+def _end_date_ist_str(days_ahead: int):
     return _date_str(datetime.now(IST) + timedelta(days=days_ahead))
 
-def fetch_dividends_from_today(days_ahead: int = 90) -> List[Dict]:
+def fetch_dividends_from_today(days_ahead: int = 90):
     start = _today_ist_str()
     end = _end_date_ist_str(days_ahead)
     data = _client().get_dividends(start, end)
@@ -189,7 +256,7 @@ def fetch_dividends_from_today(days_ahead: int = 90) -> List[Dict]:
         return data.to_dict(orient="records")
     return list(data or [])
 
-def fetch_agms_from_today(days_ahead: int = 90) -> List[Dict]:
+def fetch_agms_from_today(days_ahead: int = 90):
     start = _today_ist_str()
     end = _end_date_ist_str(days_ahead)
     data = _client().get_agms(start, end)
