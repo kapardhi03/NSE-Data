@@ -93,7 +93,7 @@ with tabs[0]:
         view = view.sort_values(["Name"], ascending=True, na_position="last")
 
     # --- Column order (no PEG) ---
-    ordered_cols = ["Symbol", "Name", "MarketCap", "CMP", "PE", "Sector"]
+    ordered_cols = ["Symbol", "Name", "MarketCap", "CMP", "PE", "Sector", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "Public Holding %", "Promotor Holding %", "Promotor Pledge %"]
     # Keep PE Slab at the end so you can sort it in the UI too
     show_pe_slab = True
     if show_pe_slab and "PE Slab" in view.columns:
@@ -127,7 +127,7 @@ with tabs[0]:
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
 
-    st.caption("Columns shown: Symbol, Name, MarketCap, CMP, PE, Sector (+ PE Slab for sorting).")
+    st.caption("Columns shown: Symbol, Name, MarketCap, CMP, PE, Sector (+ PE Slab for sorting)., 52WH, 52WL, VWAP, TradeVolume(Lakhs), Change%, Public Holding %, Promotor Holding %, Promotor Pledge %")
 
 # ============== TAB 2: Dividends (Large Caps, from today) ==============
 with tabs[1]:
