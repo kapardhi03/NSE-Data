@@ -1,4 +1,3 @@
-
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -16,6 +15,42 @@ def _client() -> NseUtils:
     if not hasattr(_tls, "nse"):
         _tls.nse = NseUtils()
     return _tls.nse
+
+# ------------------ Helper functions ------------------
+def safe_float(value, default=None):
+    """Safely convert value to float, return default if conversion fails"""
+    if value is None:
+        return default
+    try:
+        if isinstance(value, str):
+            value = value.strip()
+            if value in ['', 'N/A', 'None', 'nan', '-', 'null']:
+                return default
+        return float(value)
+    except (ValueError, TypeError):
+        return default
+
+def safe_int(value, default=None):
+    """Safely convert value to int, return default if conversion fails"""
+    if value is None:
+        return default
+    try:
+        if isinstance(value, str):
+            value = value.strip()
+            if value in ['', 'N/A', 'None', 'nan', '-', 'null']:
+                return default
+        return int(float(value))  # Convert via float first to handle strings like "123.0"
+    except (ValueError, TypeError):
+        return default
+
+def safe_str(value, default=""):
+    """Safely convert value to string"""
+    if value is None:
+        return default
+    try:
+        return str(value).strip()
+    except:
+        return default
 
 # ------------------ Symbol loaders ------------------
 def load_symbol_sets():
@@ -69,7 +104,9 @@ def load_mcap_cache(cache_path: str):
 # ------------------ Fetch helpers ------------------
 def _pe_slab(pe: Optional[float]) :
     try:
-        if pe is None: return None
+        if pe is None or pd.isna(pe): 
+            return None
+        pe = float(pe)
         if pe < 10: return "0-10"
         if pe < 20: return "10-20"
         if pe < 30: return "20-30"
@@ -77,7 +114,7 @@ def _pe_slab(pe: Optional[float]) :
         if pe < 50: return "40-50"
         if pe < 100: return "50-100"
         return "100+"
-    except Exception:
+    except (ValueError, TypeError):
         return None
 
 def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None, max_workers: int = 12, timeout_per: float = 10.0, force_refresh: bool = False) :
@@ -93,95 +130,116 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
         w = NseUtils()
         try:
             equity_infodata = w.equity_info(sym)
-            # Market Cap
+            
+            # Market Cap - with safe conversion
             mcap = None
             if mcap_cache and not force_refresh:
                 mcap = mcap_cache.get(sym)
 
             if mcap is None:
-                mcap = equity_infodata["tradeData"]["marketDeptOrderBook"]["tradeInfo"]["totalMarketCap"]
+                try:
+                    mcap = safe_float(equity_infodata["tradeData"]["marketDeptOrderBook"]["tradeInfo"]["totalMarketCap"])
+                except Exception:
+                    pass
 
-            # Price & PE
+            # Price & PE with safe conversion
             info = _client().price_info(sym) or {}
             cmp = None
             pe_val = None
+            
             try:
-                # cmp = info.get("priceInfo", {}).get("lastPrice")
-                cmp = info['data']['priceInfo']['lastPrice']
+                cmp = safe_float(info['data']['priceInfo']['lastPrice'])
             except Exception:
                 pass
+                
             try:
-                pe_val = equity_infodata['metadata']['pdSectorPe']
+                pe_val = safe_float(equity_infodata['metadata']['pdSectorPe'])
             except Exception:
                 pe_val = None
+                
             if pe_val is None:
                 try:
-                    pe_val = _client().get_pe(sym)
-                    if isinstance(pe_val, dict):
-                        pe_val = pe_val.get("pe")
+                    pe_result = _client().get_pe(sym)
+                    if isinstance(pe_result, dict):
+                        pe_val = safe_float(pe_result.get("pe"))
+                    else:
+                        pe_val = safe_float(pe_result)
                 except Exception:
                     pe_val = None
 
-            # Name & Sector
-            name = (
-                (info.get("info", {}) or {}).get("companyName")
-                or (info.get("metadata", {}) or {}).get("companyName")
-                or sym
+            # Name & Sector with safe conversion
+            name = safe_str(
+                (info.get("info", {}) or {}).get("companyName") or
+                (info.get("metadata", {}) or {}).get("companyName") or
+                sym
             )
+            
             sector = None
             try:
-                sector = _client().get_Sector(sym)
+                sector = safe_str(_client().get_Sector(sym))
+                if sector in ['', 'None', 'nan']:
+                    sector = None
             except Exception:
                 pass
             
+            # 52 week high/low with safe conversion
             _52wh = None
             _52wl = None
             try:
                 res = w.get_52week_high_low(sym)
-                _52wh = res['52 Week High']
-                _52wl = res['52 Week Low']
+                _52wh = safe_float(res['52 Week High'])
+                _52wl = safe_float(res['52 Week Low'])
             except Exception:
                 pass
             
+            # VWAP with safe conversion
             VWAP = None
             try:
-                VWAP = equity_infodata['priceInfo']['vwap']
+                VWAP = safe_float(equity_infodata['priceInfo']['vwap'])
             except Exception:
                 pass
             
+            # Total traded volume with safe conversion
             totalTradedVolume = None
             try:
-                totalTradedVolume = equity_infodata['tradeData']['marketDeptOrderBook']['tradeInfo']['totalTradedVolume']
+                totalTradedVolume = safe_float(equity_infodata['tradeData']['marketDeptOrderBook']['tradeInfo']['totalTradedVolume'])
             except Exception:
                 pass
+                
+            # Percentage change with safe conversion
             pChange = None
             try:
-                pChange = equity_infodata["priceInfo"]["pChange"]
+                pChange = safe_float(equity_infodata["priceInfo"]["pChange"])
             except Exception:
                 pass
             
+            # Promoter and public holdings with safe conversion
             prom_per, public_per = None, None
-            prompub = w.get_Promotors_and_Public(sym)
             try:
-                prom_per = prompub["Promotor"]
-                public_per = prompub["Public"]
+                prompub = w.get_Promotors_and_Public(sym)
+                if prompub:
+                    prom_per = safe_float(prompub.get("Promotor", "").replace('%', ''))
+                    public_per = safe_float(prompub.get("Public", "").replace('%', ''))
             except Exception:
                 pass
             
-            promps = w.get_Promotors_Pledge(sym)
+            # Promoter pledge with safe conversion
             prom_pledge = None
             try:
-                prom_pledge = promps
+                promps = w.get_Promotors_Pledge(sym)
+                if promps is not None:
+                    prom_pledge = safe_float(str(promps).replace('%', ''))
             except Exception:
                 pass
+            
             return {
-                "Symbol": sym,
+                "Symbol": safe_str(sym),
                 "Name": name,
                 "MarketCap": mcap,
                 "CMP": cmp,
                 "PE": pe_val,
                 "Sector": sector,
-                "PE Slab": _pe_slab(float(pe_val)) if isinstance(pe_val, (int, float)) else None,
+                "PE Slab": _pe_slab(pe_val),
                 "52WH": _52wh,
                 "52WL": _52wl,
                 "VWAP": VWAP,
@@ -191,10 +249,11 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "Promotor Holding %": prom_per,
                 "Promotor Pledge %": prom_pledge,
             }
-        except Exception:
+        except Exception as e:
+            print(f"Error processing {sym}: {e}")
             return {
-                "Symbol": sym,
-                "Name": sym,
+                "Symbol": safe_str(sym),
+                "Name": safe_str(sym),
                 "MarketCap": None,
                 "CMP": None,
                 "PE": None,
@@ -216,11 +275,12 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
         for fut in as_completed(futs):
             try:
                 rows.append(fut.result(timeout=timeout_per))
-            except Exception:
+            except Exception as e:
                 sym = futs[fut]
+                print(f"Timeout/Error for {sym}: {e}")
                 rows.append({
-                    "Symbol": sym,
-                    "Name": sym,
+                    "Symbol": safe_str(sym),
+                    "Name": safe_str(sym),
                     "MarketCap": None,
                     "CMP": None,
                     "PE": None,
