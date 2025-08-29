@@ -3,7 +3,3 @@ streamlit
 pandas
 requests
 openpyxl
-
-
-# Optional: For better error handling
-retry
