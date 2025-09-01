@@ -231,6 +231,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                     prom_pledge = safe_float(str(promps).replace('%', ''))
             except Exception:
                 pass
+
             
             return {
                 "Symbol": safe_str(sym),
@@ -293,7 +294,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                     "Change%": None,
                     "Public Holding %": None,
                     "Promotor Holding %": None,
-                    "Promotor Pledge %": None
+                    "Promotor Pledge %": None,
                 })
 
     return pd.DataFrame(rows)

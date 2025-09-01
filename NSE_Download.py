@@ -180,5 +180,12 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 
 
 
-data = nse.get_Promotors_Pledge('INFY')
-pprint(data)
+# data = nse.get_Promotors_Pledge('INFY')
+# pprint(data)
+
+
+
+response = nse.get_derivative()
+
+for val in response:
+    pprint(val['symbol'])
