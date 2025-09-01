@@ -18,6 +18,7 @@ import pandas as pd
 from datetime import datetime, timedelta
 from io import StringIO, BytesIO
 import zipfile
+import json
 
 class NseUtils:
     equity_market_list = ['NIFTY 50', 'NIFTY NEXT 50', 'NIFTY MIDCAP 50', 'NIFTY MIDCAP 100',
@@ -54,7 +55,14 @@ class NseUtils:
         self.session = requests.Session()
         self.session.get("http://nseindia.com", headers=self.headers)
         self.cookies = self.session.cookies.get_dict()
+        self.large_caps = self.get_large_caps()
 
+    def get_large_caps(self):
+        with open("market_caps_large.json") as f:
+            largecap_dict = json.load(f)
+            largecap_symbols = set(largecap_dict.keys())
+        return largecap_symbols
+    
     def pre_market_info(self, category='All'):
         pre_market_xref = {"NIFTY 50": "NIFTY", "Nifty Bank": "BANKNIFTY", "Emerge": "SME", "Securities in F&O": "FO",
                            "Others": "OTHERS", "All": "ALL"}
@@ -485,8 +493,36 @@ class NseUtils:
         except Exception as e:
             print("Error fetching AGM corporate actions:", e)
             return None
+        
+    
+    def get_derivative(self):
+        try:
+            # Step 1: Warm up session by visiting the HTML page
+            ref_url = "https://www.nseindia.com/market-data/oi-spurts"
+            self.session.get(ref_url, headers=self.headers, timeout=10)
 
+            # Step 2: Call the actual API (JSON endpoint)
+            api_url = "https://www.nseindia.com/api/live-analysis-oi-spurts-contracts"
+            response = self.session.get(api_url, headers=self.headers, timeout=10)
 
+            if response.status_code == 200:
+                try:
+                    response = response.json()
+                    rise_in_oi = response["data"][2]["Rise-in-OI-Rise"]
+                    filtered_data = [entry for entry in rise_in_oi if entry["symbol"] in self.large_caps]
+
+                    return filtered_data
+                except ValueError:
+                    print("Still got non-JSON. Preview:\n", response.text[:500])
+                    return None
+            else:
+                print("Error: Status", response.status_code)
+                return None
+
+        except Exception as e:
+            print("Error fetching Derivatives:", e)
+            return None
+        
     def fno_bhav_copy(self, trade_date: str = ""):
         """
         Get the NSE FNO bhav copy data as per the traded date

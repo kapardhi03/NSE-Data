@@ -105,6 +105,20 @@ def cached_fetch_agms(days_ahead: int = 90):
         st.error("Failed to fetch AGM data.")
         return []
 
+@st.cache_data(ttl=300, show_spinner=False)  # cache for 5 minutes
+def cached_fetch_rise_in_oi():
+    """Fetch Rise-in-OI-in-Price data in backend"""
+    from NseUtility import NseUtils  # local import so frontend doesn’t rerun heavy code
+    try:
+        w = NseUtils()
+        data = w.get_derivative()
+        if data:
+            return [val.get("symbol") for val in data if isinstance(val, dict)]
+        return []
+    except Exception as e:
+        logger.error(f"Error fetching Rise in OI: {e}")
+        return []
+
 # Initialize session state
 if 'last_refresh' not in st.session_state:
     st.session_state.last_refresh = None
@@ -125,7 +139,7 @@ with col3:
     st.info(f"🕒 {current_time}")
 
 # Tabs
-tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs"])
+tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Long Buildup"])
 
 # ============== TAB 1: Stocks ==============
 with tabs[0]:
@@ -413,6 +427,53 @@ with tabs[2]:
             )
     else:
         st.info("📊 No AGMs found for companies with upcoming dividends.")
+
+# ============== TAB 4: Rise in OI ==============
+with tabs[3]:
+    st.subheader("📈 Rise in OI with Price")
+
+    # Controls
+    col1, col2 = st.columns([1, 3])
+    with col1:
+        refresh_oi = st.button("🔄 Refresh OI Data", type="primary", key="refresh_oi")
+    with col2:
+        auto_refresh_oi = st.checkbox("🔄 Auto-refresh (5min)", value=False, key="auto_refresh_oi")
+
+    # Determine if we need to fetch
+    need_fetch_oi = (
+        refresh_oi or
+        "df_oi" not in st.session_state or
+        (auto_refresh_oi and (
+            st.session_state.get("last_refresh_oi") is None or 
+            (datetime.now() - st.session_state["last_refresh_oi"]).seconds > 300
+        ))
+    )
+
+    if need_fetch_oi:
+        with st.spinner("📡 Fetching Rise in OI data..."):
+            rise_in_oi_in_price = cached_fetch_rise_in_oi()
+            st.session_state["df_oi"] = pd.DataFrame({"Symbols": rise_in_oi_in_price})
+            # st.session_state["last_refresh_oi"] = datetime.now()
+    else:
+        rise_in_oi_in_price = st.session_state["df_oi"]["Symbols"].tolist()
+
+    # Display results
+    df_oi = st.session_state.get("df_oi", pd.DataFrame())
+    if not df_oi.empty:
+        st.metric("📊 Total Symbols", len(df_oi))
+        st.dataframe(df_oi, use_container_width=True, hide_index=True)
+
+        # Download button
+        csv_bytes = df_oi.to_csv(index=False).encode("utf-8")
+        st.download_button(
+            "📥 Download OI Data (CSV)",
+            data=csv_bytes,
+            file_name=f"rise_in_oi_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+            mime="text/csv",
+        )
+    else:
+        st.info("📊 No Rise-in-OI data found at this time.")
+
 
 # Footer
 st.markdown("---")
