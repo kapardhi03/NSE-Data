@@ -103,7 +103,11 @@ def cached_fetch_rise_in_oi():
     try:
         w = get_nse_client()
         data = w.get_derivative()
-        return [val.get("symbol") for val in (data or []) if isinstance(val, dict)]
+        symbols = [val.get("symbol") for val in (data or []) if isinstance(val, dict)]
+        # Deduplicate while preserving order
+        unique_symbols = list(dict.fromkeys(symbols))
+        return unique_symbols
+
     except Exception as e:
         logger.error(f"Error fetching Rise in OI: {e}")
         return []
@@ -345,7 +349,7 @@ with tabs[1]:
         st.metric("📋 Total Events", len(divs_large))
 
     if sym_set:
-        st.code(", ".join(sym_set), language="text")
+        # st.code(", ".join(sym_set), language="text")
         
         # Table
         df_div = pd.DataFrame(divs_large)
