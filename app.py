@@ -34,38 +34,30 @@ st.set_page_config(
     }
 )
 
-# Custom CSS for better performance and UI
+# Custom CSS
 st.markdown("""
 <style>
-    .stProgress .st-bo {
-        background-color: #00ff00;
-    }
+    .stProgress .st-bo { background-color: #00ff00; }
     .metric-container {
         background-color: #f0f2f6;
         padding: 1rem;
         border-radius: 10px;
         margin: 0.5rem 0;
     }
-    .stSelectbox > div > div > select {
-        background-color: #ffffff;
-    }
 </style>
 """, unsafe_allow_html=True)
 
-# Cache functions for better performance
-@st.cache_data(ttl=300, show_spinner=False)  # 5 minutes cache
+# Cache + Resource functions
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_load_symbol_sets():
-    """Cache symbol sets for 5 minutes"""
     try:
         return load_symbol_sets()
     except Exception as e:
         logger.error(f"Error loading symbol sets: {e}")
-        st.error("Failed to load symbol sets. Please refresh the page.")
         return [], []
 
 @st.cache_data(ttl=300, show_spinner=False)
 def cached_load_mcap_cache(cache_path: str):
-    """Cache market cap data for 5 minutes"""
     try:
         if os.path.exists(cache_path):
             return load_mcap_cache(cache_path)
@@ -74,72 +66,69 @@ def cached_load_mcap_cache(cache_path: str):
         logger.error(f"Error loading market cap cache: {e}")
         return None
 
-@st.cache_data(ttl=120, show_spinner=False)  # 2 minutes cache for live data
+@st.cache_data(ttl=120, show_spinner=False)
 def cached_fetch_rows(symbols, mcap_cache=None, max_workers=8, force_refresh=False):
-    """Cache stock data for 2 minutes"""
     try:
         return fetch_rows(symbols, mcap_cache=mcap_cache, max_workers=max_workers, 
                          timeout_per=8.0, force_refresh=force_refresh)
     except Exception as e:
         logger.error(f"Error fetching rows: {e}")
-        st.error(f"Failed to fetch stock data: {str(e)}")
         return pd.DataFrame()
 
-@st.cache_data(ttl=600, show_spinner=False)  # 10 minutes cache
+@st.cache_data(ttl=600, show_spinner=False)
 def cached_fetch_dividends(days_ahead: int = 90):
-    """Cache dividend data for 10 minutes"""
     try:
         return fetch_dividends_from_today(days_ahead=days_ahead)
     except Exception as e:
         logger.error(f"Error fetching dividends: {e}")
-        st.error("Failed to fetch dividend data.")
         return []
 
-@st.cache_data(ttl=600, show_spinner=False)  # 10 minutes cache
+@st.cache_data(ttl=600, show_spinner=False)
 def cached_fetch_agms(days_ahead: int = 90):
-    """Cache AGM data for 10 minutes"""
     try:
         return fetch_agms_from_today(days_ahead=days_ahead)
     except Exception as e:
         logger.error(f"Error fetching AGMs: {e}")
-        st.error("Failed to fetch AGM data.")
         return []
 
-@st.cache_data(ttl=300, show_spinner=False)  # cache for 5 minutes
+# NSE client resource
+@st.cache_resource
+def get_nse_client():
+    from NseUtility import NseUtils
+    return NseUtils()
+
+@st.cache_data(ttl=300, show_spinner=False)
 def cached_fetch_rise_in_oi():
-    """Fetch Rise-in-OI-in-Price data in backend"""
-    from NseUtility import NseUtils  # local import so frontend doesn’t rerun heavy code
+    """Fetch Rise-in-OI-in-Price data"""
     try:
-        w = NseUtils()
+        w = get_nse_client()
         data = w.get_derivative()
-        if data:
-            return [val.get("symbol") for val in data if isinstance(val, dict)]
-        return []
+        return [val.get("symbol") for val in (data or []) if isinstance(val, dict)]
     except Exception as e:
         logger.error(f"Error fetching Rise in OI: {e}")
         return []
 
-# Initialize session state
+# Init session state
 if 'last_refresh' not in st.session_state:
     st.session_state.last_refresh = None
 if 'last_dataset' not in st.session_state:
     st.session_state.last_dataset = None
 
 # Main app
-st.title(" NSE — Large Caps & Candidates")
+st.title("NSE — Large Caps & Candidates")
 st.caption("Real-time NSE stock analysis • Optimized for team use")
 
-# Add status indicator
+# Status bar
 col1, col2, col3 = st.columns([2, 1, 1])
 with col2:
     if st.session_state.last_refresh:
         st.success(f"✅ Last updated: {st.session_state.last_refresh}")
 with col3:
-    current_time = datetime.now(IST).strftime("%H:%M:%S IST")
-    st.info(f"🕒 {current_time}")
+    st.info(f"🕒 {datetime.now(IST).strftime('%H:%M:%S IST')}")
 
 # Tabs
 tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Long Buildup"])
+
 
 # ============== TAB 1: Stocks ==============
 with tabs[0]:
@@ -432,14 +421,12 @@ with tabs[2]:
 with tabs[3]:
     st.subheader("📈 Rise in OI with Price")
 
-    # Controls
     col1, col2 = st.columns([1, 3])
     with col1:
         refresh_oi = st.button("🔄 Refresh OI Data", type="primary", key="refresh_oi")
     with col2:
         auto_refresh_oi = st.checkbox("🔄 Auto-refresh (5min)", value=False, key="auto_refresh_oi")
 
-    # Determine if we need to fetch
     need_fetch_oi = (
         refresh_oi or
         "df_oi" not in st.session_state or
@@ -450,20 +437,19 @@ with tabs[3]:
     )
 
     if need_fetch_oi:
+        if refresh_oi:
+            cached_fetch_rise_in_oi.clear()  # force backend refresh
         with st.spinner("📡 Fetching Rise in OI data..."):
             rise_in_oi_in_price = cached_fetch_rise_in_oi()
             st.session_state["df_oi"] = pd.DataFrame({"Symbols": rise_in_oi_in_price})
-            # st.session_state["last_refresh_oi"] = datetime.now()
+            st.session_state["last_refresh_oi"] = datetime.now()
     else:
         rise_in_oi_in_price = st.session_state["df_oi"]["Symbols"].tolist()
 
-    # Display results
     df_oi = st.session_state.get("df_oi", pd.DataFrame())
     if not df_oi.empty:
         st.metric("📊 Total Symbols", len(df_oi))
         st.dataframe(df_oi, use_container_width=True, hide_index=True)
-
-        # Download button
         csv_bytes = df_oi.to_csv(index=False).encode("utf-8")
         st.download_button(
             "📥 Download OI Data (CSV)",
@@ -473,6 +459,8 @@ with tabs[3]:
         )
     else:
         st.info("📊 No Rise-in-OI data found at this time.")
+
+
 
 
 # Footer
