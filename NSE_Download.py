@@ -66,9 +66,6 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # pprint(nse.get_corporate_filings())
 #-----------------------------  Equity Info  ---------------------------#
 # pprint(nse.equity_info('INFY'))
-
-
-# pprint(nse.get_eps('INFY'))
 #-----------------------------  Sector Info  ---------------------------#
 # pprint(nse.get_Sector('INFY'))
 #-----------------------------  Price Info   ---------------------------#
@@ -185,7 +182,9 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 
 
 
-response = nse.get_derivative()
+# response = nse.get_derivative()
 
-for val in response:
-    pprint(val['symbol'])
+# for val in response:
+#     pprint(val['symbol'])
+
+

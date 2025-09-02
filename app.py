@@ -255,7 +255,7 @@ with tabs[0]:
     with fcol2:
         chosen_slab = st.selectbox("PE Slab Filter", slab_options, index=0)
     with fcol3:
-        sort_options = ["Name", "Market Cap", "PE", "Change%"]
+        sort_options = ["Name", "Grahams", "Market Cap", "PE", "Change%"]
         sort_by = st.selectbox("📊 Sort By", sort_options, index=0)
 
     # Apply filters
@@ -275,12 +275,17 @@ with tabs[0]:
         view = view.sort_values(["PE"], ascending=[ascending], na_position="last")
     elif sort_by == "Change%":
         view = view.sort_values(["Change%"], ascending=[ascending], na_position="last")
+    elif sort_by == "Grahams":
+        view = view.dropna(subset=["Graham's Value", "CMP"]).copy()
+        view["Margin"] = view["Graham's Value"] - view["CMP"]
+        view = view[view["Margin"] >= 0]
+        view = view.sort_values(["Margin"], ascending=[ascending], na_position="last")
     else:
         view = view.sort_values(["Name"], ascending=[ascending], na_position="last")
 
     # Column selection for display
     display_cols = [
-        "Symbol", "Name", "MarketCap", "CMP", "PE", "PE Slab",
+        "Symbol", "Name", "MarketCap", "CMP", "eps", "TTM", "Graham's Value", "PE", "PE Slab",
         "52WH", "52WL", "VWAP", "TradeVolume", "Change%",
         "Public Holding %", "Promotor Holding %", "Promotor Pledge %", "Sector"
     ]

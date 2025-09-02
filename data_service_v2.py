@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import pandas as pd
 from NseUtility import NseUtils
+from Screener.ScreenerUtility import ScreenerUtils
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -14,7 +15,13 @@ _tls = threading.local()
 def _client() -> NseUtils:
     if not hasattr(_tls, "nse"):
         _tls.nse = NseUtils()
+        _tls.src = ScreenerUtils()
     return _tls.nse
+
+def _screener() -> ScreenerUtils:
+    if not hasattr(_tls, "src"):
+        _tls.src = ScreenerUtils()
+    return _tls.src
 
 # ------------------ Helper functions ------------------
 def safe_float(value, default=None):
@@ -197,6 +204,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             try:
                 VWAP = safe_float(equity_infodata['priceInfo']['vwap'])
             except Exception:
+                print(f"failed at fetching VWAP")
                 pass
             
             # Total traded volume with safe conversion
@@ -204,6 +212,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             try:
                 totalTradedVolume = safe_float(equity_infodata['tradeData']['marketDeptOrderBook']['tradeInfo']['totalTradedVolume'])
             except Exception:
+                print(f"failed at fetching totalTradedVolume")
                 pass
                 
             # Percentage change with safe conversion
@@ -211,6 +220,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             try:
                 pChange = safe_float(equity_infodata["priceInfo"]["pChange"])
             except Exception:
+                print(f"failed at fetching pChange")
                 pass
             
             # Promoter and public holdings with safe conversion
@@ -221,6 +231,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                     prom_per = safe_float(prompub.get("Promotor", "").replace('%', ''))
                     public_per = safe_float(prompub.get("Public", "").replace('%', ''))
             except Exception:
+                print(f"failed at fetching prom_per")
                 pass
             
             # Promoter pledge with safe conversion
@@ -230,8 +241,24 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 if promps is not None:
                     prom_pledge = safe_float(str(promps).replace('%', ''))
             except Exception:
+                print(f"failed at fetching prom pledge")
                 pass
 
+            eps, growth_ttm = None, None
+            try:
+                eps = _screener().get_latest_eps(sym)
+                growth_ttm = _screener().get_ttm_profit_growth(sym)
+                # growth_ttm = safe_float(growth_ttm)
+            except Exception:
+                print(f"failed at fetching eps, grwth")
+                pass
+
+            grahams_value = None
+            try:
+                grahams_value = get_grahams_value(eps=eps, gr=growth_ttm)
+            except Exception:
+                print(f"failed at fetching grahams")
+                pass
             
             return {
                 "Symbol": safe_str(sym),
@@ -249,6 +276,9 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "Public Holding %": public_per,
                 "Promotor Holding %": prom_per,
                 "Promotor Pledge %": prom_pledge,
+                "eps": eps,
+                "TTM": growth_ttm,
+                "Graham's Value": grahams_value,
             }
         except Exception as e:
             print(f"Error processing {sym}: {e}")
@@ -268,6 +298,9 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "Public Holding %": None,
                 "Promotor Holding %": None,
                 "Promotor Pledge %": None,
+                "eps": None,
+                "TTM": None,
+                "Graham's Value": None,
             }
 
     rows = []
@@ -295,6 +328,9 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                     "Public Holding %": None,
                     "Promotor Holding %": None,
                     "Promotor Pledge %": None,
+                    "eps": None,
+                    "TTM": None,
+                    "Graham's Value": None,
                 })
 
     return pd.DataFrame(rows)
@@ -324,3 +360,26 @@ def fetch_agms_from_today(days_ahead: int = 90):
     if hasattr(data, "to_dict"):
         return data.to_dict(orient="records")
     return list(data or [])
+
+# ------------------ Graham's Equation ------------------
+def get_grahams_value(eps: float, gr, Y: float = 6.75, as_int: bool = False):
+    if eps is None:
+        raise ValueError("eps must be provided")
+    if Y <= 0:
+        raise ValueError("Y must be > 0")
+
+    if isinstance(gr, str):
+        gr = gr.replace("%", "").strip()
+    gr = safe_float(gr, 0.0)
+
+    print(f"EPS: {eps} GR: {gr}")
+    num = float(eps) * (8.5 + 2.0 * float(gr)) * 4.4
+    value = num / float(Y)
+    return int(round(value)) if as_int else round(value, 2)
+
+from pprint import pprint
+# eps = 65.65
+# gr = 2
+# pprint(get_grahams_value(eps, gr))
+
+# pprint(fetch_rows(['INFY']))
