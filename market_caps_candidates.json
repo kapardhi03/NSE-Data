@@ -1,6 +1,6 @@
 {
   "SAIL": 49235.86,
-  "HEXAWARE": 0,
+  "HEXT": 0,
   "UBL": 49010.14,
   "GLAXO": 46224.13,
   "FEDERALBNK": 47149.31,
@@ -11,7 +11,7 @@
   "TATACOMM": 44374.5,
   "VOLTAS": 44944.07,
   "BALKRISIND": 45135.7,
-  "ANTHEMBIO": null,
+  "ANTHEM": null,
   "DALBHARAT": 44134.08,
   "ITCHOTEL": null,
   "PGHH": 42422.94,
@@ -24,7 +24,7 @@
   "MAHABANK": 40442.2,
   "CONCOR": 40182.96,
   "DATAINFRA": null,
-  "IRBINFRA": null,
-  "PREMIERENERGY": null,
+  "IRB": null,
+  "PREMIERENE": null,
   "PETRONET": 40740
 }
