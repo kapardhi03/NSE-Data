@@ -1,0 +1,21 @@
+services:
+  screener:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: screener_vpn
+    ports:
+      - "8000:8000"
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./protonvpn:/vpn  # contains protonvpn.ovpn + auth.txt
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:8000/health && curl -s ifconfig.me | grep -qv YOUR_HOME_IP"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

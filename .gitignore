@@ -21,3 +21,5 @@ __pycache__/NSE_Download.cpython-313.pyc
 __pycache__/NseUtility.cpython-313.pyc
 .gitignore
 .DS_Store
+__pycache__/NseUtility.cpython-313.pyc
+.gitignore

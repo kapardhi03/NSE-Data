@@ -1,12 +1,12 @@
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import pandas as pd
+import requests
 from NseUtility import NseUtils
-from Screener.ScreenerUtility import ScreenerUtils
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -15,68 +15,36 @@ _tls = threading.local()
 def _client() -> NseUtils:
     if not hasattr(_tls, "nse"):
         _tls.nse = NseUtils()
-        _tls.src = ScreenerUtils()
     return _tls.nse
 
-def _screener() -> ScreenerUtils:
-    if not hasattr(_tls, "src"):
-        _tls.src = ScreenerUtils()
-    return _tls.src
-
-# ------------------ Helper functions ------------------
+# ------------------ Safe converters ------------------
 def safe_float(value, default=None):
-    """Safely convert value to float, return default if conversion fails"""
     if value is None:
         return default
     try:
         if isinstance(value, str):
-            value = value.strip()
-            if value in ['', 'N/A', 'None', 'nan', '-', 'null']:
+            v = value.strip().replace(",", "")
+            if v in ["", "N/A", "None", "nan", "-", "null"]:
                 return default
+            return float(v)
         return float(value)
     except (ValueError, TypeError):
         return default
 
-def safe_int(value, default=None):
-    """Safely convert value to int, return default if conversion fails"""
-    if value is None:
-        return default
-    try:
-        if isinstance(value, str):
-            value = value.strip()
-            if value in ['', 'N/A', 'None', 'nan', '-', 'null']:
-                return default
-        return int(float(value))  # Convert via float first to handle strings like "123.0"
-    except (ValueError, TypeError):
-        return default
-
 def safe_str(value, default=""):
-    """Safely convert value to string"""
-    if value is None:
-        return default
     try:
-        return str(value).strip()
+        return str(value).strip() if value is not None else default
     except:
         return default
 
 # ------------------ Symbol loaders ------------------
 def load_symbol_sets():
-    """
-    Load symbol sets for large caps and candidates.
-    If caches exist (market_caps_*.json), derive keys; else fall back to JSON lists or hardcoded lists.
-    """
     large, cand = [], []
-    # Prefer cache dicts to get actual present universe
     for path, target in [("market_caps_large.json", "large"), ("market_caps_candidates.json", "cand")]:
         try:
             with open(path, "r") as f:
                 data = json.load(f)
-            if isinstance(data, dict):
-                syms = list(data.keys())
-            elif isinstance(data, list):
-                syms = list(dict.fromkeys(data))
-            else:
-                syms = []
+            syms = list(data.keys()) if isinstance(data, dict) else list(dict.fromkeys(data))
         except Exception:
             syms = []
         if target == "large":
@@ -84,7 +52,7 @@ def load_symbol_sets():
         else:
             cand = syms
 
-    # Fallbacks if empty
+    # Fallbacks
     if not large:
         try:
             with open("large_caps.json", "r") as f:
@@ -108,11 +76,29 @@ def load_mcap_cache(cache_path: str):
     except Exception:
         return None
 
-# ------------------ Fetch helpers ------------------
-def _pe_slab(pe: Optional[float]) :
+# ------------------ Screener Batch API ------------------
+SCREENER_URL = "http://localhost:8000/screener/batch"
+
+def fetch_screener_data(symbols: List[str], timeout=60):
+    """
+    Call screener batch endpoint once for all symbols.
+    Returns dict {symbol: {EPS, TTM}}
+    """
     try:
-        if pe is None or pd.isna(pe): 
-            return None
+        resp = requests.post(SCREENER_URL, json={"symbols": symbols}, timeout=timeout)
+        resp.raise_for_status()
+        data = resp.json().get("data", {})
+        return data if isinstance(data, dict) else {}
+    except Exception as e:
+        print(f"[ERROR] Screener batch fetch failed: {e}")
+        return {}
+
+
+# ------------------ Helpers ------------------
+def _pe_slab(pe: Optional[float]):
+    if pe is None or pd.isna(pe):
+        return None
+    try:
         pe = float(pe)
         if pe < 10: return "0-10"
         if pe < 20: return "10-20"
@@ -121,147 +107,117 @@ def _pe_slab(pe: Optional[float]) :
         if pe < 50: return "40-50"
         if pe < 100: return "50-100"
         return "100+"
-    except (ValueError, TypeError):
+    except:
         return None
 
-def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None, max_workers: int = 12, timeout_per: float = 10.0, force_refresh: bool = False) :
+# ------------------ Main fetch ------------------
+def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None,
+               max_workers: int = 6, timeout_per: float = 15.0, force_refresh: bool = False):
     """
-    Fetch per-symbol data in parallel and return a DataFrame with columns:
-    Symbol, Name, MarketCap, CMP, PE, Sector, PE Slab
+    Fetch per-symbol NSE data in parallel and merge with Screener batch results.
     """
     syms = list(dict.fromkeys([s for s in symbols if isinstance(s, str) and s.strip()]))
     if not syms:
         return pd.DataFrame(columns=["Symbol","Name","MarketCap","CMP","PE","Sector","PE Slab"])
 
+    # 🔹 Fetch screener data once
+    screener_results = fetch_screener_data(syms)
+
     def _work(sym: str):
         w = NseUtils()
         try:
-            equity_infodata = w.equity_info(sym)
-            
-            # Market Cap - with safe conversion
-            mcap = None
-            if mcap_cache and not force_refresh:
-                mcap = mcap_cache.get(sym)
+            equity_info = {}
+            try:
+                equity_info = w.equity_info(sym) or {}
+            except Exception:
+                equity_info = {}
 
+            # Market Cap
+            mcap = mcap_cache.get(sym) if (mcap_cache and not force_refresh) else None
             if mcap is None:
-                try:
-                    mcap = safe_float(equity_infodata["tradeData"]["marketDeptOrderBook"]["tradeInfo"]["totalMarketCap"])
-                except Exception:
-                    pass
+                mcap = safe_float(
+                    equity_info.get("tradeData", {})
+                            .get("marketDeptOrderBook", {})
+                            .get("tradeInfo", {})
+                            .get("totalMarketCap")
+                )
 
-            # Price & PE with safe conversion
-            info = _client().price_info(sym) or {}
-            cmp = None
-            pe_val = None
-            
+            # Price & PE
+            cmp, pe_val, price_info = None, None, {}
             try:
-                cmp = safe_float(info['data']['priceInfo']['lastPrice'])
+                price_info = _client().price_info(sym) or {}
+                cmp = safe_float(
+                    price_info.get("data", {}).get("priceInfo", {}).get("lastPrice")
+                )
             except Exception:
-                pass
-                
-            try:
-                pe_val = safe_float(equity_infodata['metadata']['pdSectorPe'])
-            except Exception:
-                pe_val = None
-                
-            if pe_val is None:
-                try:
-                    pe_result = _client().get_pe(sym)
-                    if isinstance(pe_result, dict):
-                        pe_val = safe_float(pe_result.get("pe"))
-                    else:
-                        pe_val = safe_float(pe_result)
-                except Exception:
-                    pe_val = None
+                price_info = {}
 
-            # Name & Sector with safe conversion
-            name = safe_str(
-                (info.get("info", {}) or {}).get("companyName") or
-                (info.get("metadata", {}) or {}).get("companyName") or
-                sym
+            pe_val = safe_float(
+                equity_info.get("metadata", {}).get("pdSectorPe")
             )
-            
-            sector = None
+
+            # Name & Sector
+            name = safe_str(
+                price_info.get("info", {}).get("companyName")
+                or price_info.get("metadata", {}).get("companyName")
+                or sym
+            )
+            sector = safe_str(
+                _client().get_Sector(sym) if hasattr(_client(), "get_Sector") else None
+            )
+
+            # 52-week high/low
+            _52wh = _52wl = None
             try:
-                sector = safe_str(_client().get_Sector(sym))
-                if sector in ['', 'None', 'nan']:
-                    sector = None
+                res = w.get_52week_high_low(sym) or {}
+                _52wh = safe_float(res.get("52 Week High"))
+                _52wl = safe_float(res.get("52 Week Low"))
             except Exception:
                 pass
-            
-            # 52 week high/low with safe conversion
-            _52wh = None
-            _52wl = None
+
+            # VWAP, Volume, %Change
+            VWAP = safe_float(
+                equity_info.get("priceInfo", {}).get("vwap")
+            )
+            totalTradedVolume = safe_float(
+                equity_info.get("tradeData", {})
+                        .get("marketDeptOrderBook", {})
+                        .get("tradeInfo", {})
+                        .get("totalTradedVolume")
+            )
+            pChange = safe_float(
+                equity_info.get("priceInfo", {}).get("pChange")
+            )
+
+            # Holdings
+            prom_per = public_per = prom_pledge = None
             try:
-                res = w.get_52week_high_low(sym)
-                _52wh = safe_float(res['52 Week High'])
-                _52wl = safe_float(res['52 Week Low'])
+                prompub = w.get_Promotors_and_Public(sym) or {}
+                prom_per = safe_float(str(prompub.get("Promotor", "")).replace("%", ""))
+                public_per = safe_float(str(prompub.get("Public", "")).replace("%", ""))
             except Exception:
                 pass
-            
-            # VWAP with safe conversion
-            VWAP = None
-            try:
-                VWAP = safe_float(equity_infodata['priceInfo']['vwap'])
-            except Exception:
-                print(f"failed at fetching VWAP")
-                pass
-            
-            # Total traded volume with safe conversion
-            totalTradedVolume = None
-            try:
-                totalTradedVolume = safe_float(equity_infodata['tradeData']['marketDeptOrderBook']['tradeInfo']['totalTradedVolume'])
-            except Exception:
-                print(f"failed at fetching totalTradedVolume")
-                pass
-                
-            # Percentage change with safe conversion
-            pChange = None
-            try:
-                pChange = safe_float(equity_infodata["priceInfo"]["pChange"])
-            except Exception:
-                print(f"failed at fetching pChange")
-                pass
-            
-            # Promoter and public holdings with safe conversion
-            prom_per, public_per = None, None
-            try:
-                prompub = w.get_Promotors_and_Public(sym)
-                if prompub:
-                    prom_per = safe_float(prompub.get("Promotor", "").replace('%', ''))
-                    public_per = safe_float(prompub.get("Public", "").replace('%', ''))
-            except Exception:
-                print(f"failed at fetching prom_per")
-                pass
-            
-            # Promoter pledge with safe conversion
-            prom_pledge = None
             try:
                 promps = w.get_Promotors_Pledge(sym)
-                if promps is not None:
-                    prom_pledge = safe_float(str(promps).replace('%', ''))
+                prom_pledge = safe_float(str(promps).replace("%", "")) if promps else None
             except Exception:
-                print(f"failed at fetching prom pledge")
                 pass
 
-            eps, growth_ttm = None, None
-            try:
-                eps = _screener().get_latest_eps(sym)
-                growth_ttm = _screener().get_ttm_profit_growth(sym)
-                # growth_ttm = safe_float(growth_ttm)
-            except Exception:
-                print(f"failed at fetching eps, grwth")
-                pass
+            # 🔹 Screener results
+            screener_data = screener_results.get(sym, {}) or {}
+            eps = screener_data.get("EPS")
+            ttm = screener_data.get("TTM")
 
+            # Graham’s Value
             grahams_value = None
             try:
-                grahams_value = get_grahams_value(eps=eps, gr=growth_ttm)
+                if eps is not None:
+                    grahams_value = get_grahams_value(eps, ttm)
             except Exception:
-                print(f"failed at fetching grahams")
                 pass
-            
+
             return {
-                "Symbol": safe_str(sym),
+                "Symbol": sym,
                 "Name": name,
                 "MarketCap": mcap,
                 "CMP": cmp,
@@ -277,109 +233,45 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "Promotor Holding %": prom_per,
                 "Promotor Pledge %": prom_pledge,
                 "eps": eps,
-                "TTM": growth_ttm,
+                "TTM": ttm,
                 "Graham's Value": grahams_value,
             }
         except Exception as e:
-            print(f"Error processing {sym}: {e}")
-            return {
-                "Symbol": safe_str(sym),
-                "Name": safe_str(sym),
-                "MarketCap": None,
-                "CMP": None,
-                "PE": None,
-                "Sector": None,
-                "PE Slab": None,
-                "52WH": None,
-                "52WL": None,
-                "VWAP": None,
-                "TradeVolume": None,
-                "Change%": None,
-                "Public Holding %": None,
-                "Promotor Holding %": None,
-                "Promotor Pledge %": None,
-                "eps": None,
-                "TTM": None,
-                "Graham's Value": None,
-            }
+            print(f"[ERROR] {sym}: {e}")
+            return {"Symbol": sym, "Name": sym}
 
     rows = []
     with ThreadPoolExecutor(max_workers=max_workers) as ex:
         futs = {ex.submit(_work, s): s for s in syms}
         for fut in as_completed(futs):
-            try:
-                rows.append(fut.result(timeout=timeout_per))
-            except Exception as e:
-                sym = futs[fut]
-                print(f"Timeout/Error for {sym}: {e}")
-                rows.append({
-                    "Symbol": safe_str(sym),
-                    "Name": safe_str(sym),
-                    "MarketCap": None,
-                    "CMP": None,
-                    "PE": None,
-                    "Sector": None,
-                    "PE Slab": None,
-                    "52WH": None,
-                    "52WL": None,
-                    "VWAP": None,
-                    "TradeVolume": None,
-                    "Change%": None,
-                    "Public Holding %": None,
-                    "Promotor Holding %": None,
-                    "Promotor Pledge %": None,
-                    "eps": None,
-                    "TTM": None,
-                    "Graham's Value": None,
-                })
+            rows.append(fut.result())
 
     return pd.DataFrame(rows)
 
-# ------------------ Corp actions from TODAY (IST) ------------------
-def _date_str(dt):
-    return dt.strftime("%d-%m-%Y")
-
-def _today_ist_str():
-    return _date_str(datetime.now(IST))
-
-def _end_date_ist_str(days_ahead: int):
-    return _date_str(datetime.now(IST) + timedelta(days=days_ahead))
-
-def fetch_dividends_from_today(days_ahead: int = 90):
-    start = _today_ist_str()
-    end = _end_date_ist_str(days_ahead)
-    data = _client().get_dividends(start, end)
-    if hasattr(data, "to_dict"):
-        return data.to_dict(orient="records")
-    return list(data or [])
-
-def fetch_agms_from_today(days_ahead: int = 90):
-    start = _today_ist_str()
-    end = _end_date_ist_str(days_ahead)
-    data = _client().get_agms(start, end)
-    if hasattr(data, "to_dict"):
-        return data.to_dict(orient="records")
-    return list(data or [])
-
 # ------------------ Graham's Equation ------------------
 def get_grahams_value(eps: float, gr, Y: float = 6.75, as_int: bool = False):
-    if eps is None:
-        raise ValueError("eps must be provided")
-    if Y <= 0:
-        raise ValueError("Y must be > 0")
-
+    if eps is None: return None
     if isinstance(gr, str):
         gr = gr.replace("%", "").strip()
     gr = safe_float(gr, 0.0)
+    try:
+        num = float(eps) * (8.5 + 2.0 * float(gr)) * 4.4
+        value = num / float(Y)
+        return int(round(value)) if as_int else round(value, 2)
+    except:
+        return None
 
-    print(f"EPS: {eps} GR: {gr}")
-    num = float(eps) * (8.5 + 2.0 * float(gr)) * 4.4
-    value = num / float(Y)
-    return int(round(value)) if as_int else round(value, 2)
+# ------------------ Corp actions ------------------
+def _date_str(dt): return dt.strftime("%d-%m-%Y")
+def _today_ist_str(): return _date_str(datetime.now(IST))
+def _end_date_ist_str(days): return _date_str(datetime.now(IST) + timedelta(days=days))
 
-from pprint import pprint
-# eps = 65.65
-# gr = 2
-# pprint(get_grahams_value(eps, gr))
+def fetch_dividends_from_today(days_ahead=90):
+    start, end = _today_ist_str(), _end_date_ist_str(days_ahead)
+    data = _client().get_dividends(start, end)
+    return list(data.to_dict(orient="records")) if hasattr(data, "to_dict") else list(data or [])
 
-# pprint(fetch_rows(['INFY']))
+def fetch_agms_from_today(days_ahead=90):
+    start, end = _today_ist_str(), _end_date_ist_str(days_ahead)
+    data = _client().get_agms(start, end)
+    return list(data.to_dict(orient="records")) if hasattr(data, "to_dict") else list(data or [])
