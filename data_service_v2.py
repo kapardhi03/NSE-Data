@@ -363,30 +363,19 @@ def fetch_agms_from_today(days_ahead: int = 90):
 
 # ------------------ Graham's Equation ------------------
 def get_grahams_value(eps: float, gr, Y: float = 6.75, as_int: bool = False):
-    """
-    Calculate Graham's intrinsic value.
-    If Screener blocks or invalid inputs are passed, returns None instead of crashing.
-    """
-    try:
-        if eps is None:
-            return None
-        if Y <= 0:
-            return None
+    if eps is None:
+        raise ValueError("eps must be provided")
+    if Y <= 0:
+        raise ValueError("Y must be > 0")
 
-        # Handle growth rate
-        if isinstance(gr, str):
-            gr = gr.replace("%", "").strip()
-        gr = safe_float(gr, 0.0)
+    if isinstance(gr, str):
+        gr = gr.replace("%", "").strip()
+    gr = safe_float(gr, 0.0)
 
-        num = float(eps) * (8.5 + 2.0 * float(gr)) * 4.4
-        value = num / float(Y)
-
-        return int(round(value)) if as_int else round(value, 2)
-
-    except Exception as e:
-        print(f"[ERROR:get_grahams_value] eps={eps}, gr={gr}, Y={Y} → {e}")
-        return None
-
+    print(f"EPS: {eps} GR: {gr}")
+    num = float(eps) * (8.5 + 2.0 * float(gr)) * 4.4
+    value = num / float(Y)
+    return int(round(value)) if as_int else round(value, 2)
 
 from pprint import pprint
 # eps = 65.65

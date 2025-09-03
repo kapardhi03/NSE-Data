@@ -1,7 +1,3 @@
-# .streamlit/config.toml
-[global]
-dataFrameSerialization = "arrow"
-
 [server]
 runOnSave = true
 enableCORS = false
@@ -13,14 +9,11 @@ maxMessageSize = 10
 gatherUsageStats = false
 
 [theme]
-base="dark"
-primaryColor="#1DB954"
-backgroundColor="#0E1117"
-secondaryBackgroundColor="#262730"
-textColor="#FAFAFA"
-
+base = "dark"
+primaryColor = "#1DB954"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#262730"
+textColor = "#FAFAFA"
 
 [client]
-caching = true
-displayEnabled = true
 showErrorDetails = true
