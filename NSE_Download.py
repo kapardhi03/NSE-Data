@@ -69,8 +69,8 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 #-----------------------------  Sector Info  ---------------------------#
 # pprint(nse.get_Sector('INFY'))
 #-----------------------------  Price Info   ---------------------------#
-# pprint(nse.price_info('INFY'))
-# pprint(nse.get_52week_high_low('INFY'))
+# pprint(nse.price_info('FACT'))
+# pprint(nse.get_52week_high_low('FACT'))
 #-------------------------- Market Depth --------------------------------#
 # pprint(nse.get_market_depth("INFY"))
 #----------------------  Futures Instrument /Details -------------------#
@@ -182,9 +182,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 
 
 
-# response = nse.get_derivative()
-
-# for val in response:
-#     pprint(val['symbol'])
-
-
+# response = nse.get_oi_spurts()
+# # pprint(response)
+# pprint(response["RIOIRIP"])
+# pprint(response["RIOISIP"])
