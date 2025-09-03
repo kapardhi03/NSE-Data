@@ -99,18 +99,33 @@ def get_nse_client():
 
 @st.cache_data(ttl=300, show_spinner=False)
 def cached_fetch_rise_in_oi():
-    """Fetch Rise-in-OI-in-Price data"""
+    """Fetch Rise-in-OI data (symbols only, both RIP and SIP)"""
     try:
         w = get_nse_client()
-        data = w.get_derivative()
-        symbols = [val.get("symbol") for val in (data or []) if isinstance(val, dict)]
-        # Deduplicate while preserving order
-        unique_symbols = list(dict.fromkeys(symbols))
-        return unique_symbols
+        data = w.get_oi_spurts()  # returns dict of lists of strings
+
+        if not data:
+            return {"RIOIRIP": [], "RIOISIP": []}
+
+        def dedupe(symbols):
+            seen = {}
+            result = []
+            for sym in symbols:
+                if sym and sym not in seen:
+                    seen[sym] = True
+                    result.append(sym)
+            return result
+
+        return {
+            "RIOIRIP": dedupe(data.get("RIOIRIP", [])),
+            "RIOISIP": dedupe(data.get("RIOISIP", [])),
+        }
 
     except Exception as e:
         logger.error(f"Error fetching Rise in OI: {e}")
-        return []
+        return {"RIOIRIP": [], "RIOISIP": []}
+
+
 
 # Init session state
 if 'last_refresh' not in st.session_state:
@@ -277,18 +292,27 @@ with tabs[0]:
         view = view.sort_values(["Change%"], ascending=[ascending], na_position="last")
     elif sort_by == "Grahams":
         view = view.dropna(subset=["Graham's Value", "CMP"]).copy()
-        view["Margin"] = view["Graham's Value"] - view["CMP"]
-        view = view[view["Margin"] >= 0]
+        view["Margin"] = view["CMP"] - view["Graham's Value"]
+        view = view[view["Margin"] < 0]
         view = view.sort_values(["Margin"], ascending=[ascending], na_position="last")
     else:
         view = view.sort_values(["Name"], ascending=[ascending], na_position="last")
+    # Add Status (Buy: Yes/No) column
+    view["Status"] = view.apply(
+        lambda row: "Yes" if pd.notnull(row.get("Graham's Value")) 
+                        and pd.notnull(row.get("CMP")) 
+                        and row["Graham's Value"] >= row["CMP"] 
+                    else "No",
+        axis=1
+    )
 
     # Column selection for display
     display_cols = [
         "Symbol", "Name", "MarketCap", "CMP", "eps", "TTM", "Graham's Value", "PE", "PE Slab",
         "52WH", "52WL", "VWAP", "TradeVolume", "Change%",
-        "Public Holding %", "Promotor Holding %", "Promotor Pledge %", "Sector"
+        "Public Holding %", "Promotor Holding %", "Promotor Pledge %", "Sector", "Status"
     ]
+
     view = view.reindex(columns=[c for c in display_cols if c in view.columns])
 
     # Display results
@@ -428,46 +452,70 @@ with tabs[2]:
 
 # ============== TAB 4: Rise in OI ==============
 with tabs[3]:
-    st.subheader("📈 Rise in OI with Price")
+    st.subheader("📈 Rise in OI Analysis")
 
-    col1, col2 = st.columns([1, 3])
+    col1 = st.columns(1)[0]  
     with col1:
         refresh_oi = st.button("🔄 Refresh OI Data", type="primary", key="refresh_oi")
-    with col2:
-        auto_refresh_oi = st.checkbox("🔄 Auto-refresh (5min)", value=False, key="auto_refresh_oi")
 
     need_fetch_oi = (
-        refresh_oi or
-        "df_oi" not in st.session_state or
-        (auto_refresh_oi and (
-            st.session_state.get("last_refresh_oi") is None or 
-            (datetime.now() - st.session_state["last_refresh_oi"]).seconds > 300
-        ))
+        refresh_oi
+        or "df_rip" not in st.session_state
+        or "df_sip" not in st.session_state
     )
 
     if need_fetch_oi:
         if refresh_oi:
-            cached_fetch_rise_in_oi.clear()  # force backend refresh
-        with st.spinner("📡 Fetching Rise in OI data..."):
-            rise_in_oi_in_price = cached_fetch_rise_in_oi()
-            st.session_state["df_oi"] = pd.DataFrame({"Symbols": rise_in_oi_in_price})
-            st.session_state["last_refresh_oi"] = datetime.now()
-    else:
-        rise_in_oi_in_price = st.session_state["df_oi"]["Symbols"].tolist()
+            cached_fetch_rise_in_oi.clear()
 
-    df_oi = st.session_state.get("df_oi", pd.DataFrame())
-    if not df_oi.empty:
-        st.metric("📊 Total Symbols", len(df_oi))
-        st.dataframe(df_oi, use_container_width=True, hide_index=True)
-        csv_bytes = df_oi.to_csv(index=False).encode("utf-8")
-        st.download_button(
-            "📥 Download OI Data (CSV)",
-            data=csv_bytes,
-            file_name=f"rise_in_oi_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
-            mime="text/csv",
-        )
+        with st.spinner("📡 Fetching Rise in OI data..."):
+            oi_data = cached_fetch_rise_in_oi()
+
+            if oi_data:
+                df_rip = pd.DataFrame(oi_data["RIOIRIP"])
+                df_sip = pd.DataFrame(oi_data["RIOISIP"])
+
+                st.session_state["df_rip"] = df_rip
+                st.session_state["df_sip"] = df_sip
+                st.session_state["last_refresh_oi"] = datetime.now()
+            else:
+                df_rip, df_sip = pd.DataFrame(), pd.DataFrame()
     else:
-        st.info("📊 No Rise-in-OI data found at this time.")
+        df_rip = st.session_state.get("df_rip", pd.DataFrame())
+        df_sip = st.session_state.get("df_sip", pd.DataFrame())
+
+    # ======== Display Two Tables Side by Side ========
+    col_rip, col_sip = st.columns(2)
+
+    with col_rip:
+        st.markdown("### 📊 Rise in OI with Price")
+        if not df_rip.empty:
+            st.metric("Total Symbols", len(df_rip))
+            st.dataframe(df_rip, use_container_width=True, hide_index=True)
+            csv_bytes = df_rip.to_csv(index=False).encode("utf-8")
+            st.download_button(
+                "📥 Download RIP Data (CSV)",
+                data=csv_bytes,
+                file_name=f"rise_in_oi_rip_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+                mime="text/csv",
+            )
+        else:
+            st.info("📊 No Rise-in-OI-with-Price data found at this time.")
+
+    with col_sip:
+        st.markdown("### 📉 Rise in OI with Slide")
+        if not df_sip.empty:
+            st.metric("Total Symbols", len(df_sip))
+            st.dataframe(df_sip, use_container_width=True, hide_index=True)
+            csv_bytes = df_sip.to_csv(index=False).encode("utf-8")
+            st.download_button(
+                "📥 Download SIP Data (CSV)",
+                data=csv_bytes,
+                file_name=f"rise_in_oi_sip_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+                mime="text/csv",
+            )
+        else:
+            st.info("📉 No Rise-in-OI-with-Slide data found at this time.")
 
 
 

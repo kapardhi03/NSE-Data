@@ -410,34 +410,12 @@ class NseUtils:
         df = df.set_index("identifier", drop=True)
         return df
 
-    def get_52week_high_low(self, stock=None):
+    def get_52week_high_low(self, symbol):
         """
-        Get 52 Week High and Low data.  If stock is provided, the High/Low data for that
-        particular stock is returned. If not, the  full list is returned
-        :param stock: Optional
-        :return:
+        Get 52 Week High and Low data.  I
         """
-        url = 'https://nsearchives.nseindia.com/content/CM_52_wk_High_low_25012024.csv'
-
-        response = requests.get(url, headers=self.headers)
-        data = StringIO(response.text.replace(
-            '"Disclaimer - The Data provided in the adjusted 52 week high and adjusted 52 week low columns  are adjusted for corporate actions (bonus, splits & rights).For actual (unadjusted) 52 week high & low prices, kindly refer bhavcopy."\n"Effective for 25-Jan-2024"\n',
-            ''))
-        df = pd.read_csv(data)
-        if stock is not None:
-            # Return the full 52 Week High/Low list of stock input
-            row = df[df['SYMBOL'] == stock]
-            if row.empty:
-                return None
-            return {
-                "Symbol": stock,
-                "52 Week High": row["Adjusted 52_Week_High"].values[0],
-                "52 Week High Date": row["52_Week_High_Date"].values[0],
-                "52 Week Low": row["Adjusted 52_Week_Low"].values[0],
-                "52 Week Low Date": row["52_Week_Low_DT"].values[0]
-            }
-        # Return the full 52 Week High/Low list of all stocks
-        return df
+        data =  self.price_info(symbol)
+        return {"52 Week High": data['data']['priceInfo']['weekHighLow']['max'], "52 Week Low": data['data']['priceInfo']['weekHighLow']['min']}
 
     def get_agms(self, from_date_str: str, to_date_str: str):
         """
@@ -495,7 +473,7 @@ class NseUtils:
             return None
         
     
-    def get_derivative(self):
+    def get_oi_spurts(self):
         try:
             # Step 1: Warm up session by visiting the HTML page
             ref_url = "https://www.nseindia.com/market-data/oi-spurts"
@@ -504,14 +482,19 @@ class NseUtils:
             # Step 2: Call the actual API (JSON endpoint)
             api_url = "https://www.nseindia.com/api/live-analysis-oi-spurts-contracts"
             response = self.session.get(api_url, headers=self.headers, timeout=10)
-
             if response.status_code == 200:
                 try:
                     response = response.json()
-                    rise_in_oi = response["data"][2]["Rise-in-OI-Rise"]
-                    filtered_data = [entry for entry in rise_in_oi if entry["symbol"] in self.large_caps]
+                    rise_in_oi_rise_in_price = response["data"][2]["Rise-in-OI-Rise"]
+                    rise_in_oi_slide_in_price = response["data"][3]["Rise-in-OI-Slide"]
+                    filtered_data_RIP = [
+                        entry["symbol"] for entry in rise_in_oi_rise_in_price if entry["symbol"] in self.large_caps
+                    ]
+                    filtered_data_SIP = [
+                        entry["symbol"] for entry in rise_in_oi_slide_in_price if entry["symbol"] in self.large_caps
+                    ]
 
-                    return filtered_data
+                    return {"RIOIRIP": filtered_data_RIP, "RIOISIP": filtered_data_SIP}
                 except ValueError:
                     print("Still got non-JSON. Preview:\n", response.text[:500])
                     return None
@@ -520,8 +503,9 @@ class NseUtils:
                 return None
 
         except Exception as e:
-            print("Error fetching Derivatives:", e)
+            print("Error fetching OI Spurts:", e)
             return None
+
         
     def fno_bhav_copy(self, trade_date: str = ""):
         """
