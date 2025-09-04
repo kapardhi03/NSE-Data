@@ -26,7 +26,7 @@
 ### Local Development
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/nse-stock-analysis.git
+git clone https://github.com/kapardhi03/nse-stock-analysis.git
 cd nse-stock-analysis
 
 # Install dependencies
@@ -37,7 +37,7 @@ streamlit run app.py
 ```
 
 ### Access the Live App
-🌐 **Live Application**: [https://your-app-url.streamlit.app](https://live-nse-data.streamlit.app/)
+🌐 **Live Application**: [https://live-nse-data.streamlit.app](https://live-nse-data.streamlit.app/)
 
 ## 📊 Data Sources
 
