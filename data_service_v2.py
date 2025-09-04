@@ -6,6 +6,8 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import pandas as pd
 import requests
+import asyncio
+import aiohttp
 from NseUtility import NseUtils
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -76,52 +78,175 @@ def load_mcap_cache(cache_path: str):
     except Exception:
         return None
 
-# ------------------ Screener Batch API ------------------
-SCREENER_URL = "http://localhost:8000/screener/batch"
+# ------------------ Fast Screener API ------------------
+class FastScreenerClient:
+    """Fast screener client that can use multiple VPN instances"""
+    
+    def __init__(self, mode="auto"):
+        """
+        mode: "auto" (detect), "single" (localhost:8000), "multi" (8001-8004)
+        """
+        self.mode = mode
+        self.base_urls = self._get_urls()
+        
+    def _get_urls(self):
+        if self.mode == "single":
+            return ["http://localhost:8000"]
+        elif self.mode == "multi":
+            return [
+                "http://localhost:8001",
+                "http://localhost:8002", 
+                "http://localhost:8003",
+                "http://localhost:8004"
+            ]
+        else:  # auto
+            # Try to detect which setup is running
+            try:
+                resp = requests.get("http://localhost:8001/health", timeout=2)
+                if resp.status_code == 200:
+                    # Multi-VPN setup detected
+                    return [
+                        "http://localhost:8001",
+                        "http://localhost:8002", 
+                        "http://localhost:8003",
+                        "http://localhost:8004"
+                    ]
+            except:
+                pass
+                
+            # Fall back to single
+            return ["http://localhost:8000"]
+    
+    def _check_healthy_urls(self):
+        """Check which instances are healthy"""
+        healthy_urls = []
+        for url in self.base_urls:
+            try:
+                resp = requests.get(f"{url}/health", timeout=3)
+                if resp.status_code == 200:
+                    healthy_urls.append(url)
+            except:
+                continue
+        return healthy_urls
+    
+    def _chunk_symbols(self, symbols: List[str], num_chunks: int) -> List[List[str]]:
+        """Split symbols into roughly equal chunks"""
+        if num_chunks >= len(symbols):
+            return [[sym] for sym in symbols]
+            
+        chunk_size = len(symbols) // num_chunks
+        remainder = len(symbols) % num_chunks
+        
+        chunks = []
+        start = 0
+        
+        for i in range(num_chunks):
+            end = start + chunk_size + (1 if i < remainder else 0)
+            if start < len(symbols):
+                chunks.append(symbols[start:end])
+            start = end
+        
+        return [chunk for chunk in chunks if chunk]
+    
+    def fetch_screener_data(self, symbols: List[str], timeout=120):
+        """
+        Fetch screener data - automatically uses multi-VPN if available
+        """
+        if not symbols:
+            return {}
+            
+        healthy_urls = self._check_healthy_urls()
+        if not healthy_urls:
+            print("[ERROR] No healthy screener instances found")
+            return {}
+        
+        if len(healthy_urls) == 1:
+            # Single instance - simple request
+            try:
+                resp = requests.post(
+                    f"{healthy_urls[0]}/screener/batch",
+                    json={"symbols": symbols},
+                    timeout=timeout
+                )
+                resp.raise_for_status()
+                data = resp.json().get("data", {})
+                return data if isinstance(data, dict) else {}
+            except Exception as e:
+                print(f"[ERROR] Screener batch fetch failed: {e}")
+                return {}
+        
+        else:
+            # Multiple instances - distribute load
+            print(f"[INFO] Using {len(healthy_urls)} VPN instances for {len(symbols)} symbols")
+            
+            chunks = self._chunk_symbols(symbols, len(healthy_urls))
+            
+            def fetch_chunk(url_chunk_pair):
+                url, chunk = url_chunk_pair
+                try:
+                    resp = requests.post(
+                        f"{url}/screener/batch",
+                        json={"symbols": chunk},
+                        timeout=timeout
+                    )
+                    resp.raise_for_status()
+                    return resp.json().get("data", {})
+                except Exception as e:
+                    print(f"[ERROR] Instance {url} failed: {e}")
+                    return {}
+            
+            # Process chunks in parallel
+            results = {}
+            with ThreadPoolExecutor(max_workers=len(healthy_urls)) as executor:
+                futures = {
+                    executor.submit(fetch_chunk, (url, chunk)): i 
+                    for i, (url, chunk) in enumerate(zip(healthy_urls, chunks))
+                }
+                
+                for future in as_completed(futures):
+                    chunk_results = future.result()
+                    results.update(chunk_results)
+            
+            success_count = sum(1 for v in results.values() if v is not None)
+            print(f"[INFO] Screener completed: {success_count}/{len(symbols)} successful")
+            
+            return results
 
-def fetch_screener_data(symbols: List[str], timeout=60):
+# Global client instance
+_screener_client = None
+
+def get_screener_client(mode="auto"):
+    """Get or create screener client"""
+    global _screener_client
+    if _screener_client is None:
+        _screener_client = FastScreenerClient(mode=mode)
+    return _screener_client
+
+def fetch_screener_data(symbols: List[str], timeout=120):
     """
-    Call screener batch endpoint once for all symbols.
-    Returns dict {symbol: {EPS, TTM}}
+    Call screener batch endpoint - automatically detects single vs multi VPN setup
     """
-    try:
-        resp = requests.post(SCREENER_URL, json={"symbols": symbols}, timeout=timeout)
-        resp.raise_for_status()
-        data = resp.json().get("data", {})
-        return data if isinstance(data, dict) else {}
-    except Exception as e:
-        print(f"[ERROR] Screener batch fetch failed: {e}")
-        return {}
+    client = get_screener_client()
+    return client.fetch_screener_data(symbols, timeout)
 
-
-# ------------------ Helpers ------------------
-def _pe_slab(pe: Optional[float]):
-    if pe is None or pd.isna(pe):
-        return None
-    try:
-        pe = float(pe)
-        if pe < 10: return "0-10"
-        if pe < 20: return "10-20"
-        if pe < 30: return "20-30"
-        if pe < 40: return "30-40"
-        if pe < 50: return "40-50"
-        if pe < 100: return "50-100"
-        return "100+"
-    except:
-        return None
-
-# ------------------ Main fetch ------------------
+# ------------------ Updated fetch_rows ------------------
 def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None,
-               max_workers: int = 6, timeout_per: float = 15.0, force_refresh: bool = False):
+               max_workers: int = 6, timeout_per: float = 15.0, force_refresh: bool = False,
+               use_fast_screener: bool = True):
     """
     Fetch per-symbol NSE data in parallel and merge with Screener batch results.
+    Now supports fast multi-VPN screener setup.
     """
     syms = list(dict.fromkeys([s for s in symbols if isinstance(s, str) and s.strip()]))
     if not syms:
         return pd.DataFrame(columns=["Symbol","Name","MarketCap","CMP","PE","Sector","PE Slab"])
 
-    # 🔹 Fetch screener data once
-    screener_results = fetch_screener_data(syms)
+    # 🔹 Fetch screener data (now supports multi-VPN automatically)
+    if use_fast_screener:
+        screener_results = fetch_screener_data(syms)
+    else:
+        # Fallback to old method
+        screener_results = {}
 
     def _work(sym: str):
         w = NseUtils()
@@ -208,7 +333,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             eps = screener_data.get("EPS")
             ttm = screener_data.get("TTM")
 
-            # Graham’s Value
+            # Graham's Value
             grahams_value = None
             try:
                 if eps is not None:
@@ -248,7 +373,22 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
 
     return pd.DataFrame(rows)
 
-# ------------------ Graham's Equation ------------------
+# ------------------ Helper functions (unchanged) ------------------
+def _pe_slab(pe: Optional[float]):
+    if pe is None or pd.isna(pe):
+        return None
+    try:
+        pe = float(pe)
+        if pe < 10: return "0-10"
+        if pe < 20: return "10-20"
+        if pe < 30: return "20-30"
+        if pe < 40: return "30-40"
+        if pe < 50: return "40-50"
+        if pe < 100: return "50-100"
+        return "100+"
+    except:
+        return None
+
 def get_grahams_value(eps: float, gr, Y: float = 6.75, as_int: bool = False):
     if eps is None: return None
     if isinstance(gr, str):
@@ -261,7 +401,6 @@ def get_grahams_value(eps: float, gr, Y: float = 6.75, as_int: bool = False):
     except:
         return None
 
-# ------------------ Corp actions ------------------
 def _date_str(dt): return dt.strftime("%d-%m-%Y")
 def _today_ist_str(): return _date_str(datetime.now(IST))
 def _end_date_ist_str(days): return _date_str(datetime.now(IST) + timedelta(days=days))
