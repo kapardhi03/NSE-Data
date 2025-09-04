@@ -37,7 +37,7 @@ streamlit run app.py
 ```
 
 ### Access the Live App
-🌐 **Live Application**: [https://your-app-url.streamlit.app](https://your-app-url.streamlit.app)
+🌐 **Live Application**: [https://your-app-url.streamlit.app](https://live-nse-data.streamlit.app/)
 
 ## 📊 Data Sources
 
