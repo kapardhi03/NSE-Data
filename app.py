@@ -145,7 +145,7 @@ with col3:
     st.info(f"🕒 {datetime.now(IST).strftime('%H:%M:%S IST')}")
 
 # Tabs
-tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Long Buildup"])
+tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup"])
 
 
 # ============== TAB 1: Stocks ==============
