@@ -452,7 +452,7 @@ with tabs[2]:
 
 # ============== TAB 4: Rise in OI ==============
 with tabs[3]:
-    st.subheader("📈 Rise in OI Analysis")
+    st.subheader("📈 Buildup Analysis")
 
     col1 = st.columns(1)[0]  
     with col1:
@@ -487,7 +487,7 @@ with tabs[3]:
     col_rip, col_sip = st.columns(2)
 
     with col_rip:
-        st.markdown("### 📊 Rise in OI with Price")
+        st.markdown("### 📊 Long Buildup")
         if not df_rip.empty:
             st.metric("Total Symbols", len(df_rip))
             st.dataframe(df_rip, use_container_width=True, hide_index=True)
@@ -499,10 +499,10 @@ with tabs[3]:
                 mime="text/csv",
             )
         else:
-            st.info("📊 No Rise-in-OI-with-Price data found at this time.")
+            st.info("📊 No Long buildup data found at this time.")
 
     with col_sip:
-        st.markdown("### 📉 Rise in OI with Slide")
+        st.markdown("### 📉 Short Buildup")
         if not df_sip.empty:
             st.metric("Total Symbols", len(df_sip))
             st.dataframe(df_sip, use_container_width=True, hide_index=True)
@@ -514,7 +514,7 @@ with tabs[3]:
                 mime="text/csv",
             )
         else:
-            st.info("📉 No Rise-in-OI-with-Slide data found at this time.")
+            st.info("📉 No Short Buildup data found at this time.")
 
 # Footer
 st.markdown("---")
