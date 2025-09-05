@@ -1,4 +1,4 @@
-# app.py - Optimized for deployment
+# app.py - Optimized for deployment (updated for new data_service_v2)
 import io
 import os
 import streamlit as st
@@ -8,6 +8,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import time
 import logging
+from typing import Sequence, Tuple, Optional
 
 # Configure logging for production
 logging.basicConfig(level=logging.INFO)
@@ -47,7 +48,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Cache + Resource functions
+# -----------------------
+# Cached helpers / resources
+# -----------------------
+
 @st.cache_data(ttl=300, show_spinner=False)
 def cached_load_symbol_sets():
     try:
@@ -66,14 +70,35 @@ def cached_load_mcap_cache(cache_path: str):
         logger.error(f"Error loading market cap cache: {e}")
         return None
 
+# Use an inner cached function that takes a tuple for symbols (tuples hash reliably)
 @st.cache_data(ttl=120, show_spinner=False)
-def cached_fetch_rows(symbols, mcap_cache=None, max_workers=4, force_refresh=False):
+def _cached_fetch_rows_impl(symbols_tuple: Tuple[str, ...],
+                            mcap_cache: Optional[dict],
+                            max_workers: int,
+                            force_refresh: bool):
+    """
+    Internal cached implementation that accepts a tuple (hashable) for Streamlit caching.
+    """
+    symbols = list(symbols_tuple)
     try:
-        return fetch_rows(symbols, mcap_cache=mcap_cache, max_workers=max_workers, 
-                         timeout_per=30, force_refresh=force_refresh)
+        return fetch_rows(symbols, mcap_cache=mcap_cache, max_workers=max_workers,
+                          timeout_per=30, force_refresh=force_refresh)
     except Exception as e:
-        logger.error(f"Error fetching rows: {e}")
+        logger.error(f"Error in _cached_fetch_rows_impl: {e}")
         return pd.DataFrame()
+
+def cached_fetch_rows(symbols: Sequence[str],
+                      mcap_cache: Optional[dict] = None,
+                      max_workers: int = 4,
+                      force_refresh: bool = False):
+    """
+    Wrapper that converts symbols -> tuple and calls the cached implementation.
+    """
+    if symbols is None:
+        symbols = []
+    # Normalize to list of strings
+    syms = [s for s in symbols if isinstance(s, str) and s.strip()]
+    return _cached_fetch_rows_impl(tuple(syms), mcap_cache, max_workers, force_refresh)
 
 @st.cache_data(ttl=600, show_spinner=False)
 def cached_fetch_dividends(days_ahead: int = 90):
@@ -91,7 +116,7 @@ def cached_fetch_agms(days_ahead: int = 90):
         logger.error(f"Error fetching AGMs: {e}")
         return []
 
-# NSE client resource
+# NSE client resource (still useful for Rise-in-OI)
 @st.cache_resource
 def get_nse_client():
     from NseUtility import NseUtils
@@ -108,11 +133,11 @@ def cached_fetch_rise_in_oi():
             return {"RIOIRIP": [], "RIOISIP": []}
 
         def dedupe(symbols):
-            seen = {}
+            seen = set()
             result = []
-            for sym in symbols:
+            for sym in (symbols or []):
                 if sym and sym not in seen:
-                    seen[sym] = True
+                    seen.add(sym)
                     result.append(sym)
             return result
 
@@ -125,14 +150,17 @@ def cached_fetch_rise_in_oi():
         logger.error(f"Error fetching Rise in OI: {e}")
         return {"RIOIRIP": [], "RIOISIP": []}
 
-
-# Init session state
+# -----------------------
+# Session state init
+# -----------------------
 if 'last_refresh' not in st.session_state:
     st.session_state.last_refresh = None
 if 'last_dataset' not in st.session_state:
     st.session_state.last_dataset = None
 
-# Main app
+# -----------------------
+# Main UI
+# -----------------------
 st.title("NSE — Large Caps & Candidates")
 st.caption("Real-time NSE stock analysis • Optimized for team use")
 
@@ -146,7 +174,6 @@ with col3:
 
 # Tabs
 tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup"])
-
 
 # ============== TAB 1: Stocks ==============
 with tabs[0]:
@@ -187,7 +214,7 @@ with tabs[0]:
         st.session_state.get("last_dataset") != dataset or
         (auto_refresh and (
             st.session_state.last_refresh is None or 
-            (datetime.now() - st.session_state.last_refresh).seconds > 300
+            (datetime.now() - (st.session_state.last_refresh or datetime.min)).seconds > 300
         ))
     )
 
@@ -217,7 +244,7 @@ with tabs[0]:
             progress_bar.progress(80)
             status_text.text("✅ Processing data...")
             
-            if not df.empty:
+            if isinstance(df, pd.DataFrame) and not df.empty:
                 st.session_state["df"] = df
                 st.session_state["last_dataset"] = dataset
                 st.session_state.last_refresh = datetime.now()
@@ -238,28 +265,28 @@ with tabs[0]:
     # Display data
     df = st.session_state.get("df", pd.DataFrame())
     
-    if df.empty and symbols:
+    if (not isinstance(df, pd.DataFrame) or df.empty) and symbols:
         st.warning("📊 No data available yet. Click 'Refresh Data' to load stock information.")
         st.stop()
-    elif df.empty:
+    elif (not isinstance(df, pd.DataFrame) or df.empty):
         st.error("❌ No symbols found for the selected dataset.")
         st.stop()
 
     # Process dataframe
     df = df.copy()
     df["Sector"] = (
-        df["Sector"]
+        df.get("Sector", "")
         .astype(str)
         .str.strip()
         .replace({"None": "Unknown", "nan": "Unknown"})
     )
 
     # 🔹 Screener data status
-    df["Screener ✅"] = df["eps"].apply(lambda x: "✅" if pd.notnull(x) else "❌")
+    df["Screener ✅"] = df.get("eps").apply(lambda x: "✅" if pd.notnull(x) else "❌")
 
     # PE Slab ordering
     slab_order = ["0-10","10-20","20-30","30-40","40-50","50-100","100+"]
-    df["PE Slab"] = df["PE Slab"].astype(CategoricalDtype(slab_order, ordered=True))
+    df["PE Slab"] = df.get("PE Slab").astype(CategoricalDtype(slab_order, ordered=True))
 
     # Filters (Sector + PE Slab + Sort)
     sector_counts = df["Sector"].value_counts().sort_index()
@@ -314,7 +341,7 @@ with tabs[0]:
         "Symbol", "Name", "MarketCap", "CMP", "eps", "TTM", "Graham's Value",
         "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%",
         "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
-        "Sector", "Screener ✅", "Status"
+        "Sector", "Status"
     ]
 
     view = view.reindex(columns=[c for c in display_cols if c in view.columns])
@@ -466,7 +493,11 @@ with tabs[3]:
 
     if need_fetch_oi:
         if refresh_oi:
-            cached_fetch_rise_in_oi.clear()
+            # Clear the cached function so next call re-fetches
+            try:
+                cached_fetch_rise_in_oi.clear()
+            except Exception:
+                pass
 
         with st.spinner("📡 Fetching Rise in OI data..."):
             oi_data = cached_fetch_rise_in_oi()

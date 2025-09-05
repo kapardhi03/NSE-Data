@@ -24,3 +24,4 @@ __pycache__/NseUtility.cpython-313.pyc
 __pycache__/NseUtility.cpython-313.pyc
 .gitignore
 __pycache__/data_service_v2.cpython-313.pyc
+NSE_Download.py

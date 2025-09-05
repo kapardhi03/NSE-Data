@@ -1,0 +1,4707 @@
+[
+    {
+        "symbol": "HDFCBANK",
+        "eps": {
+            "quarterly_latest": 10.6,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 46.26,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.10007319749495008,
+            "components": {
+                "cagr_3y": 0.10474396250133089,
+                "cagr_5y": 0.1323373874809488,
+                "trend_lr": 0.16760597728800475,
+                "ttm_profit_growth": 0.04
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.21,
+            "5y": 0.21,
+            "3y": 0.23,
+            "ttm": 0.04,
+            "GrowthRate": 0.21
+        }
+    },
+    {
+        "symbol": "ICICIBANK",
+        "eps": {
+            "quarterly_latest": 19.0,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 71.65,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.27349206333115705,
+            "components": {
+                "cagr_3y": 0.2562498285781465,
+                "cagr_5y": 0.3712238301402795,
+                "trend_lr": 0.1557886460736979,
+                "ttm_profit_growth": 0.17
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.4,
+            "3y": 0.27,
+            "ttm": 0.17,
+            "GrowthRate": 0.275
+        }
+    },
+    {
+        "symbol": "TCS",
+        "eps": {
+            "quarterly_latest": 35.27,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 134.2,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.07882387144525432,
+            "components": {
+                "cagr_3y": 0.0860908662356401,
+                "cagr_5y": 0.09259479442478091,
+                "trend_lr": 0.09828797318389171,
+                "ttm_profit_growth": 0.04
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.08,
+            "3y": 0.08,
+            "ttm": 0.04,
+            "GrowthRate": 0.09
+        }
+    },
+    {
+        "symbol": "HINDUNILVR",
+        "eps": {
+            "quarterly_latest": 11.73,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 45.32,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.060539388260964715,
+            "components": {
+                "cagr_3y": 0.062439812265940864,
+                "cagr_5y": 0.07773160709331428,
+                "trend_lr": 0.09823638783780342,
+                "ttm_profit_growth": 0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.09,
+            "3y": 0.05,
+            "ttm": 0.03,
+            "GrowthRate": 0.1
+        }
+    },
+    {
+        "symbol": "INFY",
+        "eps": {
+            "quarterly_latest": 16.66,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 64.32,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0704506973319458,
+            "components": {
+                "cagr_3y": 0.06962175241881452,
+                "cagr_5y": 0.10546607040846179,
+                "trend_lr": 0.09884851705145947,
+                "ttm_profit_growth": 0.02
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.1,
+            "3y": 0.06,
+            "ttm": 0.02,
+            "GrowthRate": 0.09
+        }
+    },
+    {
+        "symbol": "BHARTIARTL",
+        "eps": {
+            "quarterly_latest": 10.43,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 58.85,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 1.089804132147417,
+            "components": {
+                "cagr_3y": 1.011574199108002,
+                "cagr_5y": 0.966723441978053,
+                "trend_lr": 0.17019760823171293,
+                "ttm_profit_growth": 1.47
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.18,
+            "5y": 0.31,
+            "3y": 0.83,
+            "ttm": 1.47,
+            "GrowthRate": 0.245
+        }
+    },
+    {
+        "symbol": "LICI",
+        "eps": {
+            "quarterly_latest": 17.32,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 76.4,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.953813432952991,
+            "components": {
+                "cagr_3y": 1.2713388061341875,
+                "cagr_5y": null,
+                "trend_lr": 1.1194275991244669,
+                "ttm_profit_growth": 0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.78,
+            "3y": 1.27,
+            "ttm": 0.16,
+            "GrowthRate": 0.78
+        }
+    },
+    {
+        "symbol": "ITC",
+        "eps": {
+            "quarterly_latest": 4.19,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 27.77,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.20690527019204302,
+            "components": {
+                "cagr_3y": 0.3093891162424893,
+                "cagr_5y": 0.17403570690266124,
+                "trend_lr": 0.10378366870672795,
+                "ttm_profit_growth": 0.0
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.05,
+            "3y": 0.09,
+            "ttm": 0.0,
+            "GrowthRate": 0.065
+        }
+    },
+    {
+        "symbol": "SBIN",
+        "eps": {
+            "quarterly_latest": 23.76,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 86.91,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2618847467291575,
+            "components": {
+                "cagr_3y": 0.29910833155727445,
+                "cagr_5y": 0.31443526983506764,
+                "trend_lr": 0.29639566146143603,
+                "ttm_profit_growth": 0.09
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.36,
+            "3y": 0.3,
+            "ttm": 0.09,
+            "GrowthRate": 0.26
+        }
+    },
+    {
+        "symbol": "BAJFINANCE",
+        "eps": {
+            "quarterly_latest": 7.56,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 26.77,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2697429276500537,
+            "components": {
+                "cagr_3y": 0.3211092006638643,
+                "cagr_5y": 0.2506277577270719,
+                "trend_lr": 0.312698826766981,
+                "ttm_profit_growth": 0.17
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.34,
+            "5y": 0.26,
+            "3y": 0.33,
+            "ttm": 0.17,
+            "GrowthRate": 0.3
+        }
+    },
+    {
+        "symbol": "HCLTECH",
+        "eps": {
+            "quarterly_latest": 14.16,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 64.08,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.07848234054238115,
+            "components": {
+                "cagr_3y": 0.08810859474011568,
+                "cagr_5y": 0.09476014390774434,
+                "trend_lr": 0.10611109498217197,
+                "ttm_profit_growth": 0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.09,
+            "3y": 0.09,
+            "ttm": 0.03,
+            "GrowthRate": 0.095
+        }
+    },
+    {
+        "symbol": "MARUTI",
+        "eps": {
+            "quarterly_latest": 120.62,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 461.2,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.32269062594350695,
+            "components": {
+                "cagr_3y": 0.5313493270570415,
+                "cagr_5y": 0.19671987471662056,
+                "trend_lr": 0.09503722034200912,
+                "ttm_profit_growth": -0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.35,
+            "3y": 0.72,
+            "ttm": -0.01,
+            "GrowthRate": 0.255
+        }
+    },
+    {
+        "symbol": "LT",
+        "eps": {
+            "quarterly_latest": 26.3,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 109.35,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.16896372620012726,
+            "components": {
+                "cagr_3y": 0.21016486864322048,
+                "cagr_5y": 0.09960430626172334,
+                "trend_lr": 0.1146004520147017,
+                "ttm_profit_growth": 0.17
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.14,
+            "5y": 0.1,
+            "3y": 0.23,
+            "ttm": 0.17,
+            "GrowthRate": 0.12
+        }
+    },
+    {
+        "symbol": "KOTAKBANK",
+        "eps": {
+            "quarterly_latest": 22.49,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 111.29,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.17694665169590917,
+            "components": {
+                "cagr_3y": 0.2225196477851663,
+                "cagr_5y": 0.19895609267775338,
+                "trend_lr": 0.19278534059724062,
+                "ttm_profit_growth": 0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.22,
+            "5y": 0.21,
+            "3y": 0.22,
+            "ttm": 0.03,
+            "GrowthRate": 0.215
+        }
+    },
+    {
+        "symbol": "SUNPHARMA",
+        "eps": {
+            "quarterly_latest": 9.5,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 45.55,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3366306637821067,
+            "components": {
+                "cagr_3y": 0.49471366055507926,
+                "cagr_5y": 0.23757944501522354,
+                "trend_lr": 0.07024572500025705,
+                "ttm_profit_growth": 0.09
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.24,
+            "3y": 0.2,
+            "ttm": 0.09,
+            "GrowthRate": 0.17
+        }
+    },
+    {
+        "symbol": "M&M",
+        "eps": {
+            "quarterly_latest": 32.84,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 103.97,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.6307223547921641,
+            "components": {
+                "cagr_3y": 0.25253564546449736,
+                "cagr_5y": 1.5215151068663846,
+                "trend_lr": 0.09421705291658755,
+                "ttm_profit_growth": 0.24
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 1.13,
+            "3y": 0.27,
+            "ttm": 0.24,
+            "GrowthRate": 0.645
+        }
+    },
+    {
+        "symbol": "NTPC",
+        "eps": {
+            "quarterly_latest": 6.2,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 24.16,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1306642346414699,
+            "components": {
+                "cagr_3y": 0.11992643085814447,
+                "cagr_5y": 0.15567006404132555,
+                "trend_lr": 0.07766787475824044,
+                "ttm_profit_growth": 0.12
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.16,
+            "3y": 0.08,
+            "ttm": 0.12,
+            "GrowthRate": 0.12
+        }
+    },
+    {
+        "symbol": "ULTRACEMCO",
+        "eps": {
+            "quarterly_latest": 75.54,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 204.94,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.03312752070073286,
+            "components": {
+                "cagr_3y": -0.06955259740083042,
+                "cagr_5y": 0.005495926665607831,
+                "trend_lr": 0.12397245902159226,
+                "ttm_profit_growth": 0.0
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.01,
+            "3y": -0.05,
+            "ttm": 0.0,
+            "GrowthRate": 0.065
+        }
+    },
+    {
+        "symbol": "ETERNAL",
+        "eps": {
+            "quarterly_latest": 0.03,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 0.55,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.5,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": -0.5
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.17,
+            "3y": 0.32,
+            "ttm": -0.5,
+            "GrowthRate": 0.17
+        }
+    },
+    {
+        "symbol": "TITAN",
+        "eps": {
+            "quarterly_latest": 12.29,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 37.59,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.14481322857425794,
+            "components": {
+                "cagr_3y": 0.15368426866886287,
+                "cagr_5y": 0.17323698079942162,
+                "trend_lr": 0.17427705744238486,
+                "ttm_profit_growth": 0.08
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.17,
+            "3y": 0.15,
+            "ttm": 0.08,
+            "GrowthRate": 0.16
+        }
+    },
+    {
+        "symbol": "BAJAJFINSV",
+        "eps": {
+            "quarterly_latest": 17.46,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 55.57,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.21556996403054504,
+            "components": {
+                "cagr_3y": 0.2474017517051541,
+                "cagr_5y": 0.21289696059322671,
+                "trend_lr": 0.17898114009961685,
+                "ttm_profit_growth": 0.14
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.18,
+            "5y": 0.21,
+            "3y": 0.25,
+            "ttm": 0.14,
+            "GrowthRate": 0.195
+        }
+    },
+    {
+        "symbol": "AXISBANK",
+        "eps": {
+            "quarterly_latest": 20.13,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 90.58,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3417558277045196,
+            "components": {
+                "cagr_3y": 0.25349604760691413,
+                "cagr_5y": 0.6900260130035418,
+                "trend_lr": 0.1269203982096152,
+                "ttm_profit_growth": 0.04
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.14,
+            "5y": 0.72,
+            "3y": 0.26,
+            "ttm": 0.04,
+            "GrowthRate": 0.43
+        }
+    },
+    {
+        "symbol": "ONGC",
+        "eps": {
+            "quarterly_latest": 7.79,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 28.8,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0034663571403612745,
+            "components": {
+                "cagr_3y": -0.07330966211467327,
+                "cagr_5y": 0.2737372939923264,
+                "trend_lr": 0.07716180918801196,
+                "ttm_profit_growth": -0.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.07,
+            "5y": 0.19,
+            "3y": -0.08,
+            "ttm": -0.21,
+            "GrowthRate": 0.13
+        }
+    },
+    {
+        "symbol": "DMART",
+        "eps": {
+            "quarterly_latest": 11.88,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 41.61,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1599223139089035,
+            "components": {
+                "cagr_3y": 0.21778815922179295,
+                "cagr_5y": 0.15676078099335666,
+                "trend_lr": 0.27647836792588865,
+                "ttm_profit_growth": 0.02
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.29,
+            "5y": 0.16,
+            "3y": 0.22,
+            "ttm": 0.02,
+            "GrowthRate": 0.225
+        }
+    },
+    {
+        "symbol": "BEL",
+        "eps": {
+            "quarterly_latest": 1.33,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 7.28,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2837132053520824,
+            "components": {
+                "cagr_3y": 0.3044251947351704,
+                "cagr_5y": 0.238335359948324,
+                "trend_lr": 0.15400460471982158,
+                "ttm_profit_growth": 0.3
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.24,
+            "3y": 0.3,
+            "ttm": 0.3,
+            "GrowthRate": 0.2
+        }
+    },
+    {
+        "symbol": "HAL",
+        "eps": {
+            "quarterly_latest": 20.69,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 125.07,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.16365917040800965,
+            "components": {
+                "cagr_3y": 0.18083549145502475,
+                "cagr_5y": 0.23747141560165752,
+                "trend_lr": 0.18379701598011589,
+                "ttm_profit_growth": 0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.13,
+            "5y": 0.24,
+            "3y": 0.18,
+            "ttm": 0.01,
+            "GrowthRate": 0.185
+        }
+    },
+    {
+        "symbol": "ADANIPORTS",
+        "eps": {
+            "quarterly_latest": 15.34,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 51.35,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2581420420911762,
+            "components": {
+                "cagr_3y": 0.30453260566632134,
+                "cagr_5y": 0.22625246419338518,
+                "trend_lr": 0.1369780736705135,
+                "ttm_profit_growth": 0.19
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.17,
+            "5y": 0.23,
+            "3y": 0.27,
+            "ttm": 0.19,
+            "GrowthRate": 0.2
+        }
+    },
+    {
+        "symbol": "RELIANCE",
+        "eps": {
+            "quarterly_latest": 19.95,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 51.47,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.07764597956104805,
+            "components": {
+                "cagr_3y": 0.04680558945768043,
+                "cagr_5y": 0.12081061610735944,
+                "trend_lr": 0.12291250973926071,
+                "ttm_profit_growth": 0.09
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.1,
+            "3y": 0.05,
+            "ttm": 0.09,
+            "GrowthRate": 0.11
+        }
+    },
+    {
+        "symbol": "POWERGRID",
+        "eps": {
+            "quarterly_latest": 3.9,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 16.69,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0038062697156976757,
+            "components": {
+                "cagr_3y": -0.026492601120010284,
+                "cagr_5y": 0.07017523425234273,
+                "trend_lr": 0.13259088785084328,
+                "ttm_profit_growth": -0.02
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.09,
+            "3y": 0.03,
+            "ttm": -0.02,
+            "GrowthRate": 0.105
+        }
+    },
+    {
+        "symbol": "TATAMOTORS",
+        "eps": {
+            "quarterly_latest": 10.66,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 75.6,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.13862017386033976,
+            "components": {
+                "cagr_3y": 0.3441494487567456,
+                "cagr_5y": 0.13515149827322315,
+                "trend_lr": 0.018214121387099214,
+                "ttm_profit_growth": -0.37
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.07,
+            "5y": 0.37,
+            "3y": 0.65,
+            "ttm": -0.37,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "ADANIENT",
+        "eps": {
+            "quarterly_latest": 6.36,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 61.62,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.6260838999814715,
+            "components": {
+                "cagr_3y": 1.0589177497584852,
+                "cagr_5y": 0.4287500836740967,
+                "trend_lr": 0.08134189417346271,
+                "ttm_profit_growth": -0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.36,
+            "3y": 0.78,
+            "ttm": -0.16,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "WIPRO",
+        "eps": {
+            "quarterly_latest": 3.18,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 12.54,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.08415557337193381,
+            "components": {
+                "cagr_3y": 0.03993825975014853,
+                "cagr_5y": 0.08062147832286515,
+                "trend_lr": 0.0696459273516652,
+                "ttm_profit_growth": 0.2
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.05,
+            "5y": 0.06,
+            "3y": 0.02,
+            "ttm": 0.2,
+            "GrowthRate": 0.055
+        }
+    },
+    {
+        "symbol": "INDIGO",
+        "eps": {
+            "quarterly_latest": 56.31,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 187.84,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3005156075621923,
+            "components": {
+                "cagr_3y": 0.4767218505870692,
+                "cagr_5y": null,
+                "trend_lr": 0.5079402060586211,
+                "ttm_profit_growth": -0.14
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.54,
+            "3y": 0.43,
+            "ttm": -0.14,
+            "GrowthRate": 0.54
+        }
+    },
+    {
+        "symbol": "ASIANPAINT",
+        "eps": {
+            "quarterly_latest": 11.47,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 38.23,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0036544038396284506,
+            "components": {
+                "cagr_3y": 0.06565891882413655,
+                "cagr_5y": 0.06274981475853392,
+                "trend_lr": 0.12678535756195441,
+                "ttm_profit_growth": -0.24
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.08,
+            "3y": 0.08,
+            "ttm": -0.24,
+            "GrowthRate": 0.095
+        }
+    },
+    {
+        "symbol": "JIOFIN",
+        "eps": {
+            "quarterly_latest": 0.51,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 2.54,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.01,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": 0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": 0.01,
+            "GrowthRate": 0.01
+        }
+    },
+    {
+        "symbol": "BAJAJ-AUTO",
+        "eps": {
+            "quarterly_latest": 79.15,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 262.29,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.049280315241884705,
+            "components": {
+                "cagr_3y": 0.07171591900773167,
+                "cagr_5y": 0.07807451912672958,
+                "trend_lr": 0.08426562301615736,
+                "ttm_profit_growth": -0.05
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.09,
+            "5y": 0.07,
+            "3y": 0.1,
+            "ttm": -0.05,
+            "GrowthRate": 0.08
+        }
+    },
+    {
+        "symbol": "NESTLEIND",
+        "eps": {
+            "quarterly_latest": 3.35,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 16.63,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.22,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": 0.03414378894126102,
+                "ttm_profit_growth": -0.22
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": -0.22,
+            "GrowthRate": -0.22
+        }
+    },
+    {
+        "symbol": "JSWSTEEL",
+        "eps": {
+            "quarterly_latest": 8.93,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 14.33,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.28725411950799734,
+            "components": {
+                "cagr_3y": -0.44862937542390724,
+                "cagr_5y": -0.02979810598681243,
+                "trend_lr": 0.19312025179010028,
+                "ttm_profit_growth": -0.27
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": -0.03,
+            "3y": -0.43,
+            "ttm": -0.27,
+            "GrowthRate": 0.025
+        }
+    },
+    {
+        "symbol": "COALINDIA",
+        "eps": {
+            "quarterly_latest": 14.19,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 57.37,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.15827431345315107,
+            "components": {
+                "cagr_3y": 0.2675526307667364,
+                "cagr_5y": 0.16165999356594285,
+                "trend_lr": 0.10887380318946271,
+                "ttm_profit_growth": -0.12
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.16,
+            "3y": 0.27,
+            "ttm": -0.12,
+            "GrowthRate": 0.13
+        }
+    },
+    {
+        "symbol": "TATASTEEL",
+        "eps": {
+            "quarterly_latest": 1.66,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 2.74,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.17576067652074306,
+            "components": {
+                "cagr_3y": -0.24073727980950255,
+                "cagr_5y": -0.21290227858168576,
+                "trend_lr": 0.021241257137115,
+                "ttm_profit_growth": 1.8
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.77,
+            "3y": -0.55,
+            "ttm": 1.8,
+            "GrowthRate": 0.44
+        }
+    },
+    {
+        "symbol": "IOC",
+        "eps": {
+            "quarterly_latest": 4.83,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 9.63,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.20280651754629297,
+            "components": {
+                "cagr_3y": -0.1848613042822369,
+                "cagr_5y": -0.04791955135058168,
+                "trend_lr": 0.11646421765557591,
+                "ttm_profit_growth": -0.48
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.22,
+            "3y": -0.22,
+            "ttm": -0.48,
+            "GrowthRate": 0.17
+        }
+    },
+    {
+        "symbol": "TRENT",
+        "eps": {
+            "quarterly_latest": 12.09,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 43.51,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.9870118822932794,
+            "components": {
+                "cagr_3y": 1.444129838738748,
+                "cagr_5y": 0.7164898764130179,
+                "trend_lr": 0.37733844878953104,
+                "ttm_profit_growth": 0.25
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.48,
+            "5y": 0.67,
+            "3y": 1.37,
+            "ttm": 0.25,
+            "GrowthRate": 0.575
+        }
+    },
+    {
+        "symbol": "ADANIPOWER",
+        "eps": {
+            "quarterly_latest": 8.78,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 33.55,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.39462785326715083,
+            "components": {
+                "cagr_3y": 0.3813000905566699,
+                "cagr_5y": 0.8265926932960528,
+                "trend_lr": 0.9986793081896583,
+                "ttm_profit_growth": -0.22
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.28,
+            "5y": 0.66,
+            "3y": 0.38,
+            "ttm": -0.22,
+            "GrowthRate": 0.47
+        }
+    },
+    {
+        "symbol": "GRASIM",
+        "eps": {
+            "quarterly_latest": 20.85,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 54.46,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.15993728252994405,
+            "components": {
+                "cagr_3y": -0.21119365320548278,
+                "cagr_5y": -0.03446818642400884,
+                "trend_lr": 0.07146185524026194,
+                "ttm_profit_growth": -0.22
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.09,
+            "5y": -0.06,
+            "3y": -0.21,
+            "ttm": -0.22,
+            "GrowthRate": 0.015
+        }
+    },
+    {
+        "symbol": "HYUNDAI",
+        "eps": {
+            "quarterly_latest": 16.85,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 69.41,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.11,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": -0.11
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": 0.25,
+            "ttm": -0.11,
+            "GrowthRate": 0.25
+        }
+    },
+    {
+        "symbol": "DLF",
+        "eps": {
+            "quarterly_latest": 3.08,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 17.64,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.38437399330028144,
+            "components": {
+                "cagr_3y": 0.4278261081512622,
+                "cagr_5y": 0.24153646408216778,
+                "trend_lr": 0.16558262699661253,
+                "ttm_profit_growth": 0.49
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.24,
+            "5y": 0.91,
+            "3y": 0.41,
+            "ttm": 0.49,
+            "GrowthRate": 0.575
+        }
+    },
+    {
+        "symbol": "HINDZINC",
+        "eps": {
+            "quarterly_latest": 5.29,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 24.5,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.09457875752265986,
+            "components": {
+                "cagr_3y": 0.024410260531723793,
+                "cagr_5y": null,
+                "trend_lr": 0.030859934108599996,
+                "ttm_profit_growth": 0.27
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": 0.03,
+            "ttm": 0.27,
+            "GrowthRate": 0.03
+        }
+    },
+    {
+        "symbol": "SBILIFE",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "VBL",
+        "eps": {
+            "quarterly_latest": 3.89,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 7.67,
+            "annual_year": "Dec 2024"
+        },
+        "growth": {
+            "estimate": 0.42036747682436,
+            "components": {
+                "cagr_3y": 0.5303609084277756,
+                "cagr_5y": 0.3972900753682407,
+                "trend_lr": 0.464103579657285,
+                "ttm_profit_growth": 0.18
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.63,
+            "5y": 0.41,
+            "3y": 0.55,
+            "ttm": 0.18,
+            "GrowthRate": 0.52
+        }
+    },
+    {
+        "symbol": "EICHERMOT",
+        "eps": {
+            "quarterly_latest": 43.95,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 172.69,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.30072787369671083,
+            "components": {
+                "cagr_3y": 0.41217444378559875,
+                "cagr_5y": 0.2088021726797049,
+                "trend_lr": 0.18288447571129152,
+                "ttm_profit_growth": 0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.21,
+            "3y": 0.41,
+            "ttm": 0.16,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "VEDL",
+        "eps": {
+            "quarterly_latest": 8.14,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 38.33,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.30102108939964994,
+            "components": {
+                "cagr_3y": -0.08829711011170904,
+                "cagr_5y": 0.15056548151834814,
+                "trend_lr": 0.02048281848840361,
+                "ttm_profit_growth": 1.5
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.22,
+            "5y": 0.02,
+            "3y": -0.1,
+            "ttm": 1.5,
+            "GrowthRate": 0.12
+        }
+    },
+    {
+        "symbol": "IRFC",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "PIDILITIND",
+        "eps": {
+            "quarterly_latest": 13.22,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 40.82,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1724123310109572,
+            "components": {
+                "cagr_3y": 0.19768383514075305,
+                "cagr_5y": 0.13190137813526892,
+                "trend_lr": 0.12478484401212397,
+                "ttm_profit_growth": 0.17
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.13,
+            "3y": 0.2,
+            "ttm": 0.17,
+            "GrowthRate": 0.14
+        }
+    },
+    {
+        "symbol": "HDFCLIFE",
+        "eps": {
+            "quarterly_latest": 2.54,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 8.41,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0976703622875832,
+            "components": {
+                "cagr_3y": 0.10224664098532799,
+                "cagr_5y": 0.05515680598306405,
+                "trend_lr": 0.07334400238302208,
+                "ttm_profit_growth": 0.15
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.05,
+            "3y": 0.08,
+            "ttm": 0.15,
+            "GrowthRate": 0.065
+        }
+    },
+    {
+        "symbol": "DIVISLAB",
+        "eps": {
+            "quarterly_latest": 20.53,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 82.53,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.05748739117165627,
+            "components": {
+                "cagr_3y": -0.09547683273493823,
+                "cagr_5y": 0.09741935846375127,
+                "trend_lr": 0.10328138817256294,
+                "ttm_profit_growth": 0.38
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.1,
+            "3y": -0.1,
+            "ttm": 0.38,
+            "GrowthRate": 0.1
+        }
+    },
+    {
+        "symbol": "TECHM",
+        "eps": {
+            "quarterly_latest": 11.65,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 43.43,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.11831928839138549,
+            "components": {
+                "cagr_3y": -0.08808530240366996,
+                "cagr_5y": 0.00787313197740147,
+                "trend_lr": 0.0329295670766967,
+                "ttm_profit_growth": 0.8
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.04,
+            "5y": 0.0,
+            "3y": -0.11,
+            "ttm": 0.8,
+            "GrowthRate": 0.02
+        }
+    },
+    {
+        "symbol": "SOLARINDS",
+        "eps": {
+            "quarterly_latest": 37.43,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 133.65,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3773935897371737,
+            "components": {
+                "cagr_3y": 0.3993899023737175,
+                "cagr_5y": 0.3523287951677163,
+                "trend_lr": 0.22014939731702876,
+                "ttm_profit_growth": 0.36
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.36,
+            "3y": 0.42,
+            "ttm": 0.36,
+            "GrowthRate": 0.295
+        }
+    },
+    {
+        "symbol": "LTIM",
+        "eps": {
+            "quarterly_latest": 42.32,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 155.21,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.015795846349374518,
+            "components": {
+                "cagr_3y": -0.11677345465381561,
+                "cagr_5y": 0.1219696032584443,
+                "trend_lr": 0.01686974929628615,
+                "ttm_profit_growth": 0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.2,
+            "5y": 0.25,
+            "3y": 0.05,
+            "ttm": 0.03,
+            "GrowthRate": 0.225
+        }
+    },
+    {
+        "symbol": "GODREJCP",
+        "eps": {
+            "quarterly_latest": 4.42,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 18.11,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.014587319189028123,
+            "components": {
+                "cagr_3y": 0.024734704861546053,
+                "cagr_5y": -0.04593344413914968,
+                "trend_lr": 0.09247067160517775,
+                "ttm_profit_growth": 0.08
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.04,
+            "3y": 0.02,
+            "ttm": 0.08,
+            "GrowthRate": 0.06
+        }
+    },
+    {
+        "symbol": "BAJAJHLDNG",
+        "eps": {
+            "quarterly_latest": 313.27,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 585.9,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.12233287971264027,
+            "components": {
+                "cagr_3y": 0.1715056943915685,
+                "cagr_5y": 0.1686001083895201,
+                "trend_lr": 0.12344079134902186,
+                "ttm_profit_growth": -0.07
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.17,
+            "3y": 0.17,
+            "ttm": -0.07,
+            "GrowthRate": 0.145
+        }
+    },
+    {
+        "symbol": "BPCL",
+        "eps": {
+            "quarterly_latest": 15.76,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 30.74,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1074014088648891,
+            "components": {
+                "cagr_3y": 0.045095160303593174,
+                "cagr_5y": 0.34284609571030833,
+                "trend_lr": 0.07967872264932296,
+                "ttm_profit_growth": -0.09
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.25,
+            "3y": 0.08,
+            "ttm": -0.09,
+            "GrowthRate": 0.18
+        }
+    },
+    {
+        "symbol": "PFC",
+        "eps": {
+            "quarterly_latest": 20.81,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 69.67,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.20293626039793586,
+            "components": {
+                "cagr_3y": 0.17938205791014283,
+                "cagr_5y": 0.2641507714762148,
+                "trend_lr": 0.16497612118733085,
+                "ttm_profit_growth": 0.17
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.14,
+            "5y": 0.26,
+            "3y": 0.18,
+            "ttm": 0.17,
+            "GrowthRate": 0.2
+        }
+    },
+    {
+        "symbol": "ADANIGREEN",
+        "eps": {
+            "quarterly_latest": 4.39,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 9.12,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.41449388617161337,
+            "components": {
+                "cagr_3y": 0.4282914406402587,
+                "cagr_5y": null,
+                "trend_lr": 0.5891303469906415,
+                "ttm_profit_growth": 0.38
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 1.27,
+            "3y": 0.56,
+            "ttm": 0.38,
+            "GrowthRate": 1.27
+        }
+    },
+    {
+        "symbol": "BRITANNIA",
+        "eps": {
+            "quarterly_latest": 21.62,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 90.45,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.08864877086535158,
+            "components": {
+                "cagr_3y": 0.12627752868855735,
+                "cagr_5y": 0.09170002173690972,
+                "trend_lr": 0.15356624598283464,
+                "ttm_profit_growth": -0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.09,
+            "3y": 0.13,
+            "ttm": -0.01,
+            "GrowthRate": 0.12
+        }
+    },
+    {
+        "symbol": "AMBUJACEM",
+        "eps": {
+            "quarterly_latest": 3.2,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 16.92,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.13431556273529496,
+            "components": {
+                "cagr_3y": 0.06518270828357897,
+                "cagr_5y": 0.09908069531168495,
+                "trend_lr": 0.0910933243017531,
+                "ttm_profit_growth": 0.36
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.15,
+            "3y": 0.13,
+            "ttm": 0.36,
+            "GrowthRate": 0.13
+        }
+    },
+    {
+        "symbol": "CIPLA",
+        "eps": {
+            "quarterly_latest": 16.06,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 65.28,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.26484758468169955,
+            "components": {
+                "cagr_3y": 0.2791503391892878,
+                "cagr_5y": 0.2775747169568523,
+                "trend_lr": 0.13816403227832175,
+                "ttm_profit_growth": 0.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.29,
+            "3y": 0.26,
+            "ttm": 0.21,
+            "GrowthRate": 0.225
+        }
+    },
+    {
+        "symbol": "LODHA",
+        "eps": {
+            "quarterly_latest": 6.76,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 27.71,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3342188325406453,
+            "components": {
+                "cagr_3y": 0.3042415423906213,
+                "cagr_5y": 0.2469935378177821,
+                "trend_lr": -0.029195527349205164,
+                "ttm_profit_growth": 0.54
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.13,
+            "5y": 0.31,
+            "3y": 0.32,
+            "ttm": 0.54,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "TATAPOWER",
+        "eps": {
+            "quarterly_latest": 3.32,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 12.43,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.26320148525279347,
+            "components": {
+                "cagr_3y": 0.31631008530976135,
+                "cagr_5y": 0.2701548086597092,
+                "trend_lr": 0.22989421213541705,
+                "ttm_profit_growth": 0.12
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.37,
+            "5y": 0.46,
+            "3y": 0.21,
+            "ttm": 0.12,
+            "GrowthRate": 0.415
+        }
+    },
+    {
+        "symbol": "HDFCAMC",
+        "eps": {
+            "quarterly_latest": 34.95,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 115.07,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.26,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": 0.3135623677112349,
+                "ttm_profit_growth": 0.26
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": 0.26,
+            "GrowthRate": 0.26
+        }
+    },
+    {
+        "symbol": "ENRIN",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "CHOLAFIN",
+        "eps": {
+            "quarterly_latest": 13.53,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 50.69,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2614856291906686,
+            "components": {
+                "cagr_3y": 0.24558872072476357,
+                "cagr_5y": 0.315637562760956,
+                "trend_lr": 0.22889232781737623,
+                "ttm_profit_growth": 0.22
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.25,
+            "5y": 0.32,
+            "3y": 0.26,
+            "ttm": 0.22,
+            "GrowthRate": 0.285
+        }
+    },
+    {
+        "symbol": "TORNTPHARM",
+        "eps": {
+            "quarterly_latest": 16.19,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 56.47,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.25664521736145474,
+            "components": {
+                "cagr_3y": 0.34964307552640683,
+                "cagr_5y": 0.13274559866083768,
+                "trend_lr": 0.06573266564366453,
+                "ttm_profit_growth": 0.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.14,
+            "3y": 0.21,
+            "ttm": 0.21,
+            "GrowthRate": 0.12
+        }
+    },
+    {
+        "symbol": "PNB",
+        "eps": {
+            "quarterly_latest": 1.84,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 16.08,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.6843133982616462,
+            "components": {
+                "cagr_3y": 0.6608343148656046,
+                "cagr_5y": 0.8996541360961465,
+                "trend_lr": -0.04534951305433532,
+                "ttm_profit_growth": 0.42
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.18,
+            "5y": 1.11,
+            "3y": 0.69,
+            "ttm": 0.42,
+            "GrowthRate": 0.645
+        }
+    },
+    {
+        "symbol": "TVSMOTOR",
+        "eps": {
+            "quarterly_latest": 12.84,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 47.06,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3845727753025755,
+            "components": {
+                "cagr_3y": 0.43486832649161955,
+                "cagr_5y": 0.29046204018921906,
+                "trend_lr": 0.19748624518847802,
+                "ttm_profit_growth": 0.4
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.22,
+            "5y": 0.27,
+            "3y": 0.41,
+            "ttm": 0.4,
+            "GrowthRate": 0.245
+        }
+    },
+    {
+        "symbol": "BANKBARODA",
+        "eps": {
+            "quarterly_latest": 6.71,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 40.06,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.44074325764067795,
+            "components": {
+                "cagr_3y": 0.38190988835362094,
+                "cagr_5y": 0.8192943782128916,
+                "trend_lr": 0.13349343184040796,
+                "ttm_profit_growth": 0.02
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.18,
+            "5y": 0.86,
+            "3y": 0.38,
+            "ttm": 0.02,
+            "GrowthRate": 0.52
+        }
+    },
+    {
+        "symbol": "BOSCHLTD",
+        "eps": {
+            "quarterly_latest": 378.42,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 683.27,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.19956794769247863,
+            "components": {
+                "cagr_3y": 0.18264999070333454,
+                "cagr_5y": 0.2541431744693712,
+                "trend_lr": 0.03092738136594564,
+                "ttm_profit_growth": 0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.13,
+            "3y": 0.18,
+            "ttm": 0.16,
+            "GrowthRate": 0.13
+        }
+    },
+    {
+        "symbol": "SHRIRAMFIN",
+        "eps": {
+            "quarterly_latest": 11.48,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 50.81,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2708957534982134,
+            "components": {
+                "cagr_3y": 0.3617803803137456,
+                "cagr_5y": 0.20668521113780192,
+                "trend_lr": 0.1621802970349624,
+                "ttm_profit_growth": 0.14
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.27,
+            "3y": 0.44,
+            "ttm": 0.14,
+            "GrowthRate": 0.25
+        }
+    },
+    {
+        "symbol": "INDHOTEL",
+        "eps": {
+            "quarterly_latest": 2.08,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 13.4,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.6555614035501043,
+            "components": {
+                "cagr_3y": 0.7099759466766968,
+                "cagr_5y": 0.7752447673725198,
+                "trend_lr": 0.7473821758027561,
+                "ttm_profit_growth": 0.34
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.26,
+            "5y": 0.43,
+            "3y": 0.97,
+            "ttm": 0.34,
+            "GrowthRate": 0.345
+        }
+    },
+    {
+        "symbol": "MAXHEALTH",
+        "eps": {
+            "quarterly_latest": 3.17,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 11.07,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.45482489139543686,
+            "components": {
+                "cagr_3y": 0.210563783793434,
+                "cagr_5y": 1.071809998329066,
+                "trend_lr": 0.9999001398599523,
+                "ttm_profit_growth": 0.14
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.64,
+            "3y": 0.23,
+            "ttm": 0.14,
+            "GrowthRate": 0.64
+        }
+    },
+    {
+        "symbol": "SHREECEM",
+        "eps": {
+            "quarterly_latest": 178.12,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 311.18,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.18433429631300355,
+            "components": {
+                "cagr_3y": -0.21622705691073796,
+                "cagr_5y": -0.06073589285878189,
+                "trend_lr": 0.08609861510526051,
+                "ttm_profit_growth": -0.29
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.03,
+            "5y": -0.06,
+            "3y": -0.22,
+            "ttm": -0.29,
+            "GrowthRate": -0.015
+        }
+    },
+    {
+        "symbol": "SIEMENS",
+        "eps": {
+            "quarterly_latest": 11.88,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 76.29,
+            "annual_year": "Sep 2024"
+        },
+        "growth": {
+            "estimate": 0.20371168129457892,
+            "components": {
+                "cagr_3y": 0.35640919569584906,
+                "cagr_5y": 0.19835694482218136,
+                "trend_lr": 0.06980348228226152,
+                "ttm_profit_growth": -0.17
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.25,
+            "5y": 0.19,
+            "3y": 0.32,
+            "ttm": -0.17,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "MAZDOCK",
+        "eps": {
+            "quarterly_latest": 11.21,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 59.83,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.39456748073360204,
+            "components": {
+                "cagr_3y": 0.5809969880453725,
+                "cagr_5y": 0.38689662236971945,
+                "trend_lr": -0.10371680988414289,
+                "ttm_profit_growth": -0.06
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.17,
+            "5y": 0.38,
+            "3y": 0.57,
+            "ttm": -0.06,
+            "GrowthRate": 0.275
+        }
+    },
+    {
+        "symbol": "APOLLOHOSP",
+        "eps": {
+            "quarterly_latest": 30.1,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 100.56,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2348485935496016,
+            "components": {
+                "cagr_3y": 0.11054704664655612,
+                "cagr_5y": 0.25191690075441175,
+                "trend_lr": 0.15906634377515427,
+                "ttm_profit_growth": 0.52
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.34,
+            "3y": 0.18,
+            "ttm": 0.52,
+            "GrowthRate": 0.25
+        }
+    },
+    {
+        "symbol": "GAIL",
+        "eps": {
+            "quarterly_latest": 3.6,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 18.93,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.00426633444981224,
+            "components": {
+                "cagr_3y": 0.00951070893174033,
+                "cagr_5y": 0.06326103694772534,
+                "trend_lr": 0.13795995290634022,
+                "ttm_profit_growth": -0.14
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.13,
+            "5y": 0.02,
+            "3y": -0.05,
+            "ttm": -0.14,
+            "GrowthRate": 0.075
+        }
+    },
+    {
+        "symbol": "MUTHOOTFIN",
+        "eps": {
+            "quarterly_latest": 50.22,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 132.84,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.15899078560811014,
+            "components": {
+                "cagr_3y": 0.0989902937061613,
+                "cagr_5y": 0.11165212918343159,
+                "trend_lr": 0.22625779829797854,
+                "ttm_profit_growth": 0.38
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.11,
+            "3y": 0.1,
+            "ttm": 0.38,
+            "GrowthRate": 0.17
+        }
+    },
+    {
+        "symbol": "POLYCAB",
+        "eps": {
+            "quarterly_latest": 39.34,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 134.28,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.26327078723215325,
+            "components": {
+                "cagr_3y": 0.302274643235253,
+                "cagr_5y": 0.21377821871508917,
+                "trend_lr": 0.27465538271980505,
+                "ttm_profit_growth": 0.24
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.28,
+            "5y": 0.21,
+            "3y": 0.29,
+            "ttm": 0.24,
+            "GrowthRate": 0.245
+        }
+    },
+    {
+        "symbol": "CGPOWER",
+        "eps": {
+            "quarterly_latest": 1.76,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 6.37,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.25309115961357076,
+            "components": {
+                "cagr_3y": 0.0021019504831749636,
+                "cagr_5y": 0.7668006145732775,
+                "trend_lr": 0.3071358119477521,
+                "ttm_profit_growth": 0.11
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.34,
+            "3y": 0.11,
+            "ttm": 0.11,
+            "GrowthRate": 0.245
+        }
+    },
+    {
+        "symbol": "HINDALCO",
+        "eps": {
+            "quarterly_latest": 17.82,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 71.2,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.24275782547643637,
+            "components": {
+                "cagr_3y": 0.05231621183991053,
+                "cagr_5y": 0.3353323985216037,
+                "trend_lr": 0.2585051389758859,
+                "ttm_profit_growth": 0.58
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.28,
+            "5y": 0.33,
+            "3y": 0.06,
+            "ttm": 0.58,
+            "GrowthRate": 0.305
+        }
+    },
+    {
+        "symbol": "CUMMINSIND",
+        "eps": {
+            "quarterly_latest": 21.79,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 72.15,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2460662473299204,
+            "components": {
+                "cagr_3y": 0.28910438056045407,
+                "cagr_5y": 0.231713523498978,
+                "trend_lr": 0.10219855937839939,
+                "ttm_profit_growth": 0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.22,
+            "3y": 0.35,
+            "ttm": 0.16,
+            "GrowthRate": 0.165
+        }
+    },
+    {
+        "symbol": "SWIGGY",
+        "eps": {
+            "quarterly_latest": -4.8,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": -13.63,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.04,
+            "3y": 0.04,
+            "ttm": -0.57,
+            "GrowthRate": 0.04
+        }
+    },
+    {
+        "symbol": "DRREDDY",
+        "eps": {
+            "quarterly_latest": 16.99,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 67.77,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.25815600076655465,
+            "components": {
+                "cagr_3y": 0.3721862558599027,
+                "cagr_5y": 0.22687624278867768,
+                "trend_lr": 0.11092595765196811,
+                "ttm_profit_growth": 0.02
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.09,
+            "5y": 0.22,
+            "3y": 0.38,
+            "ttm": 0.02,
+            "GrowthRate": 0.155
+        }
+    },
+    {
+        "symbol": "DIXON",
+        "eps": {
+            "quarterly_latest": 37.2,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 181.87,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.7506552086203295,
+            "components": {
+                "cagr_3y": 0.7836556381643545,
+                "cagr_5y": 0.5427579651271746,
+                "trend_lr": 0.25625339146681103,
+                "ttm_profit_growth": 0.98
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.52,
+            "5y": 0.45,
+            "3y": 0.6,
+            "ttm": 0.98,
+            "GrowthRate": 0.485
+        }
+    },
+    {
+        "symbol": "HEROMOTOCO",
+        "eps": {
+            "quarterly_latest": 85.26,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 218.91,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.17520976940022512,
+            "components": {
+                "cagr_3y": 0.2359425461380671,
+                "cagr_5y": 0.0374616544373052,
+                "trend_lr": 0.03027436753207824,
+                "ttm_profit_growth": 0.23
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.07,
+            "5y": 0.07,
+            "3y": 0.24,
+            "ttm": 0.23,
+            "GrowthRate": 0.07
+        }
+    },
+    {
+        "symbol": "ABB",
+        "eps": {
+            "quarterly_latest": 6.87,
+            "quarterly_quarter": "Jun 2022",
+            "annual_prev": 6.65,
+            "annual_year": "Dec 2012"
+        },
+        "growth": {
+            "estimate": -0.25,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": -0.25
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": -0.25,
+            "GrowthRate": -0.25
+        }
+    },
+    {
+        "symbol": "TATACONSUM",
+        "eps": {
+            "quarterly_latest": 3.38,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 12.92,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.11232836424615142,
+            "components": {
+                "cagr_3y": 0.09725580283993152,
+                "cagr_5y": 0.21900154275395223,
+                "trend_lr": 0.09765001738574264,
+                "ttm_profit_growth": -0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.15,
+            "3y": 0.09,
+            "ttm": -0.01,
+            "GrowthRate": 0.15
+        }
+    },
+    {
+        "symbol": "MANKIND",
+        "eps": {
+            "quarterly_latest": 10.62,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 48.26,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.08668003585051304,
+            "components": {
+                "cagr_3y": 0.1048813946370244,
+                "cagr_5y": 0.13413112844000286,
+                "trend_lr": -0.11091053397178008,
+                "ttm_profit_growth": -0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.12,
+            "3y": 0.08,
+            "ttm": -0.03,
+            "GrowthRate": 0.135
+        }
+    },
+    {
+        "symbol": "JINDALSTEL",
+        "eps": {
+            "quarterly_latest": 14.65,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 27.57,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.15297890095564123,
+            "components": {
+                "cagr_3y": -0.21225457902883205,
+                "cagr_5y": 0.05716129519591595,
+                "trend_lr": 0.06695147033389337,
+                "ttm_profit_growth": -0.32
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.31,
+            "5y": 1.18,
+            "3y": -0.16,
+            "ttm": -0.32,
+            "GrowthRate": 0.745
+        }
+    },
+    {
+        "symbol": "ZYDUSLIFE",
+        "eps": {
+            "quarterly_latest": 14.58,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 44.97,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1224299983984031,
+            "components": {
+                "cagr_3y": 0.00859576199624379,
+                "cagr_5y": 0.313773724667604,
+                "trend_lr": 0.1343056388059214,
+                "ttm_profit_growth": 0.12
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.26,
+            "3y": 0.02,
+            "ttm": 0.12,
+            "GrowthRate": 0.205
+        }
+    },
+    {
+        "symbol": "IDBI",
+        "eps": {
+            "quarterly_latest": 1.88,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 7.1,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2854375093074648,
+            "components": {
+                "cagr_3y": 0.4436063439864453,
+                "cagr_5y": 0.038781124380807164,
+                "trend_lr": 0.024833270140289354,
+                "ttm_profit_growth": 0.26
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.21,
+            "3y": 0.44,
+            "ttm": 0.26,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "MOTHERSON",
+        "eps": {
+            "quarterly_latest": 0.48,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 3.6,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.36847894117823965,
+            "components": {
+                "cagr_3y": 0.6116399210036987,
+                "cagr_5y": 0.168863268921301,
+                "trend_lr": 0.03921067230871311,
+                "ttm_profit_growth": 0.06
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.15,
+            "5y": 0.26,
+            "3y": 0.6,
+            "ttm": 0.06,
+            "GrowthRate": 0.205
+        }
+    },
+    {
+        "symbol": "RECLTD",
+        "eps": {
+            "quarterly_latest": 16.96,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 60.32,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.19115283209445905,
+            "components": {
+                "cagr_3y": 0.16539762322095353,
+                "cagr_5y": 0.2615134016132743,
+                "trend_lr": 0.11388025696981852,
+                "ttm_profit_growth": 0.15
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.26,
+            "3y": 0.17,
+            "ttm": 0.15,
+            "GrowthRate": 0.19
+        }
+    },
+    {
+        "symbol": "UNITDSPR",
+        "eps": {
+            "quarterly_latest": 5.73,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 21.75,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.19948595142818076,
+            "components": {
+                "cagr_3y": 0.2402754194063157,
+                "cagr_5y": 0.19116080575007643,
+                "trend_lr": 0.3001379600924541,
+                "ttm_profit_growth": 0.11
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.13,
+            "5y": 0.2,
+            "3y": 0.17,
+            "ttm": 0.11,
+            "GrowthRate": 0.165
+        }
+    },
+    {
+        "symbol": "CANBK",
+        "eps": {
+            "quarterly_latest": 3.52,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 19.34,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.43999938019291446,
+            "components": {
+                "cagr_3y": 0.4203135565563869,
+                "cagr_5y": 0.6461420063824035,
+                "trend_lr": 0.1280200875391595,
+                "ttm_profit_growth": 0.18
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.2,
+            "5y": 0.61,
+            "3y": 0.42,
+            "ttm": 0.18,
+            "GrowthRate": 0.405
+        }
+    },
+    {
+        "symbol": "BAJAJHFL",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "UNIONBANK",
+        "eps": {
+            "quarterly_latest": 5.8,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 23.62,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.36202447061310056,
+            "components": {
+                "cagr_3y": 0.45299144095683874,
+                "cagr_5y": 0.2317625004489372,
+                "trend_lr": -0.04485779766786169,
+                "ttm_profit_growth": 0.33
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.26,
+            "5y": 0.51,
+            "3y": 0.51,
+            "ttm": 0.33,
+            "GrowthRate": 0.385
+        }
+    },
+    {
+        "symbol": "ADANIENSOL",
+        "eps": {
+            "quarterly_latest": 4.27,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 8.82,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.22379584495590557,
+            "components": {
+                "cagr_3y": -0.06956760691216712,
+                "cagr_5y": 0.05526549470663045,
+                "trend_lr": 0.12102683477525833,
+                "ttm_profit_growth": 1.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.8,
+            "5y": 0.26,
+            "3y": 0.25,
+            "ttm": 1.21,
+            "GrowthRate": 0.53
+        }
+    },
+    {
+        "symbol": "DABUR",
+        "eps": {
+            "quarterly_latest": 2.9,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 9.97,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0043036664868773295,
+            "components": {
+                "cagr_3y": 0.0043845417352672555,
+                "cagr_5y": 0.040371318730812344,
+                "trend_lr": 0.05842845214092618,
+                "ttm_profit_growth": -0.05
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.05,
+            "5y": 0.03,
+            "3y": -0.01,
+            "ttm": -0.05,
+            "GrowthRate": 0.04
+        }
+    },
+    {
+        "symbol": "MARICO",
+        "eps": {
+            "quarterly_latest": 3.89,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 12.57,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.09842248326898594,
+            "components": {
+                "cagr_3y": 0.09860687746116237,
+                "cagr_5y": 0.0970634817946825,
+                "trend_lr": 0.10722341327218055,
+                "ttm_profit_growth": 0.1
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.11,
+            "5y": 0.09,
+            "3y": 0.1,
+            "ttm": 0.1,
+            "GrowthRate": 0.1
+        }
+    },
+    {
+        "symbol": "WAAREEENER",
+        "eps": {
+            "quarterly_latest": 25.94,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 65.0,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 1.2886901476137627,
+            "components": {
+                "cagr_3y": 1.5676000615620995,
+                "cagr_5y": 0.9829670561090431,
+                "trend_lr": 1.266399130006854,
+                "ttm_profit_growth": 1.05
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 1.14,
+            "3y": 1.92,
+            "ttm": 1.05,
+            "GrowthRate": 1.14
+        }
+    },
+    {
+        "symbol": "GMRAIRPORT",
+        "eps": {
+            "quarterly_latest": -0.2,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": -0.37,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.34,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": -0.34
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.06,
+            "5y": 0.11,
+            "3y": 0.03,
+            "ttm": -0.34,
+            "GrowthRate": 0.085
+        }
+    },
+    {
+        "symbol": "HAVELLS",
+        "eps": {
+            "quarterly_latest": 5.55,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 23.48,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.08217263139700945,
+            "components": {
+                "cagr_3y": 0.07124360362739424,
+                "cagr_5y": 0.14850276527770778,
+                "trend_lr": 0.1032940924042347,
+                "ttm_profit_growth": 0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.14,
+            "5y": 0.15,
+            "3y": 0.07,
+            "ttm": 0.01,
+            "GrowthRate": 0.145
+        }
+    },
+    {
+        "symbol": "INDUSTOWER",
+        "eps": {
+            "quarterly_latest": 6.44,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 36.85,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2205377619195028,
+            "components": {
+                "cagr_3y": 0.15931676345032408,
+                "cagr_5y": 0.15626460064780257,
+                "trend_lr": 0.08430950647067936,
+                "ttm_profit_growth": 0.47
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.19,
+            "5y": 0.26,
+            "3y": 0.16,
+            "ttm": 0.47,
+            "GrowthRate": 0.225
+        }
+    },
+    {
+        "symbol": "NAUKRI",
+        "eps": {
+            "quarterly_latest": 4.57,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 14.85,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.08073271552522834,
+            "components": {
+                "cagr_3y": -0.12279467853614023,
+                "cagr_5y": 0.1204335159776615,
+                "trend_lr": 0.5958312775165369,
+                "ttm_profit_growth": 0.53
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.27,
+            "5y": 0.26,
+            "3y": -0.46,
+            "ttm": 0.53,
+            "GrowthRate": 0.265
+        }
+    },
+    {
+        "symbol": "BHARTIHEXA",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "ICICIGI",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "BSE",
+        "eps": {
+            "quarterly_latest": 13.28,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 32.65,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.8795899954201893,
+            "components": {
+                "cagr_3y": 0.733292594885737,
+                "cagr_5y": 0.6098123265910695,
+                "trend_lr": 0.24625948684285737,
+                "ttm_profit_growth": 1.65
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.22,
+            "5y": 0.65,
+            "3y": 0.7,
+            "ttm": 1.65,
+            "GrowthRate": 0.435
+        }
+    },
+    {
+        "symbol": "ICICIPRULI",
+        "eps": {
+            "quarterly_latest": 2.08,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 8.2,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.17499933462565637,
+            "components": {
+                "cagr_3y": 0.1580482197763775,
+                "cagr_5y": 0.0199174157915587,
+                "trend_lr": -0.06671245643992363,
+                "ttm_profit_growth": 0.45
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": -0.03,
+            "5y": 0.02,
+            "3y": 0.16,
+            "ttm": 0.45,
+            "GrowthRate": -0.005
+        }
+    },
+    {
+        "symbol": "NTPCGREEN",
+        "eps": {
+            "quarterly_latest": 0.26,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 0.56,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.39,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": 0.24721912892464726,
+                "ttm_profit_growth": 0.39
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": 0.39,
+            "GrowthRate": 0.39
+        }
+    },
+    {
+        "symbol": "INDIANB",
+        "eps": {
+            "quarterly_latest": 16.9,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 83.61,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.35983165286121294,
+            "components": {
+                "cagr_3y": 0.35970697748101643,
+                "cagr_5y": 0.426593880402349,
+                "trend_lr": 0.11436498565140485,
+                "ttm_profit_growth": 0.26
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.27,
+            "5y": 0.67,
+            "3y": 0.4,
+            "ttm": 0.26,
+            "GrowthRate": 0.47
+        }
+    },
+    {
+        "symbol": "LUPIN",
+        "eps": {
+            "quarterly_latest": 26.69,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 71.88,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.5211364876574907,
+            "components": {
+                "cagr_3y": 0.3892180523101443,
+                "cagr_5y": 0.6684248716747285,
+                "trend_lr": -0.03768093456855537,
+                "ttm_profit_growth": 0.63
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.03,
+            "5y": 0.55,
+            "3y": 0.6,
+            "ttm": 0.63,
+            "GrowthRate": 0.29
+        }
+    },
+    {
+        "symbol": "SRF",
+        "eps": {
+            "quarterly_latest": 14.58,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 42.2,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.02154685252886345,
+            "components": {
+                "cagr_3y": -0.1283431222537389,
+                "cagr_5y": 0.03541569532668665,
+                "trend_lr": 0.21551665319199054,
+                "ttm_profit_growth": 0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.04,
+            "3y": -0.13,
+            "ttm": 0.16,
+            "GrowthRate": 0.1
+        }
+    },
+    {
+        "symbol": "POLICYBZR",
+        "eps": {
+            "quarterly_latest": 1.84,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 7.69,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 2.64,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": 2.64
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.21,
+            "5y": 0.23,
+            "3y": 0.34,
+            "ttm": 2.64,
+            "GrowthRate": 0.22
+        }
+    },
+    {
+        "symbol": "POWERINDIA",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "JSWENERGY",
+        "eps": {
+            "quarterly_latest": 4.25,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 11.16,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0643323810392855,
+            "components": {
+                "cagr_3y": 0.020204323121703505,
+                "cagr_5y": 0.10743406492811247,
+                "trend_lr": 0.08931032461139132,
+                "ttm_profit_growth": 0.11
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.03,
+            "5y": 0.12,
+            "3y": 0.02,
+            "ttm": 0.11,
+            "GrowthRate": 0.075
+        }
+    },
+    {
+        "symbol": "HINDPETRO",
+        "eps": {
+            "quarterly_latest": 19.32,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 31.66,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.05649575423256633,
+            "components": {
+                "cagr_3y": -0.13448474125140542,
+                "cagr_5y": 0.01582205464378794,
+                "trend_lr": 0.20394601410928148,
+                "ttm_profit_growth": 0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.15,
+            "3y": -0.02,
+            "ttm": 0.03,
+            "GrowthRate": 0.155
+        }
+    },
+    {
+        "symbol": "PERSISTENT",
+        "eps": {
+            "quarterly_latest": 27.17,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 90.54,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2876953457938802,
+            "components": {
+                "cagr_3y": 0.26103627158790044,
+                "cagr_5y": 0.32392403333309994,
+                "trend_lr": 0.1739458333629964,
+                "ttm_profit_growth": 0.3
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.17,
+            "5y": 0.33,
+            "3y": 0.27,
+            "ttm": 0.3,
+            "GrowthRate": 0.25
+        }
+    },
+    {
+        "symbol": "SUZLON",
+        "eps": {
+            "quarterly_latest": 0.24,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 1.53,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 1.0259723691666618,
+            "components": {
+                "cagr_3y": 1.4825450806124043,
+                "cagr_5y": 0.1023327628681987,
+                "trend_lr": 0.07269745184062337,
+                "ttm_profit_growth": 1.27
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.23,
+            "3y": 1.94,
+            "ttm": 1.27,
+            "GrowthRate": 0.155
+        }
+    },
+    {
+        "symbol": "NHPC",
+        "eps": {
+            "quarterly_latest": 1.06,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 2.99,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.05355439402304238,
+            "components": {
+                "cagr_3y": -0.05204434004947811,
+                "cagr_5y": 0.008225920005655585,
+                "trend_lr": 0.08076945255765677,
+                "ttm_profit_growth": -0.15
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.02,
+            "5y": -0.02,
+            "3y": -0.06,
+            "ttm": -0.15,
+            "GrowthRate": 0.0
+        }
+    },
+    {
+        "symbol": "SBICARD",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "PAYTM",
+        "eps": {
+            "quarterly_latest": 1.92,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": -10.33,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.07,
+            "3y": 0.12,
+            "ttm": 0.74,
+            "GrowthRate": 0.07
+        }
+    },
+    {
+        "symbol": "ASHOKLEY",
+        "eps": {
+            "quarterly_latest": 1.04,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 5.29,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.6425582848910123,
+            "components": {
+                "cagr_3y": 1.1014881178966611,
+                "cagr_5y": 0.11938075314227237,
+                "trend_lr": 0.2613007844146662,
+                "ttm_profit_growth": 0.28
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.2,
+            "5y": 0.54,
+            "3y": 2.84,
+            "ttm": 0.28,
+            "GrowthRate": 0.37
+        }
+    },
+    {
+        "symbol": "OFSS",
+        "eps": {
+            "quarterly_latest": 73.87,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 273.95,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.07467830420874913,
+            "components": {
+                "cagr_3y": 0.07747961719016572,
+                "cagr_5y": 0.09979498537888754,
+                "trend_lr": 0.0657691512009142,
+                "ttm_profit_growth": 0.03
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.07,
+            "5y": 0.1,
+            "3y": 0.08,
+            "ttm": 0.03,
+            "GrowthRate": 0.085
+        }
+    },
+    {
+        "symbol": "IDEA",
+        "eps": {
+            "quarterly_latest": -0.61,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": -3.84,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": 0.13038833052087795,
+                "ttm_profit_growth": 0.1
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.06,
+            "3y": 0.01,
+            "ttm": 0.1,
+            "GrowthRate": 0.06
+        }
+    },
+    {
+        "symbol": "BHEL",
+        "eps": {
+            "quarterly_latest": -1.31,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 1.53,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.05557326069575727,
+            "components": {
+                "cagr_3y": 0.06127309359694344,
+                "cagr_5y": 0.04978904632428516,
+                "trend_lr": -0.17029360905989332,
+                "ttm_profit_growth": 0.05
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": -0.1,
+            "5y": 0.19,
+            "3y": 0.06,
+            "ttm": 0.05,
+            "GrowthRate": 0.045
+        }
+    },
+    {
+        "symbol": "UNOMINDA",
+        "eps": {
+            "quarterly_latest": 5.06,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 16.42,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3484820104518711,
+            "components": {
+                "cagr_3y": 0.38132233904934454,
+                "cagr_5y": 0.4194028030906627,
+                "trend_lr": 0.3503930977336498,
+                "ttm_profit_growth": 0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.33,
+            "5y": 0.41,
+            "3y": 0.39,
+            "ttm": 0.16,
+            "GrowthRate": 0.37
+        }
+    },
+    {
+        "symbol": "ATGL",
+        "eps": {
+            "quarterly_latest": 1.5,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 5.95,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.05689006877306234,
+            "components": {
+                "cagr_3y": 0.08720637822065913,
+                "cagr_5y": 0.08428959887577592,
+                "trend_lr": 0.07037547463317306,
+                "ttm_profit_growth": -0.06
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.09,
+            "3y": 0.09,
+            "ttm": -0.06,
+            "GrowthRate": 0.09
+        }
+    },
+    {
+        "symbol": "FORTIS",
+        "eps": {
+            "quarterly_latest": 3.45,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 10.26,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.159014588832945,
+            "components": {
+                "cagr_3y": 0.11760072257931053,
+                "cagr_5y": 0.047380758477632456,
+                "trend_lr": 0.5348900461236914,
+                "ttm_profit_growth": 0.43
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.7,
+            "3y": 0.31,
+            "ttm": 0.43,
+            "GrowthRate": 0.465
+        }
+    },
+    {
+        "symbol": "IOB",
+        "eps": {
+            "quarterly_latest": 0.61,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 1.76,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.29322735969852554,
+            "components": {
+                "cagr_3y": 0.2505183035779357,
+                "cagr_5y": null,
+                "trend_lr": 0.36788197749090035,
+                "ttm_profit_growth": 0.4
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": 0.26,
+            "ttm": 0.4,
+            "GrowthRate": 0.26
+        }
+    },
+    {
+        "symbol": "LLOYDSME",
+        "eps": {
+            "quarterly_latest": 12.26,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 27.71,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 3.0,
+            "components": {
+                "cagr_3y": 13.045768578383436,
+                "cagr_5y": 2.145421154241375,
+                "trend_lr": 0.2576671720160013,
+                "ttm_profit_growth": 0.1
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 1.15,
+            "3y": 1.14,
+            "ttm": 0.1,
+            "GrowthRate": 1.15
+        }
+    },
+    {
+        "symbol": "ABCAPITAL",
+        "eps": {
+            "quarterly_latest": 3.2,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 12.78,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.19152424390177275,
+            "components": {
+                "cagr_3y": 0.21873341189127116,
+                "cagr_5y": 0.27385845985379054,
+                "trend_lr": 0.14341909111709716,
+                "ttm_profit_growth": 0.0
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.26,
+            "5y": 0.29,
+            "3y": 0.24,
+            "ttm": 0.0,
+            "GrowthRate": 0.275
+        }
+    },
+    {
+        "symbol": "COROMANDEL",
+        "eps": {
+            "quarterly_latest": 17.13,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 70.14,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.16629302504374374,
+            "components": {
+                "cagr_3y": 0.1043284532446005,
+                "cagr_5y": 0.14042932807147834,
+                "trend_lr": 0.19785059970656227,
+                "ttm_profit_growth": 0.36
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.1,
+            "3y": 0.04,
+            "ttm": 0.36,
+            "GrowthRate": 0.13
+        }
+    },
+    {
+        "symbol": "VMM",
+        "eps": {
+            "quarterly_latest": 0.44,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 1.37,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.5090354216039066,
+            "components": {
+                "cagr_3y": 0.44933690559909634,
+                "cagr_5y": 0.6878898960145281,
+                "trend_lr": 0.7085120560749039,
+                "ttm_profit_growth": 0.39
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.73,
+            "3y": 0.47,
+            "ttm": 0.39,
+            "GrowthRate": 0.73
+        }
+    },
+    {
+        "symbol": "JSL",
+        "eps": {
+            "quarterly_latest": 8.67,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 30.41,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.15444507316972333,
+            "components": {
+                "cagr_3y": -0.19635488831121573,
+                "cagr_5y": 0.8354083910844374,
+                "trend_lr": 0.3182751849069969,
+                "ttm_profit_growth": 0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.17,
+            "5y": 1.05,
+            "3y": -0.07,
+            "ttm": 0.01,
+            "GrowthRate": 0.61
+        }
+    },
+    {
+        "symbol": "ABBOTINDIA",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "PRESTIGE",
+        "eps": {
+            "quarterly_latest": 6.79,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 10.85,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.2558507709661787,
+            "components": {
+                "cagr_3y": -0.2768422192545503,
+                "cagr_5y": 0.015234462203654875,
+                "trend_lr": 0.10900102120093824,
+                "ttm_profit_growth": -0.61
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.03,
+            "5y": 0.04,
+            "3y": -0.04,
+            "ttm": -0.61,
+            "GrowthRate": 0.035
+        }
+    },
+    {
+        "symbol": "GICRE",
+        "eps": {
+            "quarterly_latest": 14.42,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 42.36,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3359825485913439,
+            "components": {
+                "cagr_3y": 0.4604017600718133,
+                "cagr_5y": 0.2192722285181241,
+                "trend_lr": -0.07762124075324817,
+                "ttm_profit_growth": 0.2
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.18,
+            "5y": 1.11,
+            "3y": 0.46,
+            "ttm": 0.2,
+            "GrowthRate": 0.645
+        }
+    },
+    {
+        "symbol": "NYKAA",
+        "eps": {
+            "quarterly_latest": 0.08,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 0.23,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.434255813301769,
+            "components": {
+                "cagr_3y": 0.17995813862247645,
+                "cagr_5y": null,
+                "trend_lr": -0.504418418551153,
+                "ttm_profit_growth": 1.07
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.43,
+            "3y": 0.17,
+            "ttm": 1.07,
+            "GrowthRate": 0.43
+        }
+    },
+    {
+        "symbol": "HDBFS",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": 0,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": -0.12,
+            "GrowthRate": -0.12
+        }
+    },
+    {
+        "symbol": "OIL",
+        "eps": {
+            "quarterly_latest": 11.66,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 40.27,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.014726804235386817,
+            "components": {
+                "cagr_3y": 0.0522912647654421,
+                "cagr_5y": 0.06860390617555256,
+                "trend_lr": 0.14021941193710052,
+                "ttm_profit_growth": -0.16
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.06,
+            "3y": 0.06,
+            "ttm": -0.16,
+            "GrowthRate": 0.08
+        }
+    },
+    {
+        "symbol": "ALKEM",
+        "eps": {
+            "quarterly_latest": 55.56,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 181.11,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.10177172472520961,
+            "components": {
+                "cagr_3y": 0.09582980109476336,
+                "cagr_5y": 0.13952274725942648,
+                "trend_lr": 0.05099519936364816,
+                "ttm_profit_growth": 0.06
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.2,
+            "5y": 0.14,
+            "3y": 0.09,
+            "ttm": 0.06,
+            "GrowthRate": 0.17
+        }
+    },
+    {
+        "symbol": "GVT&D",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": 7.81,
+            "annual_year": "Dec 2010"
+        },
+        "growth": {
+            "estimate": null,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": null,
+                "ttm_profit_growth": null
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "RVNL",
+        "eps": {
+            "quarterly_latest": 0.65,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 6.15,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.022117631367639147,
+            "components": {
+                "cagr_3y": 0.049513013051298405,
+                "cagr_5y": 0.1112037494732998,
+                "trend_lr": 0.16528978026460361,
+                "ttm_profit_growth": -0.18
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.14,
+            "5y": 0.11,
+            "3y": 0.05,
+            "ttm": -0.18,
+            "GrowthRate": 0.125
+        }
+    },
+    {
+        "symbol": "JSWINFRA",
+        "eps": {
+            "quarterly_latest": 1.83,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 7.16,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.23981402351720527,
+            "components": {
+                "cagr_3y": -0.49013780167178944,
+                "cagr_5y": -0.2558170756043685,
+                "trend_lr": -0.26697722904032817,
+                "ttm_profit_growth": 0.41
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.52,
+            "3y": 0.64,
+            "ttm": 0.41,
+            "GrowthRate": 0.52
+        }
+    },
+    {
+        "symbol": "TORNTPOWER",
+        "eps": {
+            "quarterly_latest": 14.52,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 59.31,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.5205227282783587,
+            "components": {
+                "cagr_3y": 0.8445851380479086,
+                "cagr_5y": 0.19410053084801437,
+                "trend_lr": 0.22517699949621628,
+                "ttm_profit_growth": 0.2
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.13,
+            "3y": 0.48,
+            "ttm": 0.2,
+            "GrowthRate": 0.18
+        }
+    },
+    {
+        "symbol": "COLPAL",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": 15.96,
+            "annual_year": "Mar 2010"
+        },
+        "growth": {
+            "estimate": 0.4498684040284554,
+            "components": {
+                "cagr_3y": 0.4298157656398376,
+                "cagr_5y": null,
+                "trend_lr": 0.33870886379322873,
+                "ttm_profit_growth": 0.5
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": 0.33,
+            "ttm": 0.5,
+            "GrowthRate": 0.33
+        }
+    },
+    {
+        "symbol": "FACT",
+        "eps": {
+            "quarterly_latest": 0.07,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 0.64,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.5181658949181284,
+            "components": {
+                "cagr_3y": -0.5072703115064328,
+                "cagr_5y": -0.4684357972163734,
+                "trend_lr": -0.23053529875163514,
+                "ttm_profit_growth": -0.62
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.07,
+            "5y": 0.45,
+            "3y": -0.63,
+            "ttm": -0.62,
+            "GrowthRate": 0.26
+        }
+    },
+    {
+        "symbol": "PATANJALI",
+        "eps": {
+            "quarterly_latest": 4.98,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 35.91,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.5469213601903631,
+            "components": {
+                "cagr_3y": 0.6373971638852236,
+                "cagr_5y": 0.39612835403226243,
+                "trend_lr": -0.11000028221424918,
+                "ttm_profit_growth": null
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.43,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": 0.43
+        }
+    },
+    {
+        "symbol": "SCHAEFFLER",
+        "eps": {
+            "quarterly_latest": 18.37,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 60.07,
+            "annual_year": "Dec 2024"
+        },
+        "growth": {
+            "estimate": 0.11,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": 0.03339784744845975,
+                "ttm_profit_growth": 0.11
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": 0.11,
+            "GrowthRate": 0.11
+        }
+    },
+    {
+        "symbol": "BERGEPAINT",
+        "eps": {
+            "quarterly_latest": 2.7,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 10.12,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.09885870226228066,
+            "components": {
+                "cagr_3y": 0.12329570994264394,
+                "cagr_5y": 0.12403615763652898,
+                "trend_lr": 0.15321916974847927,
+                "ttm_profit_growth": 0.0
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.16,
+            "5y": 0.13,
+            "3y": 0.12,
+            "ttm": 0.0,
+            "GrowthRate": 0.145
+        }
+    },
+    {
+        "symbol": "NMDC",
+        "eps": {
+            "quarterly_latest": 2.24,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 7.43,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.0020605962599584728,
+            "components": {
+                "cagr_3y": -0.11502430618837167,
+                "cagr_5y": 0.13817185611409122,
+                "trend_lr": 0.0768589145207077,
+                "ttm_profit_growth": 0.07
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.0,
+            "5y": 0.13,
+            "3y": -0.11,
+            "ttm": 0.07,
+            "GrowthRate": 0.065
+        }
+    },
+    {
+        "symbol": "GODREJPROP",
+        "eps": {
+            "quarterly_latest": 19.92,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 46.48,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.43486406788573356,
+            "components": {
+                "cagr_3y": 0.5418742489169568,
+                "cagr_5y": 0.3330898114241838,
+                "trend_lr": 0.17186540291079977,
+                "ttm_profit_growth": 0.32
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.23,
+            "5y": 0.41,
+            "3y": 0.55,
+            "ttm": 0.32,
+            "GrowthRate": 0.32
+        }
+    },
+    {
+        "symbol": "MRF",
+        "eps": {
+            "quarterly_latest": 1180.05,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 4407.54,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.19499956383870973,
+            "components": {
+                "cagr_3y": 0.40831592677199,
+                "cagr_5y": 0.05613866817571567,
+                "trend_lr": 0.017648694016936695,
+                "ttm_profit_growth": -0.13
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.06,
+            "3y": 0.5,
+            "ttm": -0.13,
+            "GrowthRate": 0.07
+        }
+    },
+    {
+        "symbol": "YESBANK",
+        "eps": {
+            "quarterly_latest": 0.26,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 0.78,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.15005655235589607,
+            "components": {
+                "cagr_3y": 0.2291789212788069,
+                "cagr_5y": -0.4684430276116913,
+                "trend_lr": -0.36171548886483773,
+                "ttm_profit_growth": 0.88
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.02,
+            "5y": 0.17,
+            "3y": 0.32,
+            "ttm": 0.88,
+            "GrowthRate": 0.095
+        }
+    },
+    {
+        "symbol": "AUROPHARMA",
+        "eps": {
+            "quarterly_latest": 14.08,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 59.49,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.05037809187069378,
+            "components": {
+                "cagr_3y": 0.09589390458462166,
+                "cagr_5y": 0.04143713192794318,
+                "trend_lr": 0.07654020380583915,
+                "ttm_profit_growth": -0.05
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.08,
+            "5y": 0.04,
+            "3y": 0.08,
+            "ttm": -0.05,
+            "GrowthRate": 0.06
+        }
+    },
+    {
+        "symbol": "OBEROIRLTY",
+        "eps": {
+            "quarterly_latest": 11.59,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 61.21,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.2100988361881166,
+            "components": {
+                "cagr_3y": 0.28571081552398025,
+                "cagr_5y": 0.26414476142042154,
+                "trend_lr": 0.19720867298206857,
+                "ttm_profit_growth": -0.06
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.21,
+            "5y": 0.26,
+            "3y": 0.28,
+            "ttm": -0.06,
+            "GrowthRate": 0.235
+        }
+    },
+    {
+        "symbol": "INDUSINDBK",
+        "eps": {
+            "quarterly_latest": 7.75,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 33.06,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.3099689971149025,
+            "components": {
+                "cagr_3y": -0.1892249866816187,
+                "cagr_5y": -0.1245216792469771,
+                "trend_lr": 0.04317277061340663,
+                "ttm_profit_growth": -0.89
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": -0.1,
+            "3y": -0.19,
+            "ttm": -0.89,
+            "GrowthRate": -0.1
+        }
+    },
+    {
+        "symbol": "TIINDIA",
+        "eps": {
+            "quarterly_latest": 10.28,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 34.82,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.022852907348042323,
+            "components": {
+                "cagr_3y": -0.04398036136075556,
+                "cagr_5y": 0.16379091110778488,
+                "trend_lr": 0.30946579243954164,
+                "ttm_profit_growth": -0.25
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.16,
+            "3y": -0.04,
+            "ttm": -0.25,
+            "GrowthRate": 0.16
+        }
+    },
+    {
+        "symbol": "COFORGE",
+        "eps": {
+            "quarterly_latest": 9.49,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 24.29,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.09886566335366707,
+            "components": {
+                "cagr_3y": 0.03782133907942398,
+                "cagr_5y": 0.1131833127131836,
+                "trend_lr": 0.16380472149086533,
+                "ttm_profit_growth": 0.23
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.18,
+            "5y": 0.13,
+            "3y": 0.07,
+            "ttm": 0.23,
+            "GrowthRate": 0.155
+        }
+    },
+    {
+        "symbol": "PIIND",
+        "eps": {
+            "quarterly_latest": 26.36,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 109.43,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.19166811669915645,
+            "components": {
+                "cagr_3y": 0.2530502040724296,
+                "cagr_5y": 0.2704767155431389,
+                "trend_lr": 0.20146260542676497,
+                "ttm_profit_growth": -0.08
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.21,
+            "5y": 0.3,
+            "3y": 0.25,
+            "ttm": -0.08,
+            "GrowthRate": 0.255
+        }
+    },
+    {
+        "symbol": "IRCTC",
+        "eps": {
+            "quarterly_latest": 4.13,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 16.44,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": 0.1436240181930717,
+                "ttm_profit_growth": 0.1
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": 0.1,
+            "GrowthRate": 0.1
+        }
+    },
+    {
+        "symbol": "SUPREMEIND",
+        "eps": {
+            "quarterly_latest": 15.93,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 75.64,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0031839041481569255,
+            "components": {
+                "cagr_3y": -0.0026302067808058327,
+                "cagr_5y": 0.15499669179519948,
+                "trend_lr": 0.151383346821941,
+                "ttm_profit_growth": -0.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.13,
+            "5y": 0.15,
+            "3y": -0.01,
+            "ttm": -0.21,
+            "GrowthRate": 0.14
+        }
+    },
+    {
+        "symbol": "UPL",
+        "eps": {
+            "quarterly_latest": -1.04,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 10.62,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.17721660262396954,
+            "components": {
+                "cagr_3y": -0.31746328697355564,
+                "cagr_5y": -0.09350584629750891,
+                "trend_lr": 0.06840441108175699,
+                "ttm_profit_growth": 1.82
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": -0.02,
+            "5y": -0.16,
+            "3y": -0.38,
+            "ttm": 1.82,
+            "GrowthRate": -0.09
+        }
+    },
+    {
+        "symbol": "MFSL",
+        "eps": {
+            "quarterly_latest": 2.02,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 9.48,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0225020577577483,
+            "components": {
+                "cagr_3y": 0.08902393713213219,
+                "cagr_5y": 0.11996696397227402,
+                "trend_lr": 0.011677220898675955,
+                "ttm_profit_growth": -0.29
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.02,
+            "5y": 0.18,
+            "3y": 0.09,
+            "ttm": -0.29,
+            "GrowthRate": 0.1
+        }
+    },
+    {
+        "symbol": "AUBANK",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": 13.4,
+            "annual_year": "Mar 2017"
+        },
+        "growth": {
+            "estimate": 0.14268194007115392,
+            "components": {
+                "cagr_3y": 0.04775471609961546,
+                "cagr_5y": null,
+                "trend_lr": 0.08687137786178578,
+                "ttm_profit_growth": 0.38
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": 0.49,
+            "ttm": 0.38,
+            "GrowthRate": 0.49
+        }
+    },
+    {
+        "symbol": "LTF",
+        "eps": {
+            "quarterly_latest": 2.81,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 10.6,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.21476806115129757,
+            "components": {
+                "cagr_3y": 0.3477396012749403,
+                "cagr_5y": 0.08966086837942466,
+                "trend_lr": 0.08748827218496791,
+                "ttm_profit_growth": 0.07
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.13,
+            "5y": 0.09,
+            "3y": 0.45,
+            "ttm": 0.07,
+            "GrowthRate": 0.11
+        }
+    },
+    {
+        "symbol": "SUNDARMFIN",
+        "eps": {
+            "quarterly_latest": 42.77,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 169.17,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1916663612626342,
+            "components": {
+                "cagr_3y": 0.17005452962760947,
+                "cagr_5y": 0.1887969881627649,
+                "trend_lr": 0.112997943335994,
+                "ttm_profit_growth": 0.25
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.12,
+            "5y": 0.19,
+            "3y": 0.17,
+            "ttm": 0.25,
+            "GrowthRate": 0.155
+        }
+    },
+    {
+        "symbol": "MOTILALOFS",
+        "eps": {
+            "quarterly_latest": 19.38,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 41.74,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.32188045611246024,
+            "components": {
+                "cagr_3y": 0.23853265778095167,
+                "cagr_5y": 0.6820470907399481,
+                "trend_lr": 0.3659461489480518,
+                "ttm_profit_growth": -0.01
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.33,
+            "5y": 0.69,
+            "3y": 0.24,
+            "ttm": -0.01,
+            "GrowthRate": 0.51
+        }
+    },
+    {
+        "symbol": "PHOENIXLTD",
+        "eps": {
+            "quarterly_latest": 6.73,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 27.53,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.343853265276663,
+            "components": {
+                "cagr_3y": 0.6056893321747583,
+                "cagr_5y": 0.20336199729761284,
+                "trend_lr": 0.23560470207443496,
+                "ttm_profit_growth": -0.1
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.36,
+            "5y": 0.24,
+            "3y": 0.6,
+            "ttm": -0.1,
+            "GrowthRate": 0.3
+        }
+    },
+    {
+        "symbol": "MPHASIS",
+        "eps": {
+            "quarterly_latest": 23.22,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 89.55,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.07099686010479717,
+            "components": {
+                "cagr_3y": 0.055332239181773435,
+                "cagr_5y": 0.07110246837970147,
+                "trend_lr": 0.1535539854974488,
+                "ttm_profit_growth": 0.11
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.07,
+            "3y": 0.06,
+            "ttm": 0.11,
+            "GrowthRate": 0.085
+        }
+    },
+    {
+        "symbol": "LINDEINDIA",
+        "eps": {
+            "quarterly_latest": 12.57,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 53.33,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.04471448345683228,
+            "components": {
+                "cagr_3y": -0.03567250764286811,
+                "cagr_5y": -0.08959409878466074,
+                "trend_lr": 0.602313479058834,
+                "ttm_profit_growth": 0.0
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.3,
+            "3y": 0.14,
+            "ttm": 0.0,
+            "GrowthRate": 0.3
+        }
+    },
+    {
+        "symbol": "GODFRYPHLP",
+        "eps": {
+            "quarterly_latest": 68.53,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 206.18,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3060110803171731,
+            "components": {
+                "cagr_3y": 0.3475933998239784,
+                "cagr_5y": 0.22738126801727976,
+                "trend_lr": 0.2021562872457796,
+                "ttm_profit_growth": 0.32
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.19,
+            "5y": 0.24,
+            "3y": 0.36,
+            "ttm": 0.32,
+            "GrowthRate": 0.215
+        }
+    },
+    {
+        "symbol": "JKCEMENT",
+        "eps": {
+            "quarterly_latest": 41.99,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 111.45,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.0885540380370503,
+            "components": {
+                "cagr_3y": 0.07814521600631541,
+                "cagr_5y": 0.11827143344630864,
+                "trend_lr": 0.24375993504833904,
+                "ttm_profit_growth": 0.07
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.2,
+            "5y": 0.09,
+            "3y": 0.04,
+            "ttm": 0.07,
+            "GrowthRate": 0.145
+        }
+    },
+    {
+        "symbol": "NAM-INDIA",
+        "eps": {
+            "quarterly_latest": 6.23,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 20.27,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.1935961108203014,
+            "components": {
+                "cagr_3y": 0.19226882869831363,
+                "cagr_5y": 0.244872321570482,
+                "trend_lr": -0.275778927126091,
+                "ttm_profit_growth": 0.12
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.14,
+            "5y": 0.25,
+            "3y": 0.2,
+            "ttm": 0.12,
+            "GrowthRate": 0.195
+        }
+    },
+    {
+        "symbol": "GLENMARK",
+        "eps": {
+            "quarterly_latest": 1.66,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 37.11,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.33843601797921824,
+            "components": {
+                "cagr_3y": 0.02579763628553544,
+                "cagr_5y": 0.0251239994548349,
+                "trend_lr": 0.04406521774901484,
+                "ttm_profit_growth": 1.59
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.17,
+            "5y": 0.12,
+            "3y": 0.06,
+            "ttm": 1.59,
+            "GrowthRate": 0.145
+        }
+    },
+    {
+        "symbol": "BHARATFORG",
+        "eps": {
+            "quarterly_latest": 5.93,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 19.69,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.033844030682902274,
+            "components": {
+                "cagr_3y": -0.05362011241958564,
+                "cagr_5y": -0.0234465815770315,
+                "trend_lr": 0.030050882437274495,
+                "ttm_profit_growth": 0.0
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.03,
+            "5y": 0.21,
+            "3y": 0.01,
+            "ttm": 0.0,
+            "GrowthRate": 0.12
+        }
+    },
+    {
+        "symbol": "KALYANKJIL",
+        "eps": {
+            "quarterly_latest": 2.56,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 6.93,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.3865377008744593,
+            "components": {
+                "cagr_3y": 0.4703664353382824,
+                "cagr_5y": 0.32451494401772707,
+                "trend_lr": 0.38358017615154516,
+                "ttm_profit_growth": 0.27
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.38,
+            "3y": 0.47,
+            "ttm": 0.27,
+            "GrowthRate": 0.38
+        }
+    },
+    {
+        "symbol": "BANKINDIA",
+        "eps": {
+            "quarterly_latest": 4.02,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 20.97,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.24011107723111386,
+            "components": {
+                "cagr_3y": 0.35069188347664815,
+                "cagr_5y": -0.07078288169070068,
+                "trend_lr": -0.11708735669806214,
+                "ttm_profit_growth": 0.43
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.17,
+            "5y": 0.38,
+            "3y": 0.43,
+            "ttm": 0.43,
+            "GrowthRate": 0.275
+        }
+    },
+    {
+        "symbol": "PAGEIND",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    },
+    {
+        "symbol": "IDFCFIRSTB",
+        "eps": {
+            "quarterly_latest": 0.62,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 2.04,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.44509424641448336,
+            "components": {
+                "cagr_3y": 1.1337176886843636,
+                "cagr_5y": -0.04588199309232821,
+                "trend_lr": 0.04687767958644384,
+                "ttm_profit_growth": -0.54
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.2,
+            "3y": 1.22,
+            "ttm": -0.54,
+            "GrowthRate": 0.2
+        }
+    },
+    {
+        "symbol": "AIIL",
+        "eps": {
+            "quarterly_latest": 55.52,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 249.72,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.21,
+            "components": {
+                "cagr_3y": null,
+                "cagr_5y": null,
+                "trend_lr": -0.00730739034655592,
+                "ttm_profit_growth": -0.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": -0.21,
+            "GrowthRate": -0.21
+        }
+    },
+    {
+        "symbol": "BDL",
+        "eps": {
+            "quarterly_latest": null,
+            "quarterly_quarter": null,
+            "annual_prev": null,
+            "annual_year": null
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": null,
+            "3y": null,
+            "ttm": null,
+            "GrowthRate": null
+        }
+    }
+]
