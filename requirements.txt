@@ -9,9 +9,3 @@ streamlit-autorefresh
 
 # Optional: For better error handling
 retry
-beautifulsoup4
-aiohttp
-lxml
-
-fastapi
-uvicorn
