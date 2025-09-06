@@ -602,13 +602,13 @@ else:
         end_date = st.date_input("End date", value=st.session_state["chart_end"], key="chart_end")
         # user can edit these; values are in st.session_state["chart_start"] and ["chart_end"]
 
-    with ctr3:
-        interval = st.selectbox("Interval", ["1d", "1w", "1mo"], index=0, key="chart_interval")
+    # with ctr3:
+    #     interval = st.selectbox("Interval", ["1d", "1w", "1mo"], index=0, key="chart_interval")
 
-    with ctr4:
-        st.button("Quick 30d", on_click=set_quick_30, key="quick30")
-        st.button("Quick 90d", on_click=set_quick_90, key="quick90")
-        st.button("Quick 1y", on_click=set_quick_1y, key="quick1y")
+    # with ctr4:
+    #     st.button("Quick 30d", on_click=set_quick_30, key="quick30")
+    #     st.button("Quick 90d", on_click=set_quick_90, key="quick90")
+    #     st.button("Quick 1y", on_click=set_quick_1y, key="quick1y")
 
     # Action row
     a1, a2 = st.columns([1,4])
