@@ -10,6 +10,8 @@ from zoneinfo import ZoneInfo
 import time
 import logging
 from typing import Sequence, Tuple, Optional
+from scripts.quaterly_analysis import render_quarterly_ui
+
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -33,6 +35,15 @@ st.set_page_config(
     initial_sidebar_state="expanded",
     menu_items={'About': "NSE Stock Analysis Tool - Internal Use Only"}
 )
+st.markdown("""
+    <style>
+    /* Reduce sidebar width */
+    section[data-testid="stSidebar"] {
+        min-width: 50px;   /* default ~250px */
+        max-width: 250px;   /* fix width */
+    }
+    </style>
+""", unsafe_allow_html=True)
 
 # Sidebar: primary selector (Data vs Charts)
 mode = st.sidebar.radio("Home", ["Data", "Charts"], index=0)
@@ -622,12 +633,10 @@ else:
 
     # Use the authoritative values from session_state when loading
     if load:
-        # validate dates
+        # validate dates (session_state stores date objects)
         start = st.session_state.get("chart_start")
         end = st.session_state.get("chart_end")
         if not isinstance(start, (datetime, )):
-            # convert date -> datetime.date object
-            # streamlit date_input returns datetime.date; ensure correct type
             start = st.session_state["chart_start"]
         if not isinstance(end, (datetime, )):
             end = st.session_state["chart_end"]
@@ -659,77 +668,145 @@ else:
                             "volume": payload.get("volume", [None] * len(timestamps))
                         }).sort_values("timestamp")
 
-                        # candlestick + volume
-                        fig = go.Figure(data=[go.Candlestick(
-                            x=pdf["timestamp"], open=pdf["open"], high=pdf["high"],
-                            low=pdf["low"], close=pdf["close"], name=sym
-                        )])
-                        if pdf["volume"].notna().any():
-                            fig.add_trace(go.Bar(x=pdf["timestamp"], y=pdf["volume"], yaxis="y2", name="Volume", opacity=0.3))
-                            fig.update_layout(yaxis2=dict(overlaying='y', side='right', showgrid=False, position=1))
-                        fig.update_layout(xaxis_rangeslider_visible=False,
-                                          title=f"{sym} — {start.strftime('%Y-%m-%d')} to {end.strftime('%Y-%m-%d')}",
-                                          height=600)
-                        st.plotly_chart(fig, use_container_width=True)
+                        # LAYOUT: left = main chart + metrics + table + downloads, right = quarterly analysis (top-right)
+                        left_col, right_col = st.columns([3, 1])
 
-                        # summary metrics
-                        first_price = pdf.iloc[0]["open"]
-                        last_price = pdf.iloc[-1]["close"]
-                        high_price = float(pdf["high"].max())
-                        low_price = float(pdf["low"].min())
-                        avg_vol = int(pdf["volume"].dropna().mean()) if pdf["volume"].dropna().shape[0] else None
+                        # --- LEFT: candlestick + metrics + price table + downloads ---
+                        with left_col:
+                            fig = go.Figure(data=[go.Candlestick(
+                                x=pdf["timestamp"], open=pdf["open"], high=pdf["high"],
+                                low=pdf["low"], close=pdf["close"], name=sym
+                            )])
+                            if pdf["volume"].notna().any():
+                                fig.add_trace(go.Bar(x=pdf["timestamp"], y=pdf["volume"], yaxis="y2", name="Volume", opacity=0.3))
+                                fig.update_layout(yaxis2=dict(overlaying='y', side='right', showgrid=False, position=1))
+                            fig.update_layout(xaxis_rangeslider_visible=False,
+                                            title=f"{sym} — {start.strftime('%Y-%m-%d')} to {end.strftime('%Y-%m-%d')}",
+                                            height=600)
+                            st.plotly_chart(fig, use_container_width=True)
 
-                        s1, s2, s3, s4 = st.columns(4)
-                        s1.metric("Start Price", f"{first_price:.2f}")
-                        s2.metric("End Price", f"{last_price:.2f}")
-                        s3.metric("High", f"{high_price:.2f}")
-                        s4.metric("Low", f"{low_price:.2f}")
-                        if avg_vol is not None:
-                            st.caption(f"Avg Volume (range): {avg_vol:,}")
+                            # summary metrics
+                            first_price = pdf.iloc[0]["open"]
+                            last_price = pdf.iloc[-1]["close"]
+                            high_price = float(pdf["high"].max())
+                            low_price = float(pdf["low"].min())
+                            avg_vol = int(pdf["volume"].dropna().mean()) if pdf["volume"].dropna().shape[0] else None
 
-                        # Price table (timestamps formatted)
-                        st.markdown("### Price table — selected date range")
-                        display_pdf = pdf.copy()
-                        # Drop tz info for display/export safety
-                        try:
-                            if pd.api.types.is_datetime64tz_dtype(display_pdf["timestamp"].dtype):
-                                display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
+                            s1, s2, s3, s4 = st.columns(4)
+                            s1.metric("Start Price", f"{first_price:.2f}")
+                            s2.metric("End Price", f"{last_price:.2f}")
+                            s3.metric("High", f"{high_price:.2f}")
+                            s4.metric("Low", f"{low_price:.2f}")
+                            if avg_vol is not None:
+                                st.caption(f"Avg Volume (range): {avg_vol:,}")
+
+                            # Price table (timestamps formatted)
+                            st.markdown("### Price table — selected date range")
+                            display_pdf = pdf.copy()
+                            # Drop tz info for display/export safety
+                            try:
+                                if pd.api.types.is_datetime64tz_dtype(display_pdf["timestamp"].dtype):
+                                    display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
+                                else:
+                                    display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_localize(None)
+                            except Exception:
+                                display_pdf["timestamp"] = display_pdf["timestamp"].astype(str)
+
+                            display_pdf["timestamp"] = display_pdf["timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
+                            st.dataframe(display_pdf, use_container_width=True, height=300)
+
+                            # prepare CSV and Excel (Excel needs tz-naive datetimes)
+                            csv_bytes = pdf.to_csv(index=False).encode("utf-8")
+
+                            export_pdf = pdf.copy()
+                            try:
+                                if pd.api.types.is_datetime64tz_dtype(export_pdf["timestamp"].dtype):
+                                    export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
+                                else:
+                                    export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_localize(None)
+                            except Exception:
+                                export_pdf["timestamp"] = export_pdf["timestamp"].astype(str)
+
+                            excel_buf = io.BytesIO()
+                            with pd.ExcelWriter(excel_buf, engine="openpyxl", datetime_format="yyyy-mm-dd HH:MM:SS") as writer:
+                                export_pdf.to_excel(writer, index=False, sheet_name="prices")
+                            excel_bytes = excel_buf.getvalue()
+
+                            dl1, dl2 = st.columns([1,1])
+                            with dl1:
+                                st.download_button("Download CSV (selected range)", data=csv_bytes,
+                                                file_name=f"{sym}_{start.strftime('%Y%m%d')}_{end.strftime('%Y%m%d')}.csv",
+                                                mime="text/csv")
+                            with dl2:
+                                st.download_button("Download Excel (selected range)", data=excel_bytes,
+                                                file_name=f"{sym}_{start.strftime('%Y%m%d')}_{end.strftime('%Y%m%d')}.xlsx",
+                                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+                        # --- RIGHT: Quarterly analysis (top-right space) ---
+                        with right_col:
+                            # Ensure we have at least 2 years of history for quarterly analysis.
+                            # We request a bit more (2 years + 3 months buffer) to ensure full quarters are covered.
+                            try:
+                                from dateutil.relativedelta import relativedelta
+                            except Exception:
+                                # dateutil may not be in requirements; fallback to 2 years via timedelta days
+                                relativedelta = None
+
+                            # Compute history start date for quarter panel
+                            try:
+                                end_dt = pd.to_datetime(end)
+                                if relativedelta:
+                                    hist_start_dt = (end_dt - relativedelta(years=2, months=3))  # 2y + 3mo buffer
+                                else:
+                                    hist_start_dt = end_dt - pd.Timedelta(days=int(365 * 2.25))
+                                hist_start_str = hist_start_dt.strftime("%Y-%m-%d")
+                            except Exception:
+                                # fallback: use selected start
+                                hist_start_str = start.strftime("%Y-%m-%d")
+
+                            # If the already fetched pdf spans enough history, reuse it, otherwise fetch extra history for quarterly panel
+                            need_extra_fetch = True
+                            try:
+                                pdf_min_ts = pd.to_datetime(pdf["timestamp"].min())
+                                if pdf_min_ts <= pd.to_datetime(hist_start_str):
+                                    need_extra_fetch = False
+                            except Exception:
+                                need_extra_fetch = True
+
+                            if need_extra_fetch:
+                                hist_url = f"{api_host}/api/ohlc/{sym}?start={hist_start_str}&end={end.strftime('%Y-%m-%d')}&interval=1d"
+                                try:
+                                    hist_resp = requests.get(hist_url, timeout=30)
+                                    if hist_resp.status_code == 200:
+                                        hist_payload = hist_resp.json()
+                                        h_timestamps = hist_payload.get("timestamps", [])
+                                        if h_timestamps:
+                                            hist_pdf = pd.DataFrame({
+                                                "timestamp": pd.to_datetime(hist_payload["timestamps"]),
+                                                "open": hist_payload.get("open", []),
+                                                "high": hist_payload.get("high", []),
+                                                "low": hist_payload.get("low", []),
+                                                "close": hist_payload.get("close", []),
+                                                "volume": hist_payload.get("volume", [None] * len(h_timestamps))
+                                            }).sort_values("timestamp").reset_index(drop=True)
+                                            price_df_for_quarterly = hist_pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
+                                        else:
+                                            # fallback to using pdf (selected range) if history fetch fails
+                                            price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
+                                    else:
+                                        price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
+                                except Exception:
+                                    price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
                             else:
-                                display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_localize(None)
-                        except Exception:
-                            display_pdf["timestamp"] = display_pdf["timestamp"].astype(str)
+                                price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
 
-                        display_pdf["timestamp"] = display_pdf["timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
-                        st.dataframe(display_pdf, use_container_width=True, height=300)
+                            # Call the render function and render into right_col explicitly
+                            try:
+                                render_quarterly_ui(sym, price_df_for_quarterly, container=right_col)
+                            except Exception as e:
+                                right_col.error(f"Quarterly analysis failed: {e}")
 
-                        # prepare CSV and Excel (Excel needs tz-naive datetimes)
-                        csv_bytes = pdf.to_csv(index=False).encode("utf-8")
-
-                        export_pdf = pdf.copy()
-                        try:
-                            if pd.api.types.is_datetime64tz_dtype(export_pdf["timestamp"].dtype):
-                                export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
-                            else:
-                                export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_localize(None)
-                        except Exception:
-                            export_pdf["timestamp"] = export_pdf["timestamp"].astype(str)
-
-                        excel_buf = io.BytesIO()
-                        with pd.ExcelWriter(excel_buf, engine="openpyxl", datetime_format="yyyy-mm-dd HH:MM:SS") as writer:
-                            export_pdf.to_excel(writer, index=False, sheet_name="prices")
-                        excel_bytes = excel_buf.getvalue()
-
-                        dl1, dl2 = st.columns([1,1])
-                        with dl1:
-                            st.download_button("Download CSV (selected range)", data=csv_bytes,
-                                               file_name=f"{sym}_{start.strftime('%Y%m%d')}_{end.strftime('%Y%m%d')}.csv",
-                                               mime="text/csv")
-                        with dl2:
-                            st.download_button("Download Excel (selected range)", data=excel_bytes,
-                                               file_name=f"{sym}_{start.strftime('%Y%m%d')}_{end.strftime('%Y%m%d')}.xlsx",
-                                               mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
             except requests.exceptions.Timeout:
                 st.error("Request timed out. Try again.")
             except Exception as e:
                 st.error(f"Failed to load chart: {e}")
-
