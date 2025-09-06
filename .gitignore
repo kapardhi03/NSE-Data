@@ -28,3 +28,10 @@ NSE_Download.py
 __pycache__/data_service_v2.cpython-313.pyc
 __pycache__/data_service_v2.cpython-313.pyc
 .gitignore
+logs/bad_symbols.log
+.gitignore
+.gitignore
+logs/ingestion_log.csv
+logs/download_errors.log
+logs/daily_update_errors.log
+__pycache__/NseUtility.cpython-313.pyc
