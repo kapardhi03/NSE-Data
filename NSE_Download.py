@@ -1,9 +1,11 @@
 import NseUtility
+import NseUtility
 import pandas as pd
 from pprint import pprint
 import json
 from datetime import datetime
 #Create a NSE instance of NSEUtility
+# nse = NseUtility.NseUtils()
 nse = NseUtility.NseUtils()
 
 pd.set_option("display.max_rows", None, "display.max_columns", None)
@@ -69,7 +71,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 #-----------------------------  Sector Info  ---------------------------#
 # pprint(nse.get_Sector('INFY'))
 #-----------------------------  Price Info   ---------------------------#
-# pprint(nse.price_info('FACT'))
+# pprint(nse.price_info('INFY'))
 # pprint(nse.get_52week_high_low('FACT'))
 #-------------------------- Market Depth --------------------------------#
 # pprint(nse.get_market_depth("INFY"))
@@ -151,8 +153,8 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # large_caps = set(market_caps_large)
 
 # # Fetch
-# div_df = nse.get_dividends("29-08-2025", "29-11-2025")
-# agm_df = nse.get_agms("29-08-2025", "29-11-2025") 
+# div_df = nse.get_dividends("05-09-2025", "29-11-2025")
+# agm_df = nse.get_agms("05-09-2025", "29-11-2025") 
 
 # dividend_syms = set()
 # dividend_rows = []
