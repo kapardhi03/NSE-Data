@@ -338,7 +338,7 @@ with tabs[0]:
 
     # Column selection for display
     display_cols = [
-        "Symbol", "Name", "MarketCap", "CMP", "eps", "TTM", "Graham's Value",
+        "Symbol", "Name", "MarketCap", "CMP", "eps","EPS_TTM", "Growth", "Graham's Value",
         "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%",
         "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
         "Sector", "Status"
