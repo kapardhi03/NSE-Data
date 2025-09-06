@@ -3,14 +3,20 @@ import json
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, Any, List, Optional, Tuple
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time as dt_time
 from zoneinfo import ZoneInfo
 import functools
 import pandas as pd
+import os
+import logging
+
+import polars as pl
 
 from NseUtility import NseUtils
 
 IST = ZoneInfo("Asia/Kolkata")
+
+logger = logging.getLogger(__name__)
 
 # ------------------ Thread-local client ------------------
 _tls = threading.local()
@@ -50,10 +56,8 @@ def _ensure_decimal_pct(v):
     """
     if v is None:
         return None
-    # if string like "21%" or "0.21" or "21"
     if isinstance(v, str):
         s = v.strip()
-        # remove percent sign if present
         if s.endswith("%"):
             s = s[:-1].strip()
         try:
@@ -66,7 +70,6 @@ def _ensure_decimal_pct(v):
         except Exception:
             return None
 
-    # If number looks like whole percent (e.g. 21), convert to decimal
     if abs(fv) > 1.0:
         return fv / 100.0
     return fv
@@ -182,14 +185,6 @@ def clear_summary_cache():
         pass
 
 def _parse_compounded_profit_growth(entry: dict) -> Optional[dict]:
-    """
-    Extract/normalize compounded_profit_growth object from a summary entry.
-    Expected shape in source (examples):
-      {
-        "10y": 0.21, "5y": 0.21, "3y": 0.23, "ttm": 0.04, "GrowthRate": 0.21
-      }
-    This function is defensive: normalizes values to decimal fractions.
-    """
     if not isinstance(entry, dict):
         return None
     cpg = entry.get("compounded_profit_growth") or entry.get("Compounded Profit Growth") or None
@@ -200,7 +195,6 @@ def _parse_compounded_profit_growth(entry: dict) -> Optional[dict]:
         raw = cpg.get(key)
         dec = _ensure_decimal_pct(raw)
         out[key] = dec
-    # If GrowthRate missing or None, derive as average of 10y & 5y if possible
     if out.get("GrowthRate") is None:
         a = out.get("10y"); b = out.get("5y")
         if a is not None and b is not None:
@@ -208,19 +202,6 @@ def _parse_compounded_profit_growth(entry: dict) -> Optional[dict]:
     return out
 
 def fetch_screener_data(symbols: List[str], summary_paths: Optional[List[str]] = None) -> Dict[str, dict]:
-    """
-    Return screener info for the requested symbols by reading local summary JSON files.
-
-    Output per symbol:
-      {
-        "EPS": <float | None>,           # quarterly_latest EPS (preferred)
-        "TTM": <float | None>,           # growth decimal (e.g. 0.04) used for Graham
-        "EPS_TTM": <float | None>,       # trailing/annual EPS (annual_prev) if available
-        "growth": <dict | None>,         # raw growth object from JSON
-        "compounded_profit_growth": {10y,5y,3y,ttm,GrowthRate} or None,
-        "_raw": <original entry>
-      }
-    """
     if not symbols:
         return {}
 
@@ -240,7 +221,6 @@ def fetch_screener_data(symbols: List[str], summary_paths: Optional[List[str]] =
         growth_ttm_profit = None
         growth_rate = None
 
-        # EPS block extraction (quarterly_latest preferred)
         try:
             eps_block = entry.get("eps") or entry.get("EPS") or {}
             if isinstance(eps_block, dict):
@@ -255,12 +235,10 @@ def fetch_screener_data(symbols: List[str], summary_paths: Optional[List[str]] =
             eps_val = None
             eps_ttm_val = None
 
-        # growth extraction: prefer components.ttm_profit_growth, else growth.estimate
         try:
             growth_obj = entry.get("growth")
             if isinstance(growth_obj, dict):
                 comps = growth_obj.get("components") or {}
-                # ttm_profit_growth might be decimal (0.04) or percent-like
                 growth_ttm_profit = comps.get("ttm_profit_growth")
                 if growth_ttm_profit is None:
                     growth_ttm_profit = growth_obj.get("estimate")
@@ -279,23 +257,18 @@ def fetch_screener_data(symbols: List[str], summary_paths: Optional[List[str]] =
 
         growth_rate_clean = safe_float(growth_rate)
 
-        # compounded profit growth (new top-level object)
         cpg_obj = _parse_compounded_profit_growth(entry)
 
-        # numeric cleaning
         eps_clean = safe_float(eps_val)
         eps_ttm_clean = safe_float(eps_ttm_val)
         growth_ttm_clean = _ensure_decimal_pct(growth_ttm_profit)
 
         out[key] = {
             "EPS": eps_clean,
-            # TTM here intentionally holds the growth decimal (e.g. 0.04) per your request
             "TTM": growth_ttm_clean,
-            # Keep trailing EPS (annual_prev) separately as EPS_TTM
             "EPS_TTM": eps_ttm_clean,
             "Growth_Rate": growth_rate_clean,
             "compounded_profit_growth": cpg_obj,
-            # "_raw": entry,
         }
 
     return out
@@ -316,10 +289,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
     def _work(sym: str) -> Dict[str, Any]:
         client = _client()
         try:
-            # Cache dict per symbol
             cache = {}
-
-            # Equity Info (main source)
             try:
                 equity_info = client.equity_info(sym) or {}
                 cache["equity_info"] = equity_info
@@ -327,7 +297,6 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 equity_info = {}
                 cache["equity_info"] = {}
 
-            # Price Info (secondary source)
             try:
                 price_info = client.price_info(sym) or {}
                 cache["price_info"] = price_info
@@ -335,24 +304,20 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 price_info = {}
                 cache["price_info"] = {}
 
-            # ---- Market Cap ----
             mcap = None
             try:
                mcap = cache["equity_info"]["MarketCap"]
             except Exception:
                 mcap = None
 
-            # ---- CMP ----
             cmp = safe_float(
                 price_info.get("data", {}).get("priceInfo", {}).get("lastPrice")
                 or price_info.get("lastPrice")
                 or price_info.get("last_traded_price")
             )
 
-            # ---- PE ----
             pe_val = safe_float(cache["equity_info"]["PE"])
 
-            # ---- Name ----
             name = safe_str(
                 price_info.get("info", {}).get("companyName")
                 or price_info.get("metadata", {}).get("companyName")
@@ -360,12 +325,10 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 or sym
             )
 
-            # ---- Sector (avoid extra call, pull directly) ----
             sector = safe_str(
                 cache["equity_info"]["Sector"]
             )
 
-            # ---- 52 Week High/Low (avoid extra call, pull directly) ----
             _52wh = safe_float(
                 price_info.get("priceInfo", {}).get("weekHighLow", {}).get("max")
                 or price_info.get("52WeekHigh")
@@ -375,10 +338,8 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 or price_info.get("52WeekLow")
             )
 
-            # ---- VWAP ----
             VWAP = safe_float(cache["price_info"]["VWAP"])
 
-            # ---- Volume & Change ----
             totalTradedVolume = safe_float(
                 equity_info.get("tradeData", {})
                            .get("marketDeptOrderBook", {})
@@ -391,7 +352,6 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 or price_info.get("changePercent")
             )
 
-            # ---- Promoter / Public Holdings ----
             prom_per = public_per = prom_pledge = None
             try:
                 prompub = client.get_Promotors_and_Public(sym) or {}
@@ -405,7 +365,6 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             except Exception:
                 pass
 
-            # ---- Screener data ----
             screener_data = screener_results.get(_normalize_symbol(sym), {}) or {}
             eps = screener_data.get("EPS", None)
             gr = screener_data.get("Growth_Rate")
@@ -487,6 +446,241 @@ def fetch_agms_from_today(days_ahead=90):
     start, end = _today_ist_str(), _end_date_ist_str(days_ahead)
     data = _client().get_agms(start, end)
     return list(data.to_dict(orient="records")) if hasattr(data, "to_dict") else list(data or [])
+
+# -------------------- Backend FastAPI -------------------------------
+from fastapi import FastAPI, Query
+from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from functools import lru_cache
+
+app = FastAPI(title="Truvith Data Service")
+
+# CORS - restrict in prod
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8501", "http://127.0.0.1:8501", "*"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
+
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "by_symbol")
+
+# -------------------------
+# Simple in-memory cache for ohlc responses (safe & explicit)
+# -------------------------
+_OHLC_SIMPLE_CACHE = {}  # key -> response dict
+
+def _make_cache_key(symbol: str, start: str, end: str, interval: str):
+    return f"{symbol}__{start}__{end}__{interval}"
+
+def _get_cached_response(key: str):
+    """Return cached response or None"""
+    return _OHLC_SIMPLE_CACHE.get(key)
+
+def _set_cached_response(key: str, resp: dict):
+    # small cache eviction: keep up to 512 entries
+    if len(_OHLC_SIMPLE_CACHE) > 512:
+        # simple FIFO pop of oldest key
+        try:
+            first_key = next(iter(_OHLC_SIMPLE_CACHE))
+            _OHLC_SIMPLE_CACHE.pop(first_key, None)
+        except StopIteration:
+            pass
+    _OHLC_SIMPLE_CACHE[key] = resp
+
+
+@app.get("/api/ohlc/{symbol}")
+def ohlc(symbol: str,
+         start: str = Query(..., description="YYYY-MM-DD"),
+         end: str = Query(..., description="YYYY-MM-DD"),
+         interval: str = Query("1d", description="1d, 1w, 1mo")):
+    """
+    Returns:
+      { timestamps: [...], open: [...], high: [...], low: [...], close: [...], volume: [...] }
+    """
+    symbol = symbol.strip()
+    path = os.path.join(DATA_DIR, f"{symbol}.parquet")
+    if not os.path.exists(path):
+        return JSONResponse(status_code=404, content={"error": "Symbol not found"})
+
+    # Validate input dates
+        # Validate input dates (make start at 00:00:00 and end at 23:59:59.999999 to be inclusive)
+    try:
+        # accept YYYY-MM-DD (date only)
+        start_date = datetime.strptime(start, "%Y-%m-%d").date()
+        end_date = datetime.strptime(end, "%Y-%m-%d").date()
+        # construct datetime inclusive range
+        start_dt = datetime.combine(start_date, datetime.min.time())
+        end_dt = datetime.combine(end_date, datetime.max.time())
+    except Exception:
+        return JSONResponse(status_code=400, content={"error": "start/end must be YYYY-MM-DD"})
+
+    key = _make_cache_key(symbol, start, end, interval)
+    # Try cache (if previously stored)
+    try:
+        cached = _get_cached_response(key)
+        if cached is not None:
+            return JSONResponse(content=cached)
+    except Exception:
+        pass
+
+
+    # Read parquet - prefer scan then collect; fallback to eager read
+    try:
+        lf = pl.scan_parquet(path)
+        df = lf.collect()
+    except Exception:
+        try:
+            df = pl.read_parquet(path)
+        except Exception as e:
+            logger.error("Failed to read parquet for %s: %s", symbol, e)
+            return JSONResponse(status_code=500, content={"error": "Failed to read parquet file"})
+
+    # Identify timestamp-like column
+    ts_col = None
+    lower_cols = [c.lower() for c in df.columns]
+    for candidate in ("timestamp", "ts", "time", "date", "datetime"):
+        if candidate in lower_cols:
+            ts_col = df.columns[lower_cols.index(candidate)]
+            break
+    if ts_col is None:
+        for c in df.columns:
+            dtype_str = str(df[c].dtype).lower()
+            if "date" in dtype_str or "time" in dtype_str or "datetime" in dtype_str:
+                ts_col = c
+                break
+    if ts_col is None:
+        return JSONResponse(status_code=500, content={"error": "No timestamp/date column found in parquet"})
+
+    # Normalize timestamps into a datetime column named 'ts'
+    try:
+        dtype_str = str(df[ts_col].dtype).lower()
+        parsed_ok = False
+
+        if any(k in dtype_str for k in ("int", "float", "uint")):
+            try:
+                sample_val = None
+                if df.height > 0:
+                    sample_val = int(df[ts_col][0])
+                if sample_val is None:
+                    df = df.with_columns(pl.col(ts_col).cast(pl.Int64).cast(pl.Datetime).alias("ts"))
+                else:
+                    if abs(sample_val) > 1e12:
+                        df = df.with_columns((pl.col(ts_col).cast(pl.Int64) / 1000).cast(pl.Datetime).alias("ts"))
+                    elif abs(sample_val) > 1e9:
+                        df = df.with_columns(pl.col(ts_col).cast(pl.Int64).cast(pl.Datetime).alias("ts"))
+                    else:
+                        raise Exception("numeric timestamp appears small; fallback to pandas")
+                parsed_ok = True
+            except Exception:
+                parsed_ok = False
+
+        if not parsed_ok:
+            try:
+                df = df.with_columns(pl.col(ts_col).cast(pl.Utf8))
+                df = df.with_columns(pl.col(ts_col).str.strptime(pl.Datetime, fmt="%Y-%m-%dT%H:%M:%S", strict=False).alias("ts"))
+                if df["ts"].null_count() > 0:
+                    df = df.with_columns(
+                        pl.when(pl.col("ts").is_null())
+                          .then(pl.col(ts_col).str.strptime(pl.Datetime, fmt="%Y-%m-%d", strict=False))
+                          .otherwise(pl.col("ts"))
+                          .alias("ts")
+                    )
+                if df["ts"].null_count() < df.height:
+                    parsed_ok = True
+            except Exception:
+                parsed_ok = False
+
+        if not parsed_ok:
+            try:
+                pdf = df.to_pandas()
+                pdf["ts"] = pd.to_datetime(pdf[ts_col], errors="coerce")
+                if pdf["ts"].isna().all():
+                    logger.error("Pandas failed to parse timestamp column for %s", symbol)
+                    return JSONResponse(status_code=500, content={"error": "Failed to parse timestamp column"})
+                df = pl.from_pandas(pdf)
+            except Exception as e:
+                logger.error("Timestamp parse failed (pandas fallback) for %s: %s", symbol, e)
+                return JSONResponse(status_code=500, content={"error": "Failed to parse timestamp column"})
+    except Exception as e:
+        logger.error("Timestamp parse failed: %s", e)
+        return JSONResponse(status_code=500, content={"error": "Timestamp parse failed"})
+
+    # Filter by requested range (use pl.lit for Python datetime)
+    try:
+        df = df.filter((pl.col("ts") >= pl.lit(start_dt)) & (pl.col("ts") <= pl.lit(end_dt)))
+    except Exception as e:
+        logger.error("Filtering by date range failed: %s", e)
+        return JSONResponse(status_code=500, content={"error": "Filtering by date range failed"})
+
+    # ensure OHLCV exist
+    required_cols = ["open", "high", "low", "close", "volume"]
+    for c in required_cols:
+        if c not in df.columns:
+            return JSONResponse(status_code=500, content={"error": f"Missing required column '{c}' in parquet"})
+
+    # Aggregation
+    try:
+        if interval == "1d":
+            out_df = df.sort("ts")
+        elif interval == "1w":
+            out_df = df.groupby_dynamic("ts", every="1w", closed="left", include_boundaries=False).agg([
+                pl.first("open").alias("open"),
+                pl.max("high").alias("high"),
+                pl.min("low").alias("low"),
+                pl.last("close").alias("close"),
+                pl.sum("volume").alias("volume"),
+            ]).sort("ts")
+        elif interval == "1mo":
+            out_df = (df.with_columns([
+                pl.col("ts").dt.year().alias("y"),
+                pl.col("ts").dt.month().alias("m")
+            ])
+            .groupby(["y", "m"])
+            .agg([
+                pl.first("open").alias("open"),
+                pl.max("high").alias("high"),
+                pl.min("low").alias("low"),
+                pl.last("close").alias("close"),
+                pl.sum("volume").alias("volume"),
+            ])
+            .sort(["y","m"]))
+            out_df = out_df.with_columns(
+                pl.concat_str([pl.col("y").cast(pl.Utf8), pl.lit("-"), pl.col("m").cast(pl.Utf8), pl.lit("-01")]).alias("ts_str")
+            )
+            out_df = out_df.with_columns(pl.col("ts_str").str.strptime(pl.Datetime, fmt="%Y-%m-%d").alias("ts"))
+            out_df = out_df.select(["ts","open","high","low","close","volume"])
+        else:
+            return JSONResponse(status_code=400, content={"error":"interval must be one of 1d,1w,1mo"})
+    except Exception as e:
+        logger.error("Aggregation failed: %s", e)
+        return JSONResponse(status_code=500, content={"error":"Aggregation failed"})
+
+    # Build response arrays, convert datetimes to ISO strings
+    try:
+        timestamps = [dt.strftime("%Y-%m-%dT%H:%M:%SZ") for dt in out_df["ts"].to_list()]
+    except Exception:
+        timestamps = [str(x) for x in out_df["ts"].to_list()]
+
+    resp = {
+        "timestamps": timestamps,
+        "open": out_df["open"].to_list(),
+        "high": out_df["high"].to_list(),
+        "low": out_df["low"].to_list(),
+        "close": out_df["close"].to_list(),
+        "volume": out_df["volume"].to_list(),
+    }
+
+    # Store to simple in-process cache by replacing lru wrapper result (best-effort)
+    # store response into our explicit cache
+    try:
+        _set_cached_response(key, resp)
+    except Exception:
+        pass
+
+    return JSONResponse(content=resp)
+
 
 
 # -------------------- Testing ---------------------
