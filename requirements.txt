@@ -1,8 +1,15 @@
 # Core dependencies
 streamlit
 pandas
-requests
 openpyxl
+requests
+plotly
+
+# Backend
+fastapi
+uvicorn
+polars
+python-dateutil
 
 # Performance optimizations
 streamlit-autorefresh
