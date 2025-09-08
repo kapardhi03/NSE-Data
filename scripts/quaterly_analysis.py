@@ -127,7 +127,6 @@ def dependency_summary(qdf_indexed):
     return summary
 
 # --- Rendering function for Streamlit ---
-# --- Replace render_quarterly_ui with this improved UI version ---
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -274,7 +273,6 @@ def render_quarterly_ui(symbol: str, price_df: pd.DataFrame, container=None):
 
         container.markdown("</div>", unsafe_allow_html=True)
 
-    # Below: full styled table (one small card)
     container.markdown("<div class='q-card'>", unsafe_allow_html=True)
     container.markdown("**Detailed quarterly table (last 2 years)**")
     # Use pandas Styler to color cells (then render as HTML)
