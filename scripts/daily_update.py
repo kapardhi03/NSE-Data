@@ -244,60 +244,60 @@ def append_ingestion_log(row: dict):
 
 # ---------- main ----------
 def main():
-    # syms = load_all_symbols()
-    # if not syms:
-    #     logger.error("No symbols found in either JSON file. Exiting.")
-    #     return
+    syms = load_all_symbols()
+    if not syms:
+        logger.error("No symbols found in either JSON file. Exiting.")
+        return
 
-    # preview = [ticker_for_yahoo(s) for s in syms[:10]]
-    # logger.info(f"Found {len(syms)} symbols (large + candidates). Example tickers: {preview}")
+    preview = [ticker_for_yahoo(s) for s in syms[:10]]
+    logger.info(f"Found {len(syms)} symbols (large + candidates). Example tickers: {preview}")
 
-    # run_at = datetime.now(tz=timezone.utc).isoformat()
+    run_at = datetime.now(tz=timezone.utc).isoformat()
 
-    # for raw_sym in tqdm(syms, desc="symbols"):
-    #     sym = normalize_symbol(raw_sym)
-    #     ticker = ticker_for_yahoo(sym)
-    #     if not isinstance(ticker, str):
-    #         msg = f"Skipping {sym} because ticker is not a string: {repr(ticker)}"
-    #         logger.error(msg)
-    #         with open(BAD_SYMBOLS_LOG, "a") as fh:
-    #             fh.write(f"{datetime.now().isoformat()} - skip not-a-string: {repr(ticker)}\n")
-    #         append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "skipped", "rows_added": 0, "message": "ticker not string"})
-    #         continue
+    for raw_sym in tqdm(syms, desc="symbols"):
+        sym = normalize_symbol(raw_sym)
+        ticker = ticker_for_yahoo(sym)
+        if not isinstance(ticker, str):
+            msg = f"Skipping {sym} because ticker is not a string: {repr(ticker)}"
+            logger.error(msg)
+            with open(BAD_SYMBOLS_LOG, "a") as fh:
+                fh.write(f"{datetime.now().isoformat()} - skip not-a-string: {repr(ticker)}\n")
+            append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "skipped", "rows_added": 0, "message": "ticker not string"})
+            continue
 
-    #     try:
-    #         df_raw = fetch_with_retry_guarded(ticker, period="3d")
-    #         latest_row = prepare_single_latest(sym, df_raw)
-    #         if latest_row is None or latest_row.empty:
-    #             logger.info(f"No new data for {sym} ({ticker})")
-    #             with open(BAD_SYMBOLS_LOG, "a") as fh:
-    #                 fh.write(f"{datetime.now().isoformat()} - no_data {sym} ({ticker})\n")
-    #             append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "no_data", "rows_added": 0, "message": ""})
-    #         else:
-    #             # determine if this date already exists to report rows_added
-    #             path = OUT_DIR / f"{sym}.parquet"
-    #             prev_count = 0
-    #             if path.exists():
-    #                 try:
-    #                     old = pd.read_parquet(path, columns=["date"])
-    #                     prev_count = len(old)
-    #                 except Exception:
-    #                     prev_count = -1
-    #             write_parquet_symbol(sym, latest_row)
-    #             # count rows after
-    #             try:
-    #                 new_count = len(pd.read_parquet(path))
-    #                 rows_added = max(0, new_count - prev_count) if prev_count >= 0 else 1
-    #             except Exception:
-    #                 rows_added = 1
-    #             logger.info(f"Updated {sym} {latest_row['date'].iloc[0].date()} rows_added={rows_added}")
-    #             append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "ok", "rows_added": rows_added, "message": ""})
-    #     except Exception as e:
-    #         logger.exception(f"Error updating {sym}: {e}")
-    #         append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "error", "rows_added": 0, "message": repr(e)})
-    #         with open(ERROR_LOG, "a") as fh:
-    #             fh.write(f"{datetime.now().isoformat()} - error {sym} {repr(e)}\n")
-    #     time.sleep(BATCH_SLEEP)
+        try:
+            df_raw = fetch_with_retry_guarded(ticker, period="3d")
+            latest_row = prepare_single_latest(sym, df_raw)
+            if latest_row is None or latest_row.empty:
+                logger.info(f"No new data for {sym} ({ticker})")
+                with open(BAD_SYMBOLS_LOG, "a") as fh:
+                    fh.write(f"{datetime.now().isoformat()} - no_data {sym} ({ticker})\n")
+                append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "no_data", "rows_added": 0, "message": ""})
+            else:
+                # determine if this date already exists to report rows_added
+                path = OUT_DIR / f"{sym}.parquet"
+                prev_count = 0
+                if path.exists():
+                    try:
+                        old = pd.read_parquet(path, columns=["date"])
+                        prev_count = len(old)
+                    except Exception:
+                        prev_count = -1
+                write_parquet_symbol(sym, latest_row)
+                # count rows after
+                try:
+                    new_count = len(pd.read_parquet(path))
+                    rows_added = max(0, new_count - prev_count) if prev_count >= 0 else 1
+                except Exception:
+                    rows_added = 1
+                logger.info(f"Updated {sym} {latest_row['date'].iloc[0].date()} rows_added={rows_added}")
+                append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "ok", "rows_added": rows_added, "message": ""})
+        except Exception as e:
+            logger.exception(f"Error updating {sym}: {e}")
+            append_ingestion_log({"run_at": run_at, "symbol": sym, "status": "error", "rows_added": 0, "message": repr(e)})
+            with open(ERROR_LOG, "a") as fh:
+                fh.write(f"{datetime.now().isoformat()} - error {sym} {repr(e)}\n")
+        time.sleep(BATCH_SLEEP)
     
     # --------------------------------- Screener exports (instance) -------------------------
     from Screener.ScreenerUtility import ScreenerUtils
