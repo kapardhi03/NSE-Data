@@ -299,7 +299,6 @@ def main():
     #             fh.write(f"{datetime.now().isoformat()} - error {sym} {repr(e)}\n")
     #     time.sleep(BATCH_SLEEP)
     
-    #--------------------------------- Screener -----------------------------------
     # --------------------------------- Screener exports (instance) -------------------------
     from Screener.ScreenerUtility import ScreenerUtils
     try:

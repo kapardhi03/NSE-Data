@@ -950,31 +950,6 @@
         }
     },
     {
-        "symbol": "COALINDIA",
-        "eps": {
-            "quarterly_latest": 14.19,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 57.37,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.15827431345315107,
-            "components": {
-                "cagr_3y": 0.2675526307667364,
-                "cagr_5y": 0.16165999356594285,
-                "trend_lr": 0.10887380318946271,
-                "ttm_profit_growth": -0.12
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.1,
-            "5y": 0.16,
-            "3y": 0.27,
-            "ttm": -0.12,
-            "GrowthRate": 0.13
-        }
-    },
-    {
         "symbol": "TATASTEEL",
         "eps": {
             "quarterly_latest": 1.66,
@@ -3587,11 +3562,11 @@
             }
         },
         "compounded_profit_growth": {
-            "10y": 0.18,
-            "5y": 1.11,
-            "3y": 0.46,
+            "10y": 0.16,
+            "5y": 1.05,
+            "3y": 0.39,
             "ttm": 0.2,
-            "GrowthRate": 0.645
+            "GrowthRate": 0.605
         }
     },
     {
@@ -3827,7 +3802,7 @@
             "components": {
                 "cagr_3y": -0.5072703115064328,
                 "cagr_5y": -0.4684357972163734,
-                "trend_lr": -0.23053529875163514,
+                "trend_lr": -0.2377707466417236,
                 "ttm_profit_growth": -0.62
             }
         },
