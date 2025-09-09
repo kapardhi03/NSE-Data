@@ -352,6 +352,8 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 or price_info.get("changePercent")
             )
 
+            _change_in_val = (cmp - _52wh)/_52wh * 100
+
             prom_per = public_per = prom_pledge = None
             try:
                 prompub = client.get_Promotors_and_Public(sym) or {}
@@ -392,6 +394,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "VWAP": VWAP,
                 "TradeVolume": totalTradedVolume,
                 "Change%": pChange,
+                "CValuation%": _change_in_val,
                 "Public Holding %": public_per,
                 "Promotor Holding %": prom_per,
                 "Promotor Pledge %": prom_pledge,

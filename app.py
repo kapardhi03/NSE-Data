@@ -294,7 +294,7 @@ if mode == "Data":
         with fcol2:
             chosen_slab = st.selectbox("PE Slab Filter", slab_options, index=0)
         with fcol3:
-            sort_options = ["Name", "Grahams", "Market Cap", "PE", "Change%"]
+            sort_options = ["Name", "Grahams", "Market Cap", "PE", "Change%", "CValuation%"]
             sort_by = st.selectbox("📊 Sort By", sort_options, index=0)
 
         # Apply filters
@@ -314,6 +314,8 @@ if mode == "Data":
             view = view.sort_values(["PE"], ascending=[ascending], na_position="last")
         elif sort_by == "Change%":
             view = view.sort_values(["Change%"], ascending=[ascending], na_position="last")
+        elif sort_by == "CValuation%":
+            view = view.sort_values(["CValuation%"], ascending=[ascending], na_position="last")
         elif sort_by == "Grahams":
             view = view.dropna(subset=["Graham's Value", "CMP"]).copy()
             view["Margin"] = view["CMP"] - view["Graham's Value"]
@@ -334,7 +336,7 @@ if mode == "Data":
         # Column selection for display
         display_cols = [
             "Symbol", "Name", "MarketCap", "CMP", "eps","EPS_TTM", "Growth", "Graham's Value",
-            "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%",
+            "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "CValuation%",
             "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
             "Sector", "Status"
         ]
