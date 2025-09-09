@@ -35,3 +35,4 @@ logs/ingestion_log.csv
 logs/download_errors.log
 logs/daily_update_errors.log
 __pycache__/NseUtility.cpython-313.pyc
+scripts/logs/daily_update_errors.log
