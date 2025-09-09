@@ -351,7 +351,6 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 or price_info.get("pChange")
                 or price_info.get("changePercent")
             )
-
             _change_in_val = (cmp - _52wh)/_52wh * 100
 
             prom_per = public_per = prom_pledge = None
