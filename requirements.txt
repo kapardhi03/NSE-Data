@@ -16,3 +16,7 @@ streamlit-autorefresh
 
 # Optional: For better error handling
 retry
+python-dotenv
+
+aiohttp
+openai

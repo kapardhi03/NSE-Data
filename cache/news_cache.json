@@ -1,0 +1,1135 @@
+{
+  "HDFCBANK": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news available for HDFCBANK.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "TCS": {
+    "news": [
+      {
+        "title": "Explained: What Infosys buyback proposal means for 26 lakh shareholders",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/explained-what-infosys-buyback-proposal-means-for-26-lakh-shareholders/articleshow/123781533.cms",
+        "summary": "Infosys announced a potential share buyback on September 11, sparking renewed investor interest with the stock rising 5% intraday. The buyback could be via tender offer or open market route. Amid declining stock performance and heavy FII selling, the move may\u2026",
+        "date": "2025-09-09",
+        "time": "07:50 IST"
+      },
+      {
+        "title": "US HIRE Bill clouds Indian IT outlook but faces steep political hurdles",
+        "link": "https://www.moneycontrol.com/news/business/us-hire-bill-clouds-indian-it-outlook-but-faces-steep-political-hurdles-13531804.html",
+        "summary": "The bill proposes a 25 percent tax on certain payments to foreign firms for services consumed in the US, but experts say it is unlikely to pass in its current form.",
+        "date": "2025-09-09",
+        "time": "06:45 IST"
+      },
+      {
+        "title": "Infosys buyback makes IT stocks break 5-day losing streak. Should you buy or sell?",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/infosys-buyback-makes-it-stocks-break-5-day-losing-streak-should-you-buy-or-sell/articleshow/123783206.cms",
+        "summary": "Indian IT stocks rebounded after a five-day slump, spurred by Infosys' announcement of a potential share buyback on September 11. The Nifty IT index rose by 2%, with Infosys leading gains.",
+        "date": "2025-09-09",
+        "time": "05:16 IST"
+      },
+      {
+        "title": "Infosys buyback makes IT stocks break 5-day losing streak. Should you buy or sell?",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/infosys-buyback-makes-it-stocks-break-5-day-losing-streak-should-you-buy-or-sell/articleshow/123778689.cms",
+        "summary": "Indian IT stocks rebounded after a five-day slump, spurred by Infosys' announcement of a potential share buyback on September 11. The Nifty IT index rose by 2%, with Infosys leading gains.",
+        "date": "2025-09-09",
+        "time": "05:16 IST"
+      },
+      {
+        "title": "Income tax: New TDS/TCS statement correction deadline; do it now to avoid tax notice later",
+        "link": "https://economictimes.indiatimes.com/wealth/tax/income-tax-new-tds/tcs-statement-correction-deadline-do-it-now-to-avoid-tax-notice-later/articleshow/123763040.cms",
+        "summary": "Income Tax Department said that March 31, 2026 is the deadline for TDS, TCS correction statements. This applies to FY 2018-19 Q4 to FY 2023-24 Q3. Deductors, collectors must correct errors before deadline. New rules shorten correction window. Experts advise r\u2026",
+        "date": "2025-09-09",
+        "time": "04:06 IST"
+      }
+    ],
+    "summary": "Indian IT stocks, including TCS, rebounded after Infosys announced a potential share buyback, leading to a 2% rise in the Nifty IT index. This renewed investor interest comes after a period of declining stock performance.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "MARUTI": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for MARUTI.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "TITAN": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for TITAN.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "TATAMOTORS": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for TATAMOTORS.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "IOC": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"No relevant news found for IOC.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 1.0\n  }\n}\n```",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "SBILIFE": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news available for SBILIFE.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "SOLARINDS": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for SOLARINDS.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "AMBUJACEM": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for AMBUJACEM.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "TVSMOTOR": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for TVSMOTOR.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "APOLLOHOSP": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:39 IST"
+      }
+    ],
+    "summary": "No relevant news found for APOLLOHOSP.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "INFY": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for INFY.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "ETERNAL": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for ETERNAL.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "INDIGO": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for INDIGO.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "HYUNDAI": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "There are no relevant news summaries for HYUNDAI at this time.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "DIVISLAB": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for DIVISLAB.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "TATAPOWER": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for TATAPOWER.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "BOSCHLTD": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for BOSCHLTD.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "MAZDOCK": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"No relevant news available for MAZDOCK.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 1.0\n  }\n}\n```",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ITC": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for ITC.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "NTPC": {
+    "news": [
+      {
+        "title": "Parsing error: fallback news",
+        "link": "",
+        "summary": "```json\n[]\n```",
+        "date": "2025-09-10",
+        "time": "13:40 IST"
+      }
+    ],
+    "summary": "No relevant news found for NTPC.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 1.0
+    }
+  },
+  "SBIN": {
+    "news": [
+      {
+        "title": "Ubuntu developers: Andrea Corbellini: Testing crash recovery features in a CI environment",
+        "link": "https://andrea.corbellini.name/2025/09/09/testing-crash-recovery-features-in-ci/",
+        "summary": "About two years ago I wrote a Rust crate to fulfill this promise:\n\nIf a crash occurs while updating a file, the file either contains the old\ncontents, or the new contents, nothing in between.\r\n\n\nThis crate essentially solves the following problem: when you up\u2026",
+        "date": "2025-09-09",
+        "time": "00:05 IST"
+      },
+      {
+        "title": "GCC installation error on Ubuntu 24.04 (WSL)",
+        "link": "https://askubuntu.com/questions/1555579/gcc-installation-error-on-ubuntu-24-04-wsl",
+        "summary": "I followed the instructions to install gcc, but for version 15.2.0. make succeeded. But sudo make install failed:\nuser@G15:~/gcc-15.2.0$ sudo make install\n[sudo] password for user:\nmake[1]: Entering directory '/home/user/gcc-15.2.0'\n/bin/bash ./mkinstalldirs \u2026",
+        "date": "2025-09-06",
+        "time": "04:42 IST"
+      },
+      {
+        "title": "Problem during installation of Ubuntu using PXE",
+        "link": "https://askubuntu.com/questions/1555540/problem-during-installation-of-ubuntu-using-pxe",
+        "summary": "I am trying to install Ubuntu 24.04.3 by iPXE and from Ubuntu live releases url=https://releases.ubuntu.com/24.04.3/ubuntu-24.04.3-live-server-amd64.iso but during installation (on the step of ubuntu-desktop installation) I have the following error:\nfinish: s\u2026",
+        "date": "2025-09-05",
+        "time": "12:43 IST"
+      },
+      {
+        "title": "Failed to install Virtualbox 7.2 on Ubuntu 22.04",
+        "link": "https://askubuntu.com/questions/1555529/failed-to-install-virtualbox-7-2-on-ubuntu-22-04",
+        "summary": "This error appears when I try to install VirtualBox 7.2 on Ubuntu 22.04.5 LTS:\n\nvboxdrv.sh: failed: Look at /var/log/vbox-setup.log to find out what went wrong.\n\nThere were problems setting up VirtualBox. To re-start the set-up process, run\n /sbin/vboxconfig\n\u2026",
+        "date": "2025-09-05",
+        "time": "09:33 IST"
+      },
+      {
+        "title": "A gentle introduction to CP/M",
+        "link": "https://eerielinux.wordpress.com/2025/08/28/a-gentle-introduction-to-cp-m/",
+        "summary": "[New to Gemini? Have a look at my Gemini FAQ.] This article was bi-posted to Gemini and the Web; Gemini version is here: gemini://gemini.circumlunar.space/users/kraileth/neunix/2025/gentle_introduc\u2026",
+        "date": "2025-09-02",
+        "time": "18:39 IST"
+      }
+    ],
+    "summary": "The news provided is technical and unrelated to SBIN's financial performance or market activities.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.95
+    }
+  },
+  "ULTRACEMCO": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"ULTRACEMCO, a key player in construction materials, has a market cap of 367,730.14 and a current market price of 12,480. The stock shows a PE ratio of 52.55, indicating a premi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "TATASTEEL": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"TATASTEEL's fundamentals show a market cap of 211,058.99 and a CMP of 169.07, with a PE ratio of 48.05. The stock is trading near its VWAP of 169.8, reflecting a slight decline",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "GODREJCP": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"GODREJCP has a market cap of 127,444.37 and a CMP of 1245.7. The PE ratio is 66.79, indicating a high valuation in the FMCG sector. The stock has seen a change of 0.064% recent",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "TORNTPHARM": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"No news summaries provided for TORNTPHARM.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 0.9\n  }\n}\n```",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "GAIL": {
+    "news": [
+      {
+        "title": "Mum who murdered in-laws with death cap mushroom-laced beef Wellington gets sentenced to life in jail",
+        "link": "https://www.independent.ie/world-news/australasia/mum-who-murdered-in-laws-with-death-cap-mushroom-laced-beef-wellington-gets-sentenced-to-life-in-jail/a1362609696.html",
+        "summary": "An Australian judge yesterday sentenced triple-murderer Erin Patterson to life in prison with a non-parole period of 33 years for poisoning four of her estranged husband\u2019s relatives with death cap mushrooms.",
+        "date": "2025-09-09",
+        "time": "04:30 IST"
+      },
+      {
+        "title": "Frankie Muniz Recalls Having The \u2018Biggest Crush\u2019 On Amanda Bynes, And Shares Thoughts On Her Life Now",
+        "link": "https://www.cinemablend.com/television/frankie-muniz-recalls-having-biggest-crush-amanda-bynes-shares-thoughts-her-life-now",
+        "summary": "The former child star is getting candid.",
+        "date": "2025-09-09",
+        "time": "03:46 IST"
+      },
+      {
+        "title": "The Last of Us triumphs amid Emmy recognition drama",
+        "link": "https://rollingout.com/2025/09/08/the-last-of-us-triumphs-amid-emmy-drama/",
+        "summary": "Post-apocalyptic series navigates awards season success while fans question overlooked performances The Last of Us has cemented its position as television\u2019s premier post-apocalyptic drama, securing its inaugural Emmy victory for Season 2 while simultaneously \u2026",
+        "date": "2025-09-08",
+        "time": "20:56 IST"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": null,
+      "confidence": 0.0
+    }
+  },
+  "DIXON": {
+    "news": [
+      {
+        "title": "Abhay Agarwal identifies 4 sectors as next growth drivers, with India turning tariff threats into reform opportunity",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/abhay-agarwal-identifies-4-sectors-as-next-growth-drivers-with-india-turning-tariff-threats-into-reform-opportunity/articleshow/123780967.cms",
+        "summary": "Abhay Agarwal, Founder of Piper Serica Advisors, said India is converting global tariff uncertainty into reform-driven growth. He sees four sectors\u2014manufacturing, pharma innovation, consumer internet, and financials\u2014as key drivers, with GST cuts boosting fest\u2026",
+        "date": "2025-09-09",
+        "time": "07:18 IST"
+      },
+      {
+        "title": "GST cuts put autos back in fast lane, ancillaries also gain: Pankaj Pandey",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/gst-cuts-put-autos-back-in-fast-lane-ancillaries-also-gain-pankaj-pandey/articleshow/123780145.cms",
+        "summary": "The auto sector is poised for further growth, fueled by GST-led price reductions that could boost vehicle volumes by 8-10%, according to Pankaj Pandey, Head of Research. Maruti, M&M, and Ashok Leyland are expected to benefit, along with ancillary stocks like \u2026",
+        "date": "2025-09-09",
+        "time": "06:38 IST"
+      },
+      {
+        "title": "Biden\u2019s autopen scandal: How aides may have bypassed president in mass clemency push",
+        "link": "https://www.naturalnews.com/2025-09-09-biden-autopen-scandal-how-aides-bypassed-president.html",
+        "summary": "Internal emails show Biden\u2019s aides used an autopen to approve thousands of pardons, commutations and executive orders \u2013 without proof Biden reviewed them. Key aides (Stef Feldman, Tyeesha Dixon) admitted Biden didn\u2019t review final pardon lists, suggesting unau\u2026",
+        "date": "2025-09-09",
+        "time": "06:00 IST"
+      },
+      {
+        "title": "Detroit man gifted $100K by YouTuber later found after apparant kidnapping",
+        "link": "https://www.fox2detroit.com/news/detroit-man-gifted-100k-youtuber-later-found-after-apparant-kidnapping",
+        "summary": "A feel-good story turned real ugly after a Detroit man was gifted $100,000 from a famous YouTuber when he claimed he was kidnapped and nearly killed.",
+        "date": "2025-09-09",
+        "time": "03:44 IST"
+      },
+      {
+        "title": "5 reasons fans loved the premiere of Daryl Dixon season 3",
+        "link": "https://winteriscoming.net/reasons-fans-loved-daryl-dixon-season-3-premiere",
+        "summary": "The first episode of The Walking Dead: Daryl Dixon season 3 aired this weekend, and fans loved the episode, which took Carol and Daryl to London before washing them ashore on the Spanish coast.",
+        "date": "2025-09-09",
+        "time": "02:00 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The auto sector is expected to grow due to GST-led price reductions, potentially benefiting ancillary stocks, which may include DIXON as a player in consumer durables.\",\n  \"sen",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "MOTHERSON": {
+    "news": [
+      {
+        "title": "Samvardhana Motherson among 4 stocks showing RSI Trending Up on September 8",
+        "link": "https://m.economictimes.com/markets/stocks/news/samvardhana-motherson-among-4-stocks-showing-rsi-trending-up-on-september-8/momentum-signal/slideshow/123778339.cms",
+        "summary": "Four stocks from the NSE large cap pack were highlighted in the RSI Trending Up scan on September 8, based on data from stockedge.com. It is an uptrend signal if the RSI value has crossed above 50 from below.  RSI trending up  means that the Relative Strength\u2026",
+        "date": "2025-09-09",
+        "time": "04:50 IST"
+      },
+      {
+        "title": "Indigrid Technology raises Rs 35 crore from Cactus Partners at Rs 600 crore valuation",
+        "link": "https://economictimes.indiatimes.com/tech/funding/indigrid-technology-raises-rs-35-crore-from-cactus-partners-at-rs-600-crore-valuation/articleshow/123778112.cms",
+        "summary": "According to cofounders Sameer Narang and Rishab Puri, the funds will be used to set up a new facility in Goa and expand the production capacity of power electronics for large appliances. This round follows the VC firm leading a $5 million round in the electr\u2026",
+        "date": "2025-09-09",
+        "time": "04:36 IST"
+      },
+      {
+        "title": "Stocks to buy in 2025 for long term: Samvardhana Motherson, CEAT among 5 stocks that could give 16-41% return",
+        "link": "https://m.economictimes.com/markets/stocks/news/stocks-to-buy-in-2025-for-long-term-samvardhana-motherson-ceat-among-5-stocks-that-could-give-16-41-return/brokerage-recommendations/slideshow/123776564.cms",
+        "summary": "Brokerages remain positive on select stocks, highlighting strong upside potential across sectors.We have collated a list of recommendations from top brokerage firms from ETNow and other sources: Brokerage Recommendations",
+        "date": "2025-09-09",
+        "time": "02:14 IST"
+      },
+      {
+        "title": "TaMo, M&M lead auto rally with price cuts seen driving demand",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/tamo-mm-lead-auto-rally-with-price-cuts-seen-driving-demand/articleshow/123775800.cms",
+        "summary": "Automobile stocks surged following GST rate cuts. Tata Motors and Mahindra & Mahindra led the gains. Vehicle prices have been reduced, boosting investor confidence. Festive season demand is anticipated to drive sales. Analysts predict growth in smaller car se\u2026",
+        "date": "2025-09-08",
+        "time": "23:55 IST"
+      },
+      {
+        "title": "Ahead of Market: 10 things that will decide stock market action on Tuesday",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/ahead-of-market-10-things-that-will-decide-stock-market-action-on-tuesday/articleshow/123769343.cms",
+        "summary": "Indian market closed higher, propelled by auto and metal sectors, fueled by GST tax cut optimism and China's steel reforms. Expectations of a Federal Reserve rate cut further boosted sentiment. Despite early gains, a late sell-off indicated investor caution, \u2026",
+        "date": "2025-09-08",
+        "time": "15:47 IST"
+      }
+    ],
+    "summary": "Automobile stocks, including MOTHERSON, are benefiting from GST rate cuts, boosting investor confidence and anticipated festive season demand. Brokerages remain positive on select stocks, indicating strong upside potential across sectors.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "INDUSTOWER": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"INDUSTOWER has a market cap of 92,362.08 and a CMP of 350.1, with a PE ratio of 9.39. The stock is currently trading below its 52-week high of 438.65. Public and promoter holdi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "M&M": {
+    "news": [
+      {
+        "title": "Advisors Asset Management Inc. Raises Position in Capital One Financial Corporation $COF",
+        "link": "https://www.etfdailynews.com/2025/09/09/advisors-asset-management-inc-raises-position-in-capital-one-financial-corporation-cof/",
+        "summary": "Advisors Asset Management Inc. raised its stake in shares of Capital One Financial Corporation (NYSE:COF) by 6.1% during the first quarter, according to the company in its most recent Form 13F filing with the Securities and Exchange Commission (SEC). The firm\u2026",
+        "date": "2025-09-09",
+        "time": "08:06 IST"
+      },
+      {
+        "title": "TransUnion $TRU Shares Sold by Amundi",
+        "link": "https://www.etfdailynews.com/2025/09/09/transunion-tru-shares-sold-by-amundi/",
+        "summary": "Amundi decreased its position in shares of TransUnion (NYSE:TRU \u2013 Free Report) by 82.4% during the 1st quarter, HoldingsChannel reports. The fund owned 236,883 shares of the business services provider\u2019s stock after selling 1,109,152 shares during the quarter.\u2026",
+        "date": "2025-09-09",
+        "time": "08:06 IST"
+      },
+      {
+        "title": "Adage Capital Partners GP L.L.C. Raises Stock Position in Option Care Health, Inc. $OPCH",
+        "link": "https://www.etfdailynews.com/2025/09/09/adage-capital-partners-gp-l-l-c-raises-stock-position-in-option-care-health-inc-opch/",
+        "summary": "Adage Capital Partners GP L.L.C. grew its holdings in Option Care Health, Inc. (NASDAQ:OPCH \u2013 Free Report) by 21.7% during the first quarter, according to the company in its most recent filing with the Securities and Exchange Commission. The firm owned 56,000\u2026",
+        "date": "2025-09-09",
+        "time": "08:03 IST"
+      },
+      {
+        "title": "LifeStance Health Group, Inc. $LFST Shares Purchased by Adage Capital Partners GP L.L.C.",
+        "link": "https://www.etfdailynews.com/2025/09/09/lifestance-health-group-inc-lfst-shares-purchased-by-adage-capital-partners-gp-l-l-c/",
+        "summary": "Adage Capital Partners GP L.L.C. increased its position in shares of LifeStance Health Group, Inc. (NASDAQ:LFST \u2013 Free Report) by 43.8% during the 1st quarter, HoldingsChannel reports. The fund owned 230,000 shares of the company\u2019s stock after acquiring an ad\u2026",
+        "date": "2025-09-09",
+        "time": "08:03 IST"
+      },
+      {
+        "title": "EP Wealth Advisors LLC Cuts Stock Holdings in Teledyne Technologies Incorporated $TDY",
+        "link": "https://www.etfdailynews.com/2025/09/09/ep-wealth-advisors-llc-cuts-stock-holdings-in-teledyne-technologies-incorporated-tdy/",
+        "summary": "EP Wealth Advisors LLC trimmed its stake in shares of Teledyne Technologies Incorporated (NYSE:TDY \u2013 Free Report) by 5.3% in the 1st quarter, according to its most recent disclosure with the SEC. The institutional investor owned 522 shares of the scientific a\u2026",
+        "date": "2025-09-09",
+        "time": "08:01 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news summaries focus on various companies and their stock movements, including Capital One, TransUnion, Option Care Health, LifeStance Health Group, and Teledyne Technologi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "AXISBANK": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"AXISBANK shows a strong market presence with a market cap of \u20b9331,256.36 and a PE ratio of 11.69, indicating potential for growth in the financial services sector. The stock is",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "NESTLEIND": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"NESTLEIND's current market cap is 234,039.51 with a CMP of 1213.7. The PE ratio stands at 77.05, indicating a high valuation in the FMCG sector. The stock has seen a 52-week hi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "VBL": {
+    "news": [
+      {
+        "title": "Notice: Disclosure notice: 08 September 2025",
+        "link": "https://www.gov.uk/government/publications/disclosure-notice-08-september-2025",
+        "summary": "Disclosure notice of an offence under financial sanctions by Vanquis Bank Limited(VBL)",
+        "date": "2025-09-08",
+        "time": "12:10 IST"
+      },
+      {
+        "title": "Varun Beverages shares in focus on JV incorporation with White Peak Refrigeration",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/varun-beverages-shares-in-focus-on-jv-incorporation-with-white-peak-refrigeration/articleshow/123709813.cms",
+        "summary": "Varun Beverages Ltd (VBL) shares are in focus following the incorporation of White Peak Refrigeration Pvt Ltd, a joint venture for manufacturing visi-coolers and refrigeration equipment. VBL also announced an investment in Jager Renewables Two Pvt Ltd to acqu\u2026",
+        "date": "2025-09-05",
+        "time": "02:36 IST"
+      },
+      {
+        "title": "Varun Beverages Ltd to produce visi-coolers, forms JV with Everest International",
+        "link": "https://economictimes.indiatimes.com/industry/cons-products/durables/varun-beverages-ltd-to-produce-visi-coolers-forms-jv-with-everest-international-holdings-limited-white-peak-refrigeration-vbl-share-price/articleshow/123699123.cms",
+        "summary": "Varun Beverages has entered into a joint venture with Everest International Holdings, forming White Peak Refrigeration. VBL holds a 50% stake in the venture, which will focus on manufacturing visi-coolers and other refrigeration equipment. The company has inv\u2026",
+        "date": "2025-09-04",
+        "time": "12:11 IST"
+      },
+      {
+        "title": "German Court Goes Against UK Restructuring in Berlin Project",
+        "link": "https://financialpost.com/pmn/business-pmn/german-court-goes-against-uk-restructuring-in-berlin-project",
+        "summary": "A Frankfurt court has conditionally ordered a Berlin real estate project developer to repay a creditor, in a move that goes against a debt-restructuring deal approved by UK courts last year.",
+        "date": "2025-08-27",
+        "time": "09:22 IST"
+      }
+    ],
+    "summary": "Varun Beverages Ltd (VBL) is in the spotlight due to its joint venture with Everest International Holdings for manufacturing visi-coolers and refrigeration equipment, holding a 50% stake. Additionally, VBL has invested in Jager Renewables Two Pvt Ltd.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "TECHM": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex gains 329 points, Nifty near 25,000 as IT stocks rally; rupee ends lower",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-25th-aug-2025/article69972681.ece",
+        "summary": "Sensex, Nifty updates on 25 August 2025: Benchmark indices rebounded on Monday, with the Sensex rising 329 points to 81,635.91 and the Nifty gaining 97.65 points to 24,967.75, tracking global optimism over a potential US Fed rate cut. IT stocks led the rally,\u2026",
+        "date": "2025-08-25",
+        "time": "01:21 IST"
+      }
+    ],
+    "summary": "Benchmark indices, including Sensex and Nifty, rebounded on 25 August 2025, driven by global optimism over a potential US Fed rate cut, with IT stocks leading the rally.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "HDFCAMC": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"HDFCAMC shows a strong market presence with a market cap of 123,464.00 and a current market price of 5771.0. The PE ratio is 46.44, indicating a high valuation within the finan",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "POLYCAB": {
+    "news": [
+      {
+        "title": "Apar\u2019s 90% CAGR run: Can the power sector darling keep delivering?",
+        "link": "https://indianexpress.com/article/smart-stocks/apars-90-cagr-run-can-the-power-sector-darling-keep-delivering-10235989/",
+        "summary": "Apar Industries grew into a Rs 31,000 crore power giant with 90% stock CAGR. Now, with high valuations and modest growth ahead, investors must weigh risks versus rewards.",
+        "date": "2025-09-08",
+        "time": "01:00 IST"
+      },
+      {
+        "title": "Trump's 50% tariffs put India's billionaire families in the crosshairs",
+        "link": "https://economictimes.indiatimes.com/news/company/corporate-trends/trumps-50-tariffs-put-indias-billionaire-families-in-the-crosshairs/articleshow/123692591.cms",
+        "summary": "Donald Trump's imposition of 50% tariffs on Indian goods has sparked concerns among India's top business families, particularly those with significant exports to the US. Companies like Reliance Industries, Adani Group, and ArcelorMittal face potential setback\u2026",
+        "date": "2025-09-04",
+        "time": "08:14 IST"
+      },
+      {
+        "title": "Stock Market Live Updates 2 Sept 2025: Stock to buy today: Zydus Lifesciences",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-live-updates-2nd-september-2025/article69999674.ece",
+        "summary": "Sensex, Nifty, Share Prices LIVE: The stock of Zydus Lifesciences moved past the barrier at \u20b91,000-1,010 early last week. But then, the price dropped after the breakout, and it is now trading at \u20b9990.65. Although the scrip dropped in the recent sessions, the \u2026",
+        "date": "2025-09-02",
+        "time": "01:06 IST"
+      },
+      {
+        "title": "Wired for the next phase of growth",
+        "link": "https://www.thehindubusinessline.com/portfolio/stock-fundamental-analysis-india/wired-for-the-next-phase-of-growth/article69989445.ece",
+        "summary": "Polycab, India's top W&C manufacturer, poised for growth despite competition, with strong financials and expansion plans.",
+        "date": "2025-08-30",
+        "time": "14:09 IST"
+      },
+      {
+        "title": "Five Stocks To Buy Today: Coal India, Polycab, Others-Check Target Price",
+        "link": "https://www.ndtvprofit.com/markets/five-stocks-to-buy-today-coal-india-polycab-otherscheck-target-price",
+        "summary": "Five Stocks To Buy Today: Stock market experts recommended five stocks for trade on Friday that promise returns for investors. Kunal Rambhia, Fund Manager & Trading Strategist, The Streets, suggests buying Coal India Ltd. at the current market level with a ta\u2026",
+        "date": "2025-08-29",
+        "time": "03:54 IST"
+      }
+    ],
+    "summary": "Polycab, a leading W&C manufacturer in India, is positioned for growth despite competition, supported by strong financials and expansion plans.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "JINDALSTEL": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex ends at 80,235 after 833-point swing; Nifty at 24,487",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-12-august-2025/article69919889.ece",
+        "summary": "Sensex, Nifty updates on 12 August 2025: Indian equity benchmarks closed lower in a volatile Tuesday session, weighed down by blue-chip bank stocks and caution ahead of domestic and US inflation data. The BSE Sensex fell 368.49 points (0.46%) to 80,235.59 aft\u2026",
+        "date": "2025-08-12",
+        "time": "01:24 IST"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rallies 746 points to 80,604; Nifty ends near 24,600",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-11-august-2025/article69917488.ece",
+        "summary": "Sensex, Nifty updates on 11 August 2025: The BSE Sensex surged 746 points (0.93%) to close at 80,604.08 on Monday, driven by strong buying in oil, auto, and banking stocks, alongside fresh foreign fund inflows. During intraday trade, the index touched 80,636.\u2026",
+        "date": "2025-08-11",
+        "time": "01:16 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"Indian equity benchmarks experienced volatility, with the BSE Sensex closing lower on August 12, 2025, after a previous surge on August 11. The market was influenced by bank st",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ADANIENSOL": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"ADANIENSOL has a market cap of 97,544.15 and a current market price of 812.0. The stock shows a PE ratio of 36.36, indicating it is within the sector's PE slab. The company has",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "PNB": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex rises 314 pts, Nifty tops 24,850; Infosys jumps 5% on buyback buzz",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-9-september-2025/article70026610.ece",
+        "summary": "Sensex, Nifty updates on 9 Sept 2025: The Sensex gained 314 points to close at 81,101 and the Nifty ended 95 points higher at 24,869 on Tuesday, supported by IT stocks and hopes of a U.S. Fed rate cut. Infosys surged over 5% after announcing a board meet to c\u2026",
+        "date": "2025-09-09",
+        "time": "01:28 IST"
+      },
+      {
+        "title": "PNB Fraud: India Gives Formal Assurance To Belgium On Mehul Choksi's Detention Conditions",
+        "link": "https://www.ndtvprofit.com/nation/pnb-fraud-india-gives-formal-assurance-to-belgium-on-mehul-choksis-detention-conditions",
+        "summary": "India has given assurances to Belgium that fugitive businessman Mehul Choksi will not be held in solitary confinement if extradited and will be housed in humane conditions in line with international standards, for trial in the Rs 13,000-crore Punjab National \u2026",
+        "date": "2025-09-08",
+        "time": "06:00 IST"
+      },
+      {
+        "title": "Interest rate up to 8.2% for senior citizens: SCSS vs bank FDs, which is offering a higher interest rate?",
+        "link": "https://economictimes.indiatimes.com/wealth/invest/interest-rate-up-to-8-2-for-senior-citizens-scss-vs-bank-fds-which-is-offering-a-higher-interest-rate/articleshow/123757190.cms",
+        "summary": "With falling FD interest rates, senior citizens are seeking better investment options. The Senior Citizen Savings Scheme (SCSS), a government-backed scheme, offers a higher interest rate of 8.2% compared to many leading bank FDs. SCSS has a five-year term, ta\u2026",
+        "date": "2025-09-08",
+        "time": "05:09 IST"
+      },
+      {
+        "title": "Stock Market Today: All You Need To Know Going Into Trade On Sept. 8",
+        "link": "https://www.ndtvprofit.com/markets/stock-market-today-all-you-need-to-know-going-into-trade-on-sept-8-3",
+        "summary": "The benchmark equity indices ended flat on Friday after a see-saw trade as the markets had a mixed reaction to the overhaul in the goods and services tax.",
+        "date": "2025-09-08",
+        "time": "01:31 IST"
+      },
+      {
+        "title": "Stocks To Watch Today: BHEL, Colgate, Tata Motors, PNB Housing Finance, LIC",
+        "link": "https://www.ndtvprofit.com/markets/stocks-to-watch-today-bhel-colgate-tata-motors-pnb-housing-finance-lic",
+        "summary": "Bharat Heavy Electricals Ltd., Colgate Palmolive (India) Ltd., Life Insurance Corp., PNB Housing Finance Ltd. and Tata Motors Ltd. are some of the stocks that will likely catch investors' attention on Monday.",
+        "date": "2025-09-08",
+        "time": "01:00 IST"
+      }
+    ],
+    "summary": "The news discusses market updates and investment trends, including a focus on stocks like PNB Housing Finance. It highlights the mixed market reactions and the search for better investment options by senior citizens, which could indirectly affect PNB's performance.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.75
+    }
+  },
+  "HINDUNILVR": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"HINDUNILVR's market cap is 619,634.21 with a CMP of 2637.2. The PE ratio stands at 58.15, indicating a high valuation in the FMCG sector. The stock has seen a change of -0.18% ",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "WIPRO": {
+    "news": [
+      {
+        "title": "Sensex, Nifty sustain positive momentum powered by strong IT gains, Infosys lead gainers",
+        "link": "https://www.thehindubusinessline.com/markets/top-gainers-losers-on-nse-bse-9th-sept-2025-sensex-nifty-sustain-positive-momentum-powered-strong-it-gains-infosys-lead-gainers/article70028947.ece",
+        "summary": "Gains were led by the IT sector, with Infosys surging over 4 per cent on the back of a proposed share buyback, boosting investor sentiment across Dalal Street",
+        "date": "2025-09-09",
+        "time": "08:22 IST"
+      },
+      {
+        "title": "European shares steady as M&A optimism offsets French political turmoil",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/european-shares-steady-as-ma-optimism-offsets-french-political-turmoil/articleshow/123781544.cms",
+        "summary": "European shares remained stable. Merger deals provided initial optimism. This offset political uncertainty in France. Francois Bayrou's ouster impacted market sentiment. Anglo American's shares rose after merger with Teck Resources. Monte dei Paschi di Siena'\u2026",
+        "date": "2025-09-09",
+        "time": "07:51 IST"
+      },
+      {
+        "title": "Explained: What Infosys buyback proposal means for 26 lakh shareholders",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/explained-what-infosys-buyback-proposal-means-for-26-lakh-shareholders/articleshow/123781533.cms",
+        "summary": "Infosys announced a potential share buyback on September 11, sparking renewed investor interest with the stock rising 5% intraday. The buyback could be via tender offer or open market route. Amid declining stock performance and heavy FII selling, the move may\u2026",
+        "date": "2025-09-09",
+        "time": "07:50 IST"
+      },
+      {
+        "title": "Sebi says investigation into Jane Street could be wider",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/csays-investigation-into-jane-street-could-be-wider/articleshow/123781068.cms",
+        "summary": "Securities and Exchange Board of India stated that the investigation and final order on Jane Street could be much wider. SEBI will not release documents not relied upon for the order. Jane Street appealed against SEBI, seeking document release to rebut market\u2026",
+        "date": "2025-09-09",
+        "time": "07:22 IST"
+      },
+      {
+        "title": "Out of favour! Wipro, Asian Paints among 5 stocks with highest \u2018sell\u2019 calls in Nifty",
+        "link": "https://m.economictimes.com/markets/stocks/news/out-of-favour-wipro-asian-paints-among-5-stocks-with-highest-sell-calls-in-nifty/exit-rush/slideshow/123780610.cms",
+        "summary": "Several prominent Indian stocks, including Wipro and Asian Paints, are currently facing strong sell recommendations from analysts. Data indicates bearish sentiment dominating IndusInd Bank and Dr. Reddy's Labs as well. Despite the caution, Tech Mahindra and A\u2026",
+        "date": "2025-09-09",
+        "time": "06:58 IST"
+      }
+    ],
+    "summary": "Wipro is facing strong sell recommendations from analysts, reflecting bearish sentiment in the IT sector, despite gains in other stocks like Infosys due to a proposed share buyback. Overall, market sentiment remains cautious.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.85
+    }
+  },
+  "GRASIM": {
+    "news": [
+      {
+        "title": "Asian Paints to invest \u20b92,000 cr in new 4 lakh kl plant in Indore",
+        "link": "https://www.thehindubusinessline.com/news/asian-paints-to-invest-2000-cr-in-new-4-lakh-kl-plant-in-indore/article70025679.ece",
+        "summary": "Asian Paints to invest Rs 1,500-2,000 crore in new Indore plant to tackle rising competition in paint sector.",
+        "date": "2025-09-08",
+        "time": "14:10 IST"
+      },
+      {
+        "title": "Asian Paints to invest \u20b92,000 crore in new 4 lakh kl plant in Indore",
+        "link": "https://www.thehindubusinessline.com/companies/asian-paints-to-invest-2000-cr-in-new-4-lakh-kl-plant-in-indore/article70025679.ece",
+        "summary": "Asian Paints to invest Rs 1,500-2,000 crore in new Indore plant to tackle rising competition in paint sector.",
+        "date": "2025-09-08",
+        "time": "14:10 IST"
+      },
+      {
+        "title": "GST 2.0 stocks to buy: List of 90 winners from top brokerages",
+        "link": "https://m.economictimes.com/markets/stocks/news/gst-2-0-stocks-to-buy-list-of-90-winners-from-top-brokerages/gst-winners/slideshow/123695832.cms",
+        "summary": "India\u2019s sweeping GST 2.0 revamp has triggered a broad-based market reset with tax cuts across autos, FMCG, cement, insurance, consumer durables and more. Analysts at JM Financial, Motilal Oswal, Emkay Global, Jefferies and Prabhudas Lilladher have identified \u2026",
+        "date": "2025-09-04",
+        "time": "09:32 IST"
+      },
+      {
+        "title": "GST 2.0 trigger throws up over 90 stock ideas as rate cuts may spark new market cycle. Full list",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/gst-2-0-trigger-throws-up-over-90-stock-ideas-as-rate-cuts-may-spark-new-market-cycle-full-list/articleshow/123693013.cms",
+        "summary": "The GST Council's sweeping rate cuts across sectors have ignited a market rally, with auto, FMCG, cement, insurance, and consumer durable stocks in sharp focus. Two-wheelers, small cars, cement, insurance, and packaged goods are now significantly cheaper. Ana\u2026",
+        "date": "2025-09-04",
+        "time": "07:18 IST"
+      },
+      {
+        "title": "Construction Aggregates Market Outlook, Trends and Growth Analysis Report 2025-2034 | Rising Urbanization, Eco-friendly Practices, and Home Renovations Drive Demand",
+        "link": "https://www.globenewswire.com/news-release/2025/09/02/3142412/28124/en/Construction-Aggregates-Market-Outlook-Trends-and-Growth-Analysis-Report-2025-2034-Rising-Urbanization-Eco-friendly-Practices-and-Home-Renovations-Drive-Demand.html",
+        "summary": "The global construction aggregates market is poised to grow from USD 450.85 Billion in 2024 to USD 792.30 Billion by 2034, at a CAGR of 5.80%. Rising urbanization, eco-friendly practices, and home renovations drive demand. Key players include Saint Gobain, Ho\u2026",
+        "date": "2025-09-02",
+        "time": "09:31 IST"
+      }
+    ],
+    "summary": "The GST revamp has led to tax cuts across various sectors, including construction materials, potentially benefiting GRASIM. The global construction aggregates market is expected to grow significantly, driven by urbanization and eco-friendly practices.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "BPCL": {
+    "news": [
+      {
+        "title": "BPCL's Rs 1 lakh crore refinery complex project in Andhra get EAC nod to prepare ToR",
+        "link": "https://economictimes.indiatimes.com/industry/energy/oil-gas/bpcls-rs-1-lakh-crore-refinery-complex-project-in-andhra-get-eac-nod-to-prepare-tor/articleshow/123745647.cms",
+        "summary": "The Ministry of Environment has granted BPCL permission to outline terms for its proposed 9 MMTPA Greenfield Refinery and Petrochemical Complex in Andhra Pradesh. The Rs 1.03 lakh crore project, set for completion in 42 months, will be located in Sri Potti Sr\u2026",
+        "date": "2025-09-07",
+        "time": "09:44 IST"
+      },
+      {
+        "title": "BPCL wins SCOPE Award for Environmental Excellence",
+        "link": "https://www.thehindubusinessline.com/companies/bpcl-wins-scope-award-for-environmental-excellence/article69999077.ece",
+        "summary": "The Standing Conference of Public Enterprises instituted the awards to recognise excellence in governance, innovation, and sustainable business practices among public sector enterprises",
+        "date": "2025-09-01",
+        "time": "07:40 IST"
+      },
+      {
+        "title": "Favorable Prices Prompt India to Raise U.S. Oil Purchases",
+        "link": "https://oilprice.com/Latest-Energy-News/World-News/Favorable-Prices-Prompt-India-to-Raise-US-Oil-Purchases.html",
+        "summary": "Competitive prices for U.S. crude in an open arbitrage window to Asia have prompted Indian state and private refiners to accelerate buying of American oil in August, trade sources told Reuters on Friday. A few weeks ago, rising prices of Middle Eastern grades\u2026",
+        "date": "2025-08-29",
+        "time": "09:56 IST"
+      },
+      {
+        "title": "India Refiners Boost US Crude Buys",
+        "link": "https://www.rigzone.com/news/wire/india_refiners_boost_us_crude_buys-29-aug-2025-181626-article/",
+        "summary": "Indian refiners have stepped up their purchases of US crude after price drops, as Washington cracks down on the Asian nation for buying Russian barrels.",
+        "date": "2025-08-29",
+        "time": "07:07 IST"
+      },
+      {
+        "title": "India boosts US oil purchases on competitive prices, narrows trade deficit",
+        "link": "https://economictimes.indiatimes.com/industry/energy/oil-gas/india-boosts-us-oil-purchases-on-competitive-prices-narrows-trade-deficit/articleshow/123578326.cms",
+        "summary": "Indian refiners are increasing U.S. crude oil purchases this month due to competitive prices, potentially reducing the trade deficit amid U.S.-India trade tensions. Indian Oil Corp, Bharat Petroleum Corp, and Reliance Industries have collectively bought milli\u2026",
+        "date": "2025-08-29",
+        "time": "06:08 IST"
+      }
+    ],
+    "summary": "BPCL has received permission for a 9 MMTPA Greenfield Refinery and Petrochemical Complex in Andhra Pradesh, a Rs 1.03 lakh crore project expected to complete in 42 months. Indian refiners, including BPCL, are increasing U.S. crude purchases due to competitive prices, which may help reduce the trade deficit amid U.S.-India trade tensions.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "CGPOWER": {
+    "news": [
+      {
+        "title": "F&O Talk| Nifty ends August lower amid global headwinds; key support now at 24,250: Sudeep Shah",
+        "link": "https://economictimes.indiatimes.com/markets/expert-view/fo-talk-nifty-ends-august-lower-amid-global-headwinds-key-support-now-at-24250-sudeep-shah/articleshow/123599867.cms",
+        "summary": "Indian markets ended the truncated week in red as U.S. tariff concerns weighed on sentiment, erasing prior gains. Nifty and Bank Nifty showed bearish signals, with key EMA levels under pressure, while rollover data indicated cautious optimism despite weak ban\u2026",
+        "date": "2025-08-30",
+        "time": "09:46 IST"
+      }
+    ],
+    "summary": "Indian markets ended the week in red due to U.S. tariff concerns, impacting sentiment and showing bearish signals in Nifty and Bank Nifty. This cautious outlook may affect investor confidence in stocks like CGPOWER.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.85
+    }
+  },
+  "ZYDUSLIFE": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex ends at 80,235 after 833-point swing; Nifty at 24,487",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-12-august-2025/article69919889.ece",
+        "summary": "Sensex, Nifty updates on 12 August 2025: Indian equity benchmarks closed lower in a volatile Tuesday session, weighed down by blue-chip bank stocks and caution ahead of domestic and US inflation data. The BSE Sensex fell 368.49 points (0.46%) to 80,235.59 aft\u2026",
+        "date": "2025-08-12",
+        "time": "01:24 IST"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rallies 746 points to 80,604; Nifty ends near 24,600",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-11-august-2025/article69917488.ece",
+        "summary": "Sensex, Nifty updates on 11 August 2025: The BSE Sensex surged 746 points (0.93%) to close at 80,604.08 on Monday, driven by strong buying in oil, auto, and banking stocks, alongside fresh foreign fund inflows. During intraday trade, the index touched 80,636.\u2026",
+        "date": "2025-08-11",
+        "time": "01:16 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"Indian equity benchmarks experienced volatility with the Sensex closing lower on August 12, 2025, influenced by bank stocks and inflation data caution. Conversely, on August 11",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "WAAREEENER": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"WAAREEENER has a market cap of 98,546.76 and a current market price of 3431.0. The PE ratio is 40.65, indicating a high valuation in the capital goods sector. With a significan",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BRITANNIA": {
+    "news": [
+      {
+        "title": "'I'm angry. It's not right' - locals want asylum hotels shut, but are shared houses the answer?",
+        "link": "https://www.bbc.com/news/articles/c07vn1y2jz2o",
+        "summary": "The BBC's UK editor, Ed Thomas, meets local people and asylum seekers in two towns in north-west England.",
+        "date": "2025-09-09",
+        "time": "05:05 IST"
+      },
+      {
+        "title": "How Oasis Turned L.A. Into Glorious Britannia for a Weekend",
+        "link": "https://variety.com/2025/music/news/oasis-rose-bowl-stadium-concert-tour-britannia-1236512226/",
+        "summary": "Los Angeles would go to almost any limit to express its love for Oasis, it would seem. But in a pair of reunion tour appearances at Pasadena\u2019s Rose Bowl Stadium this weekend, the band bumped into the sole limitation that L.A. put on its adoration of the Galla\u2026",
+        "date": "2025-09-08",
+        "time": "22:00 IST"
+      },
+      {
+        "title": "FMCG distributors seek clarity, compensation on GST rate change",
+        "link": "https://economictimes.indiatimes.com/industry/cons-products/fmcg/fmcg-distributors-seek-clarity-compensation-on-gst-rate-change/articleshow/123769354.cms",
+        "summary": "FMCG companies are awaiting government guidelines to manage existing inventory with printed MRP under the current GST regime as they transition to a new system with reduced duties. While the shift is expected to boost consumption, short-term disruptions are a\u2026",
+        "date": "2025-09-08",
+        "time": "15:44 IST"
+      },
+      {
+        "title": "6 largecap stocks with robust RoE over 50% in FY25",
+        "link": "https://m.economictimes.com/markets/web-stories/6-largecap-stocks-with-robust-roe-over-50-in-fy25/slideshow/123764779.cms",
+        "summary": "Top NSE large-cap companies posted impressive ROEs in FY25, led by Interglobe Aviation at 130%, followed by Nestle India, Hindustan Zinc, Vedanta, TCS, and Britannia, reflecting strong profitability across sectors.",
+        "date": "2025-09-08",
+        "time": "11:12 IST"
+      },
+      {
+        "title": "Flashback! When Rory Delap's long throws caused chaos",
+        "link": "https://www.skysports.com/football/news/11095/13213297/stoke-city-how-rory-delaps-undefendable-long-throws-caused-premier-league-chaos",
+        "summary": "\"Like a human sling,\" said David Moyes. \"The best Scud missile I have ever seen,\" added Sam Allardyce, a heavy hint of jealousy in his voice. For Luiz Felipe Scolari, it was more difficult to describe. \"I have never seen anything like this in my life,\" said t\u2026",
+        "date": "2025-09-08",
+        "time": "07:00 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"FMCG companies, including Britannia, are awaiting government guidelines for managing inventory under the new GST regime, which may boost consumption despite short-term disrupti",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ONGC": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-10",
+        "time": "14:12 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting a temporary issue with accessing information. It does not provide relevant insights about ONGC's performance or market conditi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BHARTIARTL": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-10",
+        "time": "14:15 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate-limiting error, suggesting issues with accessing further information about BHARTIARTL.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\":",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BEL": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-10",
+        "time": "14:15 IST"
+      }
+    ],
+    "summary": "The news indicates a rate limit error, suggesting no relevant updates on BEL's performance or market conditions.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.9
+    }
+  },
+  "TRENT": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-10",
+        "time": "14:15 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue with request limits, which is not directly relevant to TRENT's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\":",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "DMART": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-10",
+        "time": "14:21 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting issues with data access rather than specific information about DMART.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "RELIANCE": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-10",
+        "time": "14:21 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical error related to request limits, which is not relevant to RELIANCE's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  }
+}
