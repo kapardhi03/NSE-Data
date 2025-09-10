@@ -382,7 +382,6 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
 
             return {
                 "Symbol": sym,
-                "Name": name,
                 "MarketCap": mcap,
                 "CMP": cmp,
                 "PE": pe_val,

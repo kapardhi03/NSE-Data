@@ -294,7 +294,7 @@ if mode == "Data":
         with fcol2:
             chosen_slab = st.selectbox("PE Slab Filter", slab_options, index=0)
         with fcol3:
-            sort_options = ["Name", "Grahams", "Market Cap", "PE", "Change%", "CValuation%"]
+            sort_options = ["Symbol", "Grahams", "Market Cap", "PE", "Change%", "CValuation%"]
             sort_by = st.selectbox("📊 Sort By", sort_options, index=0)
 
         # Apply filters
@@ -322,7 +322,7 @@ if mode == "Data":
             view = view[view["Margin"] < 0]
             view = view.sort_values(["Margin"], ascending=[ascending], na_position="last")
         else:
-            view = view.sort_values(["Name"], ascending=[ascending], na_position="last")
+            view = view.sort_values(["Symbol"], ascending=[ascending], na_position="last")
 
         # Add Status (Buy: Yes/No) column
         view["Status"] = view.apply(
@@ -335,7 +335,7 @@ if mode == "Data":
 
         # Column selection for display
         display_cols = [
-            "Symbol", "Name", "MarketCap", "CMP", "eps","EPS_TTM", "Growth", "Graham's Value",
+            "Symbol", "MarketCap", "CMP", "eps","EPS_TTM", "Growth", "Graham's Value",
             "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "CValuation%",
             "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
             "Sector", "Status"
