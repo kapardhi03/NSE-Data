@@ -417,6 +417,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 print(f"[ERROR] worker for {sym} raised: {e}")
                 rows.append({"Symbol": sym, "Name": sym})
 
+    save_fundamentals_cache({row["Symbol"]: row for row in rows if "Symbol" in row})
     return pd.DataFrame(rows)
 
 # ------------------ Graham's Equation ------------------
@@ -682,6 +683,31 @@ def ohlc(symbol: str,
 
     return JSONResponse(content=resp)
 
+# ------------------------ OpenAI -----------------------------------------
+from news_service_v1 import get_symbol_news, get_large_caps_news
+
+@app.get("/api/news/symbol/{symbol}")
+def api_symbol_news(symbol: str, model: str = "gpt-4o-mini"):
+    return get_symbol_news(symbol, model=model, use_cache=False)
+
+@app.get("/api/news/large_caps")
+def api_large_caps_news(model: str = "gpt-4o-mini"):
+    return get_large_caps_news(model=model)
+
+
+#------------------------ Caching the fundamentals ------------------------
+import json
+import os
+from fundamentals_cache import save_fundamentals_cache, load_fundamentals_cache
+
+FUNDAMENTALS_CACHE_FILE = "cache/fundamentals_cache.json"
+
+CACHED_FIELDS = [
+    "MarketCap", "CMP", "eps", "EPS_TTM", "Growth", "Graham's Value",
+    "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "CValuation%",
+    "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
+    "Sector"
+]
 
 
 # -------------------- Testing ---------------------
