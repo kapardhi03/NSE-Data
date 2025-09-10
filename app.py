@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import time
 import logging
 from typing import Sequence, Tuple, Optional
-from scripts.quaterly_analysis import render_quarterly_ui
+from scripts.quaterly_analysis import render_quarterly_ui ,compute_quarterly_returns
 
 
 # Configure logging
@@ -24,6 +24,7 @@ from data_service_v2 import (
     fetch_rows,
     fetch_dividends_from_today,
     fetch_agms_from_today,
+    load_fundamentals_cache,
 )
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -46,7 +47,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Sidebar: primary selector (Data vs Charts)
-mode = st.sidebar.radio("Home", ["Data", "Charts"], index=0)
+mode = st.sidebar.radio("Home", ["Data", "Charts", "Analytics"], index=0)
 
 # simple CSS
 st.markdown("""
@@ -138,11 +139,18 @@ def cached_fetch_rise_in_oi():
         logger.error(f"Error fetching Rise in OI: {e}")
         return {"RIOIRIP": [], "RIOISIP": []}
 
-# Session state init
+# -----------------------
+# Session State Init
+# -----------------------
 if 'last_refresh' not in st.session_state:
     st.session_state.last_refresh = None
 if 'last_dataset' not in st.session_state:
     st.session_state.last_dataset = None
+if 'batch_news' not in st.session_state:
+    st.session_state['batch_news'] = None
+if 'batch_news_last_refresh' not in st.session_state:
+    st.session_state['batch_news_last_refresh'] = None
+
 
 # -----------------------
 # Header always shown
@@ -168,7 +176,7 @@ if mode == "Data":
     #     st.info(f"🕒 {datetime.now(IST).strftime('%H:%M:%S IST')}")
 
     # Tabs
-    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup"])
+    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "📰 News"])
 
     # ============== TAB 1: Stocks ==============
     with tabs[0]:
@@ -544,9 +552,187 @@ if mode == "Data":
             else:
                 st.info("📉 No Short Buildup data found at this time.")
 
+        # ============== TAB 5: News (Compact) ==============
+    with tabs[4]:
+        st.subheader("📰 Large Caps News — Compact View")
+
+        import requests
+        api_host = os.environ.get("TRUVITH_API_HOST", "http://localhost:8000")
+
+        if st.session_state['batch_news'] is None:
+            with st.spinner("Fetching batch news..."):
+                resp = requests.get(f"{api_host}/api/news/large_caps", timeout=600)
+                if resp.status_code == 200:
+                    st.session_state['batch_news'] = resp.json()
+                    st.session_state['batch_news_last_refresh'] = datetime.now()
+                else:
+                    st.error(f"Failed: {resp.status_code}")
+                    st.stop()
+
+        if st.session_state['batch_news']:
+            news_data = st.session_state['batch_news']
+            rows = []
+            for sym, data in news_data.items():
+                sentiment = data.get("sentiment", {})
+                polarity = sentiment.get("polarity", "neutral")
+                conf = sentiment.get("confidence", 0)
+                color = (
+                    "🟢 Positive" if polarity == "positive"
+                    else "🔴 Negative" if polarity == "negative"
+                    else "🟠 Neutral"
+                )
+                rows.append({
+                    "Symbol": sym,
+                    "Summary": data.get("summary", ""),
+                    "Sentiment": f"{color} ({conf:.2f})"
+                })
+
+            df_news = pd.DataFrame(rows)
+
+            st.dataframe(
+                df_news,
+                use_container_width=True,
+                hide_index=True,
+                height=600
+            )
+
+            if st.session_state['batch_news_last_refresh']:
+                st.caption(f"🕒 Last refreshed: {st.session_state['batch_news_last_refresh'].strftime('%Y-%m-%d %H:%M:%S')}")
+
     # Footer
     st.markdown("---")
     st.caption("🔒 Internal Tool • 📊 Data from NSE • ⚡ Optimized for Performance")
+
+# -----------------------
+# Mode: Analytics
+# -----------------------
+elif mode == "Analytics":
+    import requests
+
+    st.header("📊 Stock Analytics — Detailed View")
+    api_host = os.environ.get("TRUVITH_API_HOST", "http://localhost:8000")
+
+    # Symbol selector
+    large_syms, _ = cached_load_symbol_sets()
+    symbol = st.selectbox("Choose Symbol", large_syms)
+
+    # Fetch news
+    if st.session_state['batch_news'] and symbol in st.session_state['batch_news']:
+        news_obj = st.session_state['batch_news'][symbol]
+    else:
+        if st.button("🔄 Refresh Symbol News") or f"{symbol}_news" not in st.session_state:
+            resp = requests.get(f"{api_host}/api/news/symbol/{symbol}?model=gpt-4o-mini", timeout=120)
+            st.session_state[f"{symbol}_news"] = resp.json()
+        news_obj = st.session_state[f"{symbol}_news"].get(symbol, {})
+
+    # ================= Custom CSS ==================
+    st.markdown("""
+    <style>
+    .badge { padding:6px 14px; border-radius:999px; font-weight:700; display:inline-block; margin:10px 0; }
+    .badge-positive { background:#16a34a; color:white; }
+    .badge-negative { background:#dc2626; color:white; }
+    .badge-neutral { background:#f97316; color:white; }
+    .news-card {
+        background:rgba(31,41,55,0.8); border-radius:10px; padding:12px;
+        box-shadow:0px 2px 6px rgba(0,0,0,0.4);
+        margin-bottom:12px; height:100%;
+    }
+    .news-title { font-weight:700; color:#e5e7eb; font-size:15px; margin-bottom:6px; }
+    .news-summary { font-size:13px; color:#d1d5db; margin-bottom:8px; }
+    .news-meta { font-size:11px; color:#9ca3af; }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # ================= Sentiment ==================
+    st.subheader("🧠 Sentiment Analysis")
+    sentiment = news_obj.get("sentiment", {})
+    polarity = sentiment.get("polarity", "neutral")
+    conf = sentiment.get("confidence", 0)
+    badge_class = "badge-positive" if polarity=="positive" else "badge-negative" if polarity=="negative" else "badge-neutral"
+    st.markdown(f"<span class='badge {badge_class}'>{polarity.title()} ({conf:.2f})</span>", unsafe_allow_html=True)
+
+    # ================= News ==================
+    st.subheader("📰 Latest News")
+    news_items = news_obj.get("news", [])
+    for i in range(0, len(news_items), 2):
+        row = st.columns(2)
+        for j in range(2):
+            if i + j < len(news_items):
+                n = news_items[i + j]
+                row[j].markdown(f"""
+                <div class="news-card">
+                  <div class="news-title">{n['title']}</div>
+                  <div class="news-summary">{n['summary']}</div>
+                  <a href="{n['link']}" target="_blank" style="color:#38bdf8;font-size:12px">Read more</a><br>
+                  <span class="news-meta">{n['date']} {n['time']}</span>
+                </div>
+                """, unsafe_allow_html=True)
+
+    # ================= Quarterly Performance + Mini KPIs ==================
+    st.subheader("📑 Quarterly Analysis")
+    try:
+        import numpy as np
+        hist_url = f"{api_host}/api/ohlc/{symbol}?start=2020-01-01&end={datetime.now().strftime('%Y-%m-%d')}&interval=1d"
+        resp = requests.get(hist_url, timeout=30)
+        if resp.status_code == 200:
+            payload = resp.json()
+            pdf = pd.DataFrame({
+                "Date": pd.to_datetime(payload["timestamps"]),
+                "Close": payload.get("close", [])
+            })
+            pivot, _ = compute_quarterly_returns(pdf)
+            if not pivot.empty:
+                max_year = pivot.index.max()
+                min_year = max_year - 2
+                pivot_view = pivot.loc[(pivot.index >= min_year) & (pivot.index <= max_year)]
+                st.caption(f"Showing last 3 fiscal years: {min_year} - {max_year}")
+
+                left, right = st.columns([2,4])
+
+                # ---- Left: Quarterly Table ----
+                with left:
+                    styled_df = pivot_view.copy().astype(float)
+                    def style_func(v):
+                        if pd.isna(v): return ''
+                        color = '#15803d' if v > 0 else '#b91c1c'
+                        return f'background:{color};color:white;text-align:center;font-size:13px;'
+                    sty = styled_df.style.format("{:.2f}%").applymap(lambda v: style_func(v))
+                    st.write(sty.to_html(), unsafe_allow_html=True)
+
+                # ---- Right: Mini KPIs (side by side) ----
+                with right:
+                    cols = st.columns(4)
+                    for idx, q in enumerate(['Q1','Q2','Q3','Q4']):
+                        arr = pivot_view[q].dropna().astype(float).values if q in pivot_view.columns else []
+                        avg = float(np.nanmean(arr)) if len(arr) else np.nan
+                        color = "#16a34a" if not pd.isna(avg) and avg > 0 else "#dc2626"
+                        cols[idx].markdown(
+                            f"<div style='background:rgba(255,255,255,0.05);padding:6px;border-radius:6px;text-align:center'>"
+                            f"<div style='font-size:11px;color:#9ca3af'>{q}</div>"
+                            f"<div style='font-size:15px;font-weight:700;color:{color}'>{'%.2f%%'%avg if not pd.isna(avg) else '—'}</div>"
+                            f"</div>",
+                            unsafe_allow_html=True
+                        )
+            else:
+                st.info("No quarterly data available.")
+        else:
+            st.warning("No price data available for quarterly analysis.")
+    except Exception as e:
+        st.error(f"Quarterly analysis failed: {e}")
+
+    # ================= Fundamentals (minimal) ==================
+    fundamentals = load_fundamentals_cache().get(symbol, {})
+    if fundamentals:
+        st.subheader("Fundamentals (Quick View)")
+        cols = st.columns(min(len(fundamentals), 6))  # max 6 per row
+        for idx, (k, v) in enumerate(fundamentals.items()):
+            cols[idx % 6].markdown(
+                f"<div style='font-size:11px;color:#9ca3af'>{k}</div>"
+                f"<div style='font-size:13px;font-weight:600;color:#e5e7eb'>{v}</div>",
+                unsafe_allow_html=True
+            )
+
+
 
 # -----------------------
 # Mode: Charts (dedicated page) -- REPLACE THIS BLOCK
