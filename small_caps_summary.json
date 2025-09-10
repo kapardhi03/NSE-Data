@@ -75,31 +75,6 @@
         }
     },
     {
-        "symbol": "GLAXO",
-        "eps": {
-            "quarterly_latest": 12.1,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 54.75,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.13001939663375933,
-            "components": {
-                "cagr_3y": -0.1820310589179598,
-                "cagr_5y": 0.5834497536424641,
-                "trend_lr": 0.06908717231052353,
-                "ttm_profit_growth": 0.23
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.06,
-            "5y": 0.35,
-            "3y": -0.2,
-            "ttm": 0.23,
-            "GrowthRate": 0.205
-        }
-    },
-    {
         "symbol": "FEDERALBNK",
         "eps": {
             "quarterly_latest": 3.74,
