@@ -1760,31 +1760,6 @@
         }
     },
     {
-        "symbol": "TORNTPHARM",
-        "eps": {
-            "quarterly_latest": 16.19,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 56.47,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.25664521736145474,
-            "components": {
-                "cagr_3y": 0.34964307552640683,
-                "cagr_5y": 0.13274559866083768,
-                "trend_lr": 0.06573266564366453,
-                "ttm_profit_growth": 0.21
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.1,
-            "5y": 0.14,
-            "3y": 0.21,
-            "ttm": 0.21,
-            "GrowthRate": 0.12
-        }
-    },
-    {
         "symbol": "PNB",
         "eps": {
             "quarterly_latest": 1.84,
@@ -2207,6 +2182,26 @@
             "3y": 0.35,
             "ttm": 0.16,
             "GrowthRate": 0.165
+        }
+    },
+    {
+        "symbol": "SWIGGY",
+        "eps": {
+            "quarterly_latest": -4.8,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": -13.63,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": null,
+            "components": null
+        },
+        "compounded_profit_growth": {
+            "10y": null,
+            "5y": 0.04,
+            "3y": 0.04,
+            "ttm": -0.57,
+            "GrowthRate": 0.04
         }
     },
     {
@@ -2673,10 +2668,10 @@
         },
         "compounded_profit_growth": {
             "10y": null,
-            "5y": 1.14,
-            "3y": 1.92,
+            "5y": 1.13,
+            "3y": 1.91,
             "ttm": 1.05,
-            "GrowthRate": 1.14
+            "GrowthRate": 1.13
         }
     },
     {
@@ -2698,10 +2693,10 @@
         },
         "compounded_profit_growth": {
             "10y": 0.06,
-            "5y": 0.11,
-            "3y": 0.03,
+            "5y": 0.1,
+            "3y": 0.0,
             "ttm": -0.34,
-            "GrowthRate": 0.085
+            "GrowthRate": 0.08
         }
     },
     {
@@ -3112,31 +3107,6 @@
             "3y": 1.94,
             "ttm": 1.27,
             "GrowthRate": 0.155
-        }
-    },
-    {
-        "symbol": "NHPC",
-        "eps": {
-            "quarterly_latest": 1.06,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 2.99,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": -0.05355439402304238,
-            "components": {
-                "cagr_3y": -0.05204434004947811,
-                "cagr_5y": 0.008225920005655585,
-                "trend_lr": 0.08076945255765677,
-                "ttm_profit_growth": -0.15
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.02,
-            "5y": -0.02,
-            "3y": -0.06,
-            "ttm": -0.15,
-            "GrowthRate": 0.0
         }
     },
     {
@@ -4342,31 +4312,6 @@
             "3y": 0.24,
             "ttm": -0.01,
             "GrowthRate": 0.51
-        }
-    },
-    {
-        "symbol": "PHOENIXLTD",
-        "eps": {
-            "quarterly_latest": 6.73,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 27.53,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.343853265276663,
-            "components": {
-                "cagr_3y": 0.6056893321747583,
-                "cagr_5y": 0.20336199729761284,
-                "trend_lr": 0.23560470207443496,
-                "ttm_profit_growth": -0.1
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.36,
-            "5y": 0.24,
-            "3y": 0.6,
-            "ttm": -0.1,
-            "GrowthRate": 0.3
         }
     },
     {

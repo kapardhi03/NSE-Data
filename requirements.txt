@@ -5,6 +5,8 @@ openpyxl
 requests
 plotly
 
+yfinance
+
 # Backend
 fastapi
 uvicorn
