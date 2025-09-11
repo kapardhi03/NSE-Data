@@ -1,18 +1,10 @@
 {
   "HDFCBANK": {
-    "news": [
-      {
-        "title": "Parsing error: fallback news",
-        "link": "",
-        "summary": "```json\n[]\n```",
-        "date": "2025-09-10",
-        "time": "13:39 IST"
-      }
-    ],
-    "summary": "No relevant news available for HDFCBANK.",
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"HDFCBANK's current market cap is approximately 1.48 trillion, with a CMP of 964.5. The PE ratio stands at 20.3, within the sector's range. The stock has seen a slight decline o",
     "sentiment": {
       "polarity": "neutral",
-      "confidence": 1.0
+      "confidence": 0.5
     }
   },
   "TCS": {
@@ -1130,6 +1122,81 @@
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.5
+    }
+  },
+  "SUNPHARMA": {
+    "news": [
+      {
+        "title": "Wellbeing Nutrition up for sale: Top FMCG, pharma firms sounded out",
+        "link": "https://www.livemint.com/companies/news/wellbeing-nutrition-acquisition-hindustan-unilever-hul-fireside-ventures-strategic-sale-pharma-companies-fmcg-11756471234640.html",
+        "summary": "The deal could value the company, backed by Hindustan Unilever and Fireside Ventures, at around  \u20b91,500-1,600 crore.",
+        "date": "2025-08-29",
+        "time": "14:02 IST"
+      },
+      {
+        "title": "Tariffs and Health Security: The Future of US\u2013India Pharma Trade",
+        "link": "https://www.orfonline.org/expert-speak/tariffs-and-health-security-the-future-of-us-india-pharma-trade",
+        "summary": "Tariffs and Health Security: The Future of US\u2013India Pharma Tradeorfonline.org",
+        "date": "2025-08-22",
+        "time": "12:17 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"Recent news discusses a deal potentially valuing a company backed by Hindustan Unilever and Fireside Ventures at \u20b91,500-1,600 crore, which may impact the broader healthcare sec",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "JSWSTEEL": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"JSWSTEEL's market cap is 268,828.75 with a CMP of 1098.7. The PE ratio is 48.68, within the sector's slab of 40-50. The stock has a 52-week high of 1115.5 and a low of 880. Pub",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BHEL": {
+    "news": [
+      {
+        "title": "Siemens, BHEL, Rated 'Underweight', As JPMorgan Initiates Coverage On Capital Goods Stocks",
+        "link": "https://www.ndtvprofit.com/markets/siemens-bhel-rated-underweight-as-jpmorgan-initiates-coverage-cg-power-cummins-rated-overweight-check-share-price-and-target-price",
+        "summary": "JPMorgan has initiated coverage on various capital goods stocks, including Thermax Ltd., Cummins India Ltd. and CG Power and Industrials Ltd. among others. The brokerage believes there are pockets of opportunity amidst a capex breather as \"India's capex growt\u2026",
+        "date": "2025-09-10",
+        "time": "03:57 IST"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST"
+      },
+      {
+        "title": "Nifty Bank Prediction Today \u2013 September 8, 2025: Nifty Bank futures: Resistance ahead",
+        "link": "https://www.thehindubusinessline.com/portfolio/technical-analysis/nifty-bank-prediction-today-september-8-2025-nifty-bank-futures-resistance-ahead/article70024772.ece",
+        "summary": "Nifty Bank index opens with gap-up, showing bullish bias with top gainers and losers, facing resistance at 54,500.",
+        "date": "2025-09-08",
+        "time": "05:19 IST"
+      },
+      {
+        "title": "BHEL Share Price Gains After Signing 10-Year Deal With Singapore's Horizon Fuel",
+        "link": "https://www.ndtvprofit.com/markets/bhel-share-price-gains-after-signing-10-year-deal-with-singapores-horizon-fuel",
+        "summary": "Bharat Heavy Electricals Ltd.'s share price rose 1.15% intraday on Monday after it secured a long-term exclusive pact with Horizon Fuel Cell Technologies to enter a new market segment.\n\nThe state-owned engineering and manufacturing company has signed a 10-yea\u2026",
+        "date": "2025-09-08",
+        "time": "04:16 IST"
+      },
+      {
+        "title": "BHEL shares in focus after 10-year deal with Singapore firm for hydrogen locomotives",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/bhel-shares-in-focus-after-10-year-deal-with-singapore-firm-for-hydrogen-locomotives/articleshow/123756288.cms",
+        "summary": "Bharat Heavy Electricals Ltd (BHEL) is set to attract investor attention after signing an exclusive 10-year MoU with Singapore-based Horizon Fuel Cell Technologies to jointly develop hydrogen fuel cell-powered locomotives for India. The deal covers technology\u2026",
+        "date": "2025-09-08",
+        "time": "03:21 IST"
+      }
+    ],
+    "summary": "BHEL's share price rose 1.15% after securing a long-term exclusive pact with Horizon Fuel Cell Technologies to develop hydrogen fuel cell-powered locomotives in India. This deal is expected to attract investor attention and indicates potential growth in a new market segment.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
     }
   }
 }

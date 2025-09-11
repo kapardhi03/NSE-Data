@@ -737,16 +737,26 @@ elif mode == "Analytics":
 # -----------------------
 # Mode: Charts (dedicated page) -- REPLACE THIS BLOCK
 # -----------------------
+
 else:
     st.header("📈 Charts")
     st.caption("Select symbol + date-range. Chart and price table will show ONLY the selected date range (server-side filtered).")
-
+    def get_local_ip():
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+            s.close()
+            return ip
+        except Exception:
+            return "127.0.0.1"
     # load symbols
     large_syms, cand_syms = cached_load_symbol_sets()
-    api_host = os.environ.get("TRUVITH_API_HOST", "http://localhost:8000")
-
+    api_host = os.environ.get("TRUVITH_API_HOST", f"http://{get_local_ip()}:8000")
     import requests
     import plotly.graph_objects as go
+    import socket
+
 
     # ensure session_state keys exist BEFORE creating widgets (avoids StreamlitAPIException)
     if "chart_start" not in st.session_state:
