@@ -2336,12 +2336,76 @@
     "sector": "Top Indian Market News",
     "news": [
       {
+        "title": "Sensex jumps over 150 pts, Nifty tops 25,000 amid an 8-day rally; IT stocks gain on Fed rate cut bets",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/sensex-jumps-over-150-pts-nifty-tops-25000-amid-an-8-day-rally-it-stocks-gain-on-fed-rate-cut-bets/articleshow/123842607.cms",
+        "summary": "Indian stocks began Friday on a positive note, with the Nifty 50 marking its eighth consecutive session of gains. This surge mirrored global market trends, spurred by encouraging U.S. jobs data that softened concerns about higher inflation. Renewed hopes for \u2026",
+        "date": "2025-09-12",
+        "time": "03:56 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123842617,width-1200,height-630,imgsize-16172,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Pre-market action: Here's the trade setup for today's session",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/pre-market-action-heres-the-trade-setup-for-todays-session/articleshow/123840907.cms",
+        "summary": "Indian equity markets extended their rally for the seventh day, fueled by hopes of easing trade tensions between India and the US, alongside expectations of a US Federal Reserve rate cut. Analysts anticipate continued market gains, supported by GST reforms an\u2026",
+        "date": "2025-09-12",
+        "time": "01:17 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123840911,width-1200,height-630,imgsize-88221,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Stock Market Highlights 12 September 2025: Sensex closed 355.97 pts or 0.44% higher at 81,904.70. Nifty 50 increased by 108.50 pts or 0.43% to settle at 25,114.00",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-12-september-2025/article70037458.ece",
+        "summary": "Sensex, Nifty, Share Prices LIVE 12 September 2025: Benchmark indices the BSE Sensex and NSE Nifty spurted up 0.5 per cent each at mid-session on Friday. Sensex closed 355.97 pts or 0.44% higher at 81,904.70. Nifty 50 increased by 108.50 pts or 0.43% to settl\u2026",
+        "date": "2025-09-12",
+        "time": "01:12 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/bss9hi/article69972677.ece/alternates/LANDSCAPE_1200/IMG_PO27_Markets_2_1_7QEA4EGP.jpg"
+      },
+      {
+        "title": "Trading Day: Easy does it, fresh peaks for Wall St",
+        "link": "https://finance.yahoo.com/news/trading-day-easy-does-fresh-210313652.html",
+        "summary": "A surge in U.S. jobless claims to a four-year high on Thursday cemented investors' bets for a Fed rate cut next week, weighing on the dollar and bond yields,...",
+        "date": "2025-09-11",
+        "time": "21:03 IST",
+        "source": "Yahoo Entertainment",
+        "image": "https://media.zenfs.com/en/reuters-finance.com/e93274f96500c77066b6d08f08bf1291"
+      },
+      {
+        "title": "MIRAE ASSET GLOBAL ETFS HOLDINGS Ltd. Invests $6.52 Million in iShares MSCI India ETF $INDA",
+        "link": "https://www.etfdailynews.com/2025/09/11/mirae-asset-global-etfs-holdings-ltd-invests-6-52-million-in-ishares-msci-india-etf-inda/",
+        "summary": "MIRAE ASSET GLOBAL ETFS HOLDINGS Ltd. acquired a new position in shares of iShares MSCI India ETF (BATS:INDA \u2013 Free Report) in the 1st quarter, Holdings Channel reports. The fund acquired 126,639 shares of the company\u2019s stock, valued at approximately $6,519,0\u2026",
+        "date": "2025-09-11",
+        "time": "08:32 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/ishares-msci-india-etf-logo-1200x675.png?v=20211119102137&w=240&h=240&zc=2"
+      },
+      {
+        "title": "CNBC's Inside India newsletter: What\u2019s keeping the Indian middle class from driving an electric car?",
+        "link": "https://www.cnbc.com/2025/09/11/cnbcs-inside-india-newsletter-whats-keeping-the-middle-class-from-driving-an-ev.html",
+        "summary": "EV giants are making moves in India, driving old market players to learn new tricks, and the Indian middle class is left wondering: could my next SUV be electric?",
+        "date": "2025-09-11",
+        "time": "06:55 IST",
+        "source": "CNBC",
+        "image": "https://image.cnbcfm.com/api/v1/image/108197285-1757562885936-gettyimages-2224572384-aditya-notitle250715_npOm3.jpeg?v=1757562929&w=1920&h=1080"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rises 124 points, Nifty reclaims 25,000 despite rupee hitting record low",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-11-septmber-2025/article69123955.ece",
+        "summary": "Sensex, Nifty updates on 11 September 2025: The benchmark indices ended higher on Thursday, extending their winning run, buoyed by global market optimism and hopes of a US Federal Reserve rate cut. The BSE Sensex gained 123.58 points, or 0.15 per cent, to clo\u2026",
+        "date": "2025-09-11",
+        "time": "01:15 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/di6bsa/article69079701.ece/alternates/LANDSCAPE_1200/PO16_BS_Stock_growth.jpg"
+      },
+      {
         "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
         "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
         "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
         "date": "2025-09-10",
         "time": "01:07 IST",
-        "source": "BusinessLine"
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/5iltxi/article70000180.ece/alternates/LANDSCAPE_1200/IMG_PO16_Candle_2_2_1_GTE482N4.jpg"
       },
       {
         "title": "Indian Derivatives Market in Spotlight as Jane Street vs. SEBI Court Battle Begins",
@@ -2349,7 +2413,8 @@
         "summary": "Before the trading day starts we bring you a digest of the key news and events that are likely to move markets. Today we look at:",
         "date": "2025-09-09",
         "time": "03:25 IST",
-        "source": "Financial Post"
+        "source": "Financial Post",
+        "image": "https://smartcdn.gprod.postmedia.digital/financialpost/wp-content/uploads/2025/09/some-sebi-orders-have-been-reversed-outcomes-of-cases-broug.jpg"
       },
       {
         "title": "Share Market Highlights: Sensex rises 314 pts, Nifty tops 24,850; Infosys jumps 5% on buyback buzz",
@@ -2357,77 +2422,22 @@
         "summary": "Sensex, Nifty updates on 9 Sept 2025: The Sensex gained 314 points to close at 81,101 and the Nifty ended 95 points higher at 24,869 on Tuesday, supported by IT stocks and hopes of a U.S. Fed rate cut. Infosys surged over 5% after announcing a board meet to c\u2026",
         "date": "2025-09-09",
         "time": "01:28 IST",
-        "source": "BusinessLine"
-      },
-      {
-        "title": "Pre-market action: Here's the trade setup for today's session",
-        "link": "https://economictimes.indiatimes.com/markets/stocks/news/pre-market-action-heres-the-trade-setup-for-todays-session/articleshow/123770188.cms",
-        "summary": "Indian stock markets closed slightly higher after a volatile trading session, with investors awaiting key inflation data from India and the US. These figures are expected to influence the US Federal Reserve's monetary policy decisions. The rupee strengthened,\u2026",
-        "date": "2025-09-09",
-        "time": "00:41 IST",
-        "source": "The Times of India"
-      },
-      {
-        "title": "T LOunge for September 8th 2025",
-        "link": "https://tomandlorenzo.com/2025/09/t-lounge-for-september-8th-2025/",
-        "summary": "Canto Bar & Kitchen, Vikhroli, Mumbai \u2013 India Darlings, we\u2019re feeling the need for a bright and airy sort of LOunge; not just because it\u2019s MONDAY but also because the world conspired to produce an astonishing amount of celebrity style content while your two m\u2026",
-        "date": "2025-09-08",
-        "time": "13:30 IST",
-        "source": "tomandlorenzo.com"
-      },
-      {
-        "title": "Forbes Asia 20th Anniversary Retrospective",
-        "link": "https://www.forbes.com/sites/forbesasiateam/2025/09/07/forbes-asia-20th-anniversary-retrospective/",
-        "summary": "We highlight noteworthy cover stories of tycoons and their companies that have made their mark in the region over the past two decades.",
-        "date": "2025-09-08",
-        "time": "01:30 IST",
-        "source": "Forbes"
-      },
-      {
-        "title": "Share Market Highlights: Sensex, Nifty end higher; autos and steel shine, IT drags",
-        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-8-september-2025/article69796834.ece",
-        "summary": "Sensex, Nifty updates on 8 Sept 2025: The Sensex ended marginally higher on Monday, rising 76.54 points, or 0.09%, to close at 80,787.30 after touching an intraday high of 81,171.38. The Nifty 50 gained 32.15 points, or 0.13%, to settle at 24,773.15. Gains we\u2026",
-        "date": "2025-09-08",
-        "time": "01:25 IST",
-        "source": "BusinessLine"
-      },
-      {
-        "title": "Stocks in news: Hyundai India, Vedanta, Adani Power, Tata Motors, Aurobindo Pharma",
-        "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-hyundai-india-vedanta-adani-power-tata-motors-aurobindo-pharma/articleshow/123749047.cms",
-        "summary": "Indian markets remained mostly stable on Friday, with several companies making headlines. Hyundai India will reduce prices following GST reforms, while Adani Power will develop a hydroelectric project in Bhutan. Vedanta's bid for Jaiprakash Associates include\u2026",
-        "date": "2025-09-08",
-        "time": "00:31 IST",
-        "source": "The Times of India"
-      },
-      {
-        "title": "Tale of two regulators: Why the market loves new RBI, Sebi chiefs",
-        "link": "https://www.livemint.com/industry/rbi-sebi-new-chiefs-sanjay-malhotra-tuhin-kanta-pandey-india-financial-regulation-11757241150712.html",
-        "summary": "Shaktikanta Das, the former RBI governor, had tightened the screws on fintechs, non-bank financiers and banks. Madhabi Puri Buch, at Sebi, had taken the mutual fund industry, brokerages and AIFs to task. Now, Sanjay Malhotra and Tuhin Kanta Pandey are going a\u2026",
-        "date": "2025-09-07",
-        "time": "11:30 IST",
-        "source": "Livemint"
-      },
-      {
-        "title": "Economic Digest: Nepal\u2019s Business News in a Snap",
-        "link": "https://english.khabarhub.com/2025/07/494679/",
-        "summary": "KATHMANDU: Economic Digest offers a concise yet comprehensive overview of significant business happenings in Nepal, presented in easily digestible summaries. Nepal\u2019s economy is facing simultaneous pressures from natural disasters, market volatility, and regul\u2026",
-        "date": "2025-09-07",
-        "time": "02:15 IST",
-        "source": "Khabarhub.com"
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/8bfcpv/article70021800.ece/alternates/LANDSCAPE_1200/PO_Candle_chart.jpg"
       }
     ],
-    "summary": "Indian equity benchmarks rose on optimism over US-India trade talks and potential US Federal Reserve rate cuts. The Sensex and Nifty gained points, supported by IT stocks and positive market sentiment ahead of key inflation data releases.",
+    "summary": "Indian stocks continue to rise, with the Nifty 50 achieving its eighth consecutive gain, driven by positive U.S. jobs data and expectations of a Federal Reserve rate cut. Market optimism is bolstered by easing trade tensions between India and the U.S. and ongoing GST reforms.",
     "sentiment": {
       "polarity": "positive",
       "confidence": 0.9,
-      "reason": "The news highlights market gains and positive investor sentiment driven by trade talks and expected monetary policy changes."
+      "reason": "The news highlights a sustained upward trend in Indian markets, driven by favorable economic indicators and investor sentiment."
     },
     "evidence": [
-      "Sensex rose 323.83 points to 81,425.15",
-      "Nifty gained 95 points to 24,869",
-      "Optimism over US Federal Reserve rate cut"
+      "Nifty 50 marks eighth consecutive session of gains",
+      "U.S. jobs data softens inflation concerns",
+      "Expectations of a U.S. Federal Reserve rate cut support market optimism"
     ],
-    "last_fetched": "2025-09-11T07:23:37.935831Z"
+    "last_fetched": "2025-09-13T18:52:27.095694Z"
   },
   "sector::IT": {
     "sector": "IT",

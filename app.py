@@ -12,7 +12,6 @@ import logging
 from typing import Sequence, Tuple, Optional
 from scripts.quaterly_analysis import render_quarterly_ui ,compute_quarterly_returns
 
-
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -25,6 +24,8 @@ from data_service_v2 import (
     fetch_dividends_from_today,
     fetch_agms_from_today,
     load_fundamentals_cache,
+    get_top_derivatives_not_in_equities,
+    get_top_derivatives_not_in_equities
 )
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -36,12 +37,13 @@ st.set_page_config(
     initial_sidebar_state="expanded",
     menu_items={'About': "NSE Stock Analysis Tool - Internal Use Only"}
 )
+
 st.markdown("""
     <style>
     /* Reduce sidebar width */
     section[data-testid="stSidebar"] {
         min-width: 50px;   /* default ~250px */
-        max-width: 250px;   /* fix width */
+        max-width: 350px;   /* fix width */
     }
     </style>
 """, unsafe_allow_html=True)
@@ -139,18 +141,63 @@ def cached_fetch_rise_in_oi():
         logger.error(f"Error fetching Rise in OI: {e}")
         return {"RIOIRIP": [], "RIOISIP": []}
 
+@st.cache_data(ttl=300, show_spinner=False)
+def cached_fetch_derivatives_not_in_equities(top_n: int = 10):
+    """
+    Get the top N most active derivatives which are not in the top 10 most active equities by volume.
+    Uses the same pattern as cached_fetch_rise_in_oi.
+    """
+    try:
+        client = get_nse_client()
+        
+        # Get top 10 most active equity stocks by volume
+        top_equities = client.most_active_equity_stocks_by_volume()
+        if not isinstance(top_equities, list):
+            print("Failed to get equity stocks, got: %s", type(top_equities))
+            top_equities = []
+        
+        # Get most active underlying derivatives (all of them, sorted by total turnover)
+        all_derivatives = client.most_active_underlying(sort_by="totalTurnover", descending=True)
+        if not isinstance(all_derivatives, list):
+            print("Failed to get derivatives, got: %s", type(all_derivatives))
+            all_derivatives = []
+        
+        # Convert to sets for efficient lookup, normalize to uppercase
+        equity_set = {symbol.upper().strip() for symbol in top_equities[:10] if symbol}
+        
+        # Filter derivatives to exclude those in top 10 equities
+        filtered_derivatives = []
+        for symbol in all_derivatives:
+            if symbol and symbol.upper().strip() not in equity_set:
+                filtered_derivatives.append(symbol)
+                
+        # Return top N derivatives not in equities
+        result = filtered_derivatives[:top_n]
+        
+        print(f"Top 10 equities: {top_equities[:10]}")
+        print(f"Found {len(filtered_derivatives)} derivatives not in top equities")
+        print(f"Returning top {top_n}: {result}")
+        
+        return result
+        
+    except Exception as e:
+        logger.error(f"Error getting top derivatives not in equities: {e}")
+        return []
+
 # -----------------------
 # Session State Init
 # -----------------------
 if 'last_refresh' not in st.session_state:
     st.session_state.last_refresh = None
+
 if 'last_dataset' not in st.session_state:
     st.session_state.last_dataset = None
+
 if 'batch_news' not in st.session_state:
     st.session_state['batch_news'] = None
+
 if 'batch_news_last_refresh' not in st.session_state:
     st.session_state['batch_news_last_refresh'] = None
-
 
 # -----------------------
 # Header always shown
@@ -160,23 +207,12 @@ st.caption("Real-time NSE stock analysis • Optimized for team use")
 
 col1, col2, col3 = st.columns([2,1,1])
 
-
 # -----------------------
 # Mode: Data (original app UI preserved)
 # -----------------------
 if mode == "Data":
-    # This block preserves your entire existing Stocks/Dividends/AGMs/Buildup UI exactly.
-    # I re-used your original app code here with minimal changes to fit in the sidebar flow.
-    # Controls
-    # col1, col2, col3 = st.columns([2, 1, 1])
-    # with col2:
-    #     if st.session_state.last_refresh:
-    #         st.success(f"✅ Last updated: {st.session_state.last_refresh}")
-    # with col3:
-    #     st.info(f"🕒 {datetime.now(IST).strftime('%H:%M:%S IST')}")
-
     # Tabs
-    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "News"])
+    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "📰 News", "🔄 Derivatives"])
 
     # ============== TAB 1: Stocks ==============
     with tabs[0]:
@@ -554,6 +590,7 @@ if mode == "Data":
 
         # ============== TAB 5: News (Compact) ==============
     
+    # ============== TAB 5: News ====================
     with tabs[4]:
         # ---------- Sector News panel (updated tab 4: marker shows sentiment valence, not confidence) ----------
         import requests
@@ -856,7 +893,135 @@ if mode == "Data":
         st.markdown("---")
         st.caption("🔒 Internal Tool • 📊 Data from NSE • ⚡ Optimized for Performance")
 
+    # ============== TAB 6: Derivatives (UPDATED WITH INDEPENDENT REFRESH) ==============
+    with tabs[5]:
+        st.subheader("🔄 Top Derivatives Not in Top Equities")
+        
+        # Controls
+        col1, col2 = st.columns([3, 1])
+        
+        with col1:
+            top_n = st.selectbox(
+                "📊 Number of Derivatives", 
+                [5, 10, 15, 20, 25], 
+                index=1,  # Default to 10
+                help="Select how many derivatives to display"
+            )
+        
+        with col2:
+            refresh_derivatives = st.button("🔄 Refresh Derivatives", type="primary", key="refresh_derivatives")
 
+        # Independent refresh logic (similar to Tab 4 OI refresh)
+        need_fetch_derivatives = (
+            refresh_derivatives
+            or "derivatives_data" not in st.session_state
+            or "derivatives_top_n" not in st.session_state
+        )
+
+        if need_fetch_derivatives:
+            if refresh_derivatives:
+                # Clear the cached function so next call re-fetches
+                try:
+                    cached_fetch_derivatives_not_in_equities.clear()
+                except Exception:
+                    pass
+
+            with st.spinner("📡 Fetching derivatives data..."):
+                derivatives_symbols = cached_fetch_derivatives_not_in_equities(top_n=top_n)
+                
+                if derivatives_symbols:
+                    st.session_state["derivatives_data"] = derivatives_symbols
+                    st.session_state["derivatives_top_n"] = top_n
+                    st.session_state["last_derivatives_refresh"] = datetime.now()
+                else:
+                    derivatives_symbols = []
+        else:
+            # Use cached data
+            derivatives_symbols = st.session_state.get("derivatives_data", [])
+            
+            # Check if top_n changed and we need to re-fetch
+            if st.session_state.get("derivatives_top_n") != top_n:
+                with st.spinner("📊 Updating derivatives count..."):
+                    derivatives_symbols = cached_fetch_derivatives_not_in_equities(top_n=top_n)
+                    st.session_state["derivatives_data"] = derivatives_symbols
+                    st.session_state["derivatives_top_n"] = top_n
+                    st.session_state["last_derivatives_refresh"] = datetime.now()
+
+        # Display data
+        if not derivatives_symbols:
+            st.warning("📊 No derivatives data available yet. Click 'Refresh Derivatives' to load data.")
+        
+        else:
+            # Display metrics
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                st.metric("🔄 Derivatives Found", len(derivatives_symbols))
+            with col2:
+                st.metric("🎯 Requested", top_n)
+            with col3:
+                if st.session_state.get("last_derivatives_refresh"):
+                    st.metric("🕒 Last Updated", 
+                             st.session_state["last_derivatives_refresh"].strftime("%H:%M:%S"))
+
+            # Create a simple DataFrame for better display
+            # Create a simple DataFrame for better display
+            df_derivatives = pd.DataFrame({
+                'Rank': range(1, len(derivatives_symbols) + 1),
+                'Symbol': derivatives_symbols
+            })
+
+            # Display the data
+            st.subheader(f"📊 Top {len(derivatives_symbols)} Most Active Derivatives")
+            st.caption("These derivatives are NOT in the top 10 most active equity stocks by volume")
+
+            st.dataframe(
+                df_derivatives,
+                hide_index=True,
+                height=400,
+                width=250,  # replaces use_container_width=True
+                column_config={
+                    "Rank": st.column_config.NumberColumn(
+                        "Rank", width="small"  # makes it very compact
+                    ),
+                    "Symbol": st.column_config.TextColumn("Symbol")
+                }
+            )
+
+
+            # Display as a formatted list for easy reading
+            st.subheader("📝 Symbol List")
+            symbols_text = ", ".join(derivatives_symbols)
+            st.code(symbols_text, language="text")
+
+            # Download section
+            st.subheader("📥 Download Data")
+            col1, col2 = st.columns(2)
+            
+            timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+            
+            with col1:
+                csv_bytes = df_derivatives.to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    "📄 Download CSV",
+                    data=csv_bytes,
+                    file_name=f"top_derivatives_not_in_equities_{top_n}_{timestamp}.csv",
+                    mime="text/csv",
+                )
+            
+            with col2:
+                # Create a simple text file with just the symbols
+                symbols_text_bytes = "\n".join(derivatives_symbols).encode("utf-8")
+                st.download_button(
+                    "📝 Download Symbol List (TXT)",
+                    data=symbols_text_bytes,
+                    file_name=f"derivatives_symbols_{top_n}_{timestamp}.txt",
+                    mime="text/plain",
+                )
+
+        st.caption("🔄 **Data Source**: NSE Most Active Underlying filtered against Top 10 Most Active Equity Stocks by Volume")
+
+        # Footer
+        st.markdown("---")
 
 # -----------------------
 # Mode: Analytics
@@ -1165,12 +1330,9 @@ elif mode == "Analytics":
                 unsafe_allow_html=True
             )
 
-
-
 # -----------------------
 # Mode: Charts (dedicated page) -- REPLACE THIS BLOCK
 # -----------------------
-
 else:
     st.header("📈 Charts")
     st.caption("Select symbol + date-range. Chart and price table will show ONLY the selected date range (server-side filtered).")
@@ -1185,7 +1347,10 @@ else:
             return "127.0.0.1"
     # load symbols
     large_syms, cand_syms = cached_load_symbol_sets()
-    api_host = os.environ.get("MY_API_HOST", f"http://{get_local_ip()}:8000")
+    raw_hosts = os.environ.get("MY_API_HOSTS", "")
+    api_hosts = [h.strip() for h in raw_hosts.split(",") if h.strip()]
+    api_host = st.sidebar.selectbox("Select API Host", api_hosts) if api_hosts else "http://localhost:8000"
+
     import requests
     import plotly.graph_objects as go
     import socket

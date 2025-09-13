@@ -40,3 +40,4 @@ __pycache__/data_service_v2.cpython-313.pyc
 .gitignore
 .env
 .DS_Store
+NSE_Download.py

@@ -9,9 +9,7 @@ import functools
 import pandas as pd
 import os
 import logging
-
 import polars as pl
-
 from NseUtility import NseUtils
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -460,7 +458,7 @@ app = FastAPI(title="Truvith Data Service")
 # CORS - restrict in prod
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8501", "http://127.0.0.1:8501", "*"],
+    allow_origins=["http://localhost:8501", "http://127.0.0.1:8501", "http://192.168.29.104:8501", "*"],
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
@@ -490,7 +488,6 @@ def _set_cached_response(key: str, resp: dict):
         except StopIteration:
             pass
     _OHLC_SIMPLE_CACHE[key] = resp
-
 
 @app.get("/api/ohlc/{symbol}")
 def ohlc(symbol: str,
@@ -712,7 +709,6 @@ def api_symbol_news(symbol: str, model: str = "gpt-4o-mini", sector: Optional[st
         logger.exception("api_symbol_news failed")
         return JSONResponse(status_code=500, content={"error": str(e)})
 
-
 #------------------------ Caching the fundamentals ------------------------
 import json
 import os
@@ -727,6 +723,84 @@ CACHED_FIELDS = [
     "Sector"
 ]
 
+# --------------------- Most Active ------------------------------------------
+def get_top_derivatives_not_in_equities(top_n: int = 10) -> List[str]:
+    """
+    Get the top N most active derivatives which are not in the top 10 most active equities by volume.
+    
+    Args:
+        top_n (int): Number of derivatives to return (default: 10)
+        
+    Returns:
+        List[str]: List of derivative symbols not in top 10 equities
+    """
+    try:
+        client = _client()
+        
+        # Get top 10 most active equity stocks by volume
+        top_equities = client.most_active_equity_stocks_by_volume()
+        if not isinstance(top_equities, list):
+            logger.warning("Failed to get equity stocks, got: %s", type(top_equities))
+            top_equities = []
+        
+        # Get most active underlying derivatives (all of them, sorted by total turnover)
+        all_derivatives = client.most_active_underlying(sort_by="totalTurnover", descending=True)
+        if not isinstance(all_derivatives, list):
+            logger.warning("Failed to get derivatives, got: %s", type(all_derivatives))
+            all_derivatives = []
+        
+        # Convert to sets for efficient lookup, normalize to uppercase
+        equity_set = {symbol.upper().strip() for symbol in top_equities[:10] if symbol}
+        
+        # Filter derivatives to exclude those in top 10 equities
+        filtered_derivatives = []
+        for symbol in all_derivatives:
+            if symbol and symbol.upper().strip() not in equity_set:
+                filtered_derivatives.append(symbol)
+                
+        # Return top N derivatives not in equities
+        result = filtered_derivatives[:top_n]
+        
+        logger.info(f"Top 10 equities: {top_equities[:10]}")
+        logger.info(f"Found {len(filtered_derivatives)} derivatives not in top equities")
+        logger.info(f"Returning top {top_n}: {result}")
+        
+        return result
+        
+    except Exception as e:
+        logger.error(f"Error getting top derivatives not in equities: {e}")
+        return []
+
+# Add this FastAPI endpoint as well
+@app.get("/api/derivatives/not-in-equities")
+def get_top_derivatives_not_in_equities(top_n: int = Query(10, description="Number of derivatives to return")):
+    """
+    Get the top N most active derivatives which are not in the top 10 most active equities by volume.
+    
+    Returns:
+        {
+            "derivatives": ["NIFTY", "BANKNIFTY", ...],
+            "excluded_equities": ["IDEA", "SIGACHI", ...],
+            "count": 10
+        }
+    """
+    try:
+        client = _client()
+        
+        # Get the data
+        derivatives = get_top_derivatives_not_in_equities(top_n)
+        top_equities = client.most_active_equity_stocks_by_volume()[:10]
+        
+        return JSONResponse(content={
+            "derivatives": derivatives,
+            "excluded_equities": top_equities,
+            "count": len(derivatives),
+            "requested_count": top_n
+        })
+        
+    except Exception as e:
+        logger.exception("api_get_top_derivatives_not_in_equities failed")
+        return JSONResponse(status_code=500, content={"error": str(e)})
 
 # -------------------- Testing ---------------------
 # import pprint

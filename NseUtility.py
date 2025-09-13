@@ -653,6 +653,7 @@ class NseUtils:
         url = f"{self.base_url}/api/underlying-information"
         try:
             response = self._get_json(url, ref_path=ref_path)
+            print(response)
             data_df = pd.DataFrame(response.get('data', {}).get('UnderlyingList', []))
             if list_only:
                 return data_df['symbol'].tolist() if 'symbol' in data_df.columns else []
@@ -792,14 +793,54 @@ class NseUtils:
             return None
 
     def most_active_equity_stocks_by_volume(self):
+        """
+        Get list of most active equity stocks by volume.
+        
+        Returns:
+            list: List of symbols of most active equity stocks by volume
+        """
         ref = '/market-data/most-active-equities'
         url = f"{self.base_url}/api/live-analysis-most-active-securities?index=volume"
-        return self._get_table_df_from_url(url, ref_path=ref)
+        
+        try:
+            df = self._get_table_df_from_url(url, ref_path=ref)
+            
+            if df is not None and not df.empty and 'data' in df.columns:
+                symbols = []
+                for _, row in df.iterrows():
+                    data_dict = row['data']
+                    if isinstance(data_dict, dict) and 'symbol' in data_dict:
+                        symbols.append(data_dict['symbol'])
+                return symbols
+        except Exception as e:
+            logger.debug(f"Error extracting symbols: {e}")
+        
+        return []
 
     def most_active_equity_stocks_by_value(self):
+        """
+        Get list of most active equity stocks by value.
+        
+        Returns:
+            list: List of symbols of most active equity stocks by value
+        """
         ref = '/market-data/most-active-equities'
         url = f"{self.base_url}/api/live-analysis-most-active-securities?index=value"
-        return self._get_table_df_from_url(url, ref_path=ref)
+        
+        try:
+            df = self._get_table_df_from_url(url, ref_path=ref)
+            
+            if df is not None and not df.empty and 'data' in df.columns:
+                symbols = []
+                for _, row in df.iterrows():
+                    data_dict = row['data']
+                    if isinstance(data_dict, dict) and 'symbol' in data_dict:
+                        symbols.append(data_dict['symbol'])
+                return symbols
+        except Exception as e:
+            logger.debug(f"Error extracting symbols: {e}")
+        
+        return []
 
     def most_active_index_calls(self):
         ref = '/market-data/most-active-contracts'
@@ -840,7 +881,57 @@ class NseUtils:
         ref = '/market-data/most-active-contracts'
         url = f"{self.base_url}/api/snapshot-derivatives-equity?index=options&limit=20"
         return self._get_table_df_from_url(url, ref_path=ref)
+    
+    def most_active_underlying(self, sort_by: str = "totalTurnover", descending: bool = True):
+        """
+        Get list of NSE Most Active Underlying symbols.
+        
+        Args:
+            sort_by (str): Column to sort by. Options: 'totalTurnover', 'futTurnover', 
+                        'optTurnover', 'totalVolume', 'futVolume', 'optVolume', 'openInterest'
+            descending (bool): Sort in descending order if True
+            
+        Returns:
+            list: List of most active underlying symbols
+        """
+        import pandas as pd
+        
+        ref_path = "/market-data/most-active-underlying"
+        url = f"{self.base_url}/api/live-analysis-most-active-underlying"
+        
+        try:
+            data = self._get_json(url, ref_path=ref_path)
+            
+            # Handle different response structures
+            if isinstance(data, dict):
+                for key in ['data', 'records', 'underlyingList', 'underlying']:
+                    if key in data and data[key]:
+                        df = pd.DataFrame(data[key])
+                        break
+                else:
+                    df = pd.DataFrame([data])
+            elif isinstance(data, list):
+                df = pd.DataFrame(data)
+            else:
+                return []
+                
+            if not df.empty and 'symbol' in df.columns:
+                # Sort if requested column exists
+                if sort_by in df.columns:
+                    df = df.sort_values(by=sort_by, ascending=not descending)
+                
+                return df['symbol'].tolist()
+                
+        except Exception as e:
+            logger.debug(f"API endpoint failed: {e}")
+        
+        return []
 
+
+
+
+
+    
     def get_insider_trading(self, from_date: str = None, to_date: str = None):
         try:
             if from_date is None:

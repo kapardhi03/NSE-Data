@@ -129,6 +129,7 @@ def fetch_live_news(query: str, max_results: int = 10) -> List[Dict[str, Any]]:
     - Deduplicates by title+link.
     - Gracefully returns [] if API key missing or call fails.
     """
+    from datetime import datetime
     api_key = os.getenv("NEWS_API_KEY")
     if not api_key:
         logger.warning("NEWS_API_KEY not set; returning empty list from fetch_live_news")
