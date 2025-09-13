@@ -1760,6 +1760,31 @@
         }
     },
     {
+        "symbol": "TORNTPHARM",
+        "eps": {
+            "quarterly_latest": 16.19,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 56.47,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.25664521736145474,
+            "components": {
+                "cagr_3y": 0.34964307552640683,
+                "cagr_5y": 0.13274559866083768,
+                "trend_lr": 0.06573266564366453,
+                "ttm_profit_growth": 0.21
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.1,
+            "5y": 0.14,
+            "3y": 0.21,
+            "ttm": 0.21,
+            "GrowthRate": 0.12
+        }
+    },
+    {
         "symbol": "PNB",
         "eps": {
             "quarterly_latest": 1.84,
@@ -3110,6 +3135,31 @@
         }
     },
     {
+        "symbol": "NHPC",
+        "eps": {
+            "quarterly_latest": 1.06,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 2.99,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": -0.05355439402304238,
+            "components": {
+                "cagr_3y": -0.05204434004947811,
+                "cagr_5y": 0.008225920005655585,
+                "trend_lr": 0.08076945255765677,
+                "ttm_profit_growth": -0.15
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.02,
+            "5y": -0.02,
+            "3y": -0.06,
+            "ttm": -0.15,
+            "GrowthRate": 0.0
+        }
+    },
+    {
         "symbol": "SBICARD",
         "eps": {
             "quarterly_latest": null,
@@ -3433,20 +3483,20 @@
             "annual_year": "Mar 2025"
         },
         "growth": {
-            "estimate": 0.5090354216039066,
+            "estimate": 0.4990354216039066,
             "components": {
                 "cagr_3y": 0.44933690559909634,
                 "cagr_5y": 0.6878898960145281,
                 "trend_lr": 0.7085120560749039,
-                "ttm_profit_growth": 0.39
+                "ttm_profit_growth": 0.34
             }
         },
         "compounded_profit_growth": {
             "10y": null,
-            "5y": 0.73,
-            "3y": 0.47,
-            "ttm": 0.39,
-            "GrowthRate": 0.73
+            "5y": 0.72,
+            "3y": 0.45,
+            "ttm": 0.34,
+            "GrowthRate": 0.72
         }
     },
     {
@@ -3792,17 +3842,17 @@
     {
         "symbol": "PATANJALI",
         "eps": {
-            "quarterly_latest": 4.98,
+            "quarterly_latest": 1.66,
             "quarterly_quarter": "Jun 2025",
-            "annual_prev": 35.91,
+            "annual_prev": 11.97,
             "annual_year": "Mar 2025"
         },
         "growth": {
-            "estimate": 0.5469213601903631,
+            "estimate": 1.0228978164837879,
             "components": {
-                "cagr_3y": 0.6373971638852236,
-                "cagr_5y": 0.39612835403226243,
-                "trend_lr": -0.11000028221424918,
+                "cagr_3y": 1.396210494765878,
+                "cagr_5y": 0.40071001934697126,
+                "trend_lr": 0.15441648643600958,
                 "ttm_profit_growth": null
             }
         },
@@ -4312,6 +4362,31 @@
             "3y": 0.24,
             "ttm": -0.01,
             "GrowthRate": 0.51
+        }
+    },
+    {
+        "symbol": "PHOENIXLTD",
+        "eps": {
+            "quarterly_latest": 6.73,
+            "quarterly_quarter": "Jun 2025",
+            "annual_prev": 27.53,
+            "annual_year": "Mar 2025"
+        },
+        "growth": {
+            "estimate": 0.343853265276663,
+            "components": {
+                "cagr_3y": 0.6056893321747583,
+                "cagr_5y": 0.20336199729761284,
+                "trend_lr": 0.23560470207443496,
+                "ttm_profit_growth": -0.1
+            }
+        },
+        "compounded_profit_growth": {
+            "10y": 0.35,
+            "5y": 0.23,
+            "3y": 0.58,
+            "ttm": -0.1,
+            "GrowthRate": 0.29
         }
     },
     {

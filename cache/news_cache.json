@@ -1,7 +1,15 @@
 {
   "HDFCBANK": {
-    "news": [],
-    "summary": "```json\n{\n  \"summary\": \"HDFCBANK's current market cap is approximately 1.48 trillion, with a CMP of 964.5. The PE ratio stands at 20.3, within the sector's range. The stock has seen a slight decline o",
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:19 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for requests, which is not directly relevant to HDFCBANK's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity\": ",
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.5
@@ -416,8 +424,16 @@
     }
   },
   "GODREJCP": {
-    "news": [],
-    "summary": "```json\n{\n  \"summary\": \"GODREJCP has a market cap of 127,444.37 and a CMP of 1245.7. The PE ratio is 66.79, indicating a high valuation in the FMCG sector. The stock has seen a change of 0.064% recent",
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:56 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": null,\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 0.5\n  }\n}\n```",
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.5
@@ -798,8 +814,16 @@
     }
   },
   "HINDUNILVR": {
-    "news": [],
-    "summary": "```json\n{\n  \"summary\": \"HINDUNILVR's market cap is 619,634.21 with a CMP of 2637.2. The PE ratio stands at 58.15, indicating a high valuation in the FMCG sector. The stock has seen a change of -0.18% ",
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:55 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue with request limits, which does not provide relevant information about HINDUNILVR.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confi",
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.5
@@ -1198,5 +1222,2001 @@
       "polarity": "positive",
       "confidence": 0.85
     }
+  },
+  "LICI": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex gains 329 points, Nifty near 25,000 as IT stocks rally; rupee ends lower",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-25th-aug-2025/article69972681.ece",
+        "summary": "Sensex, Nifty updates on 25 August 2025: Benchmark indices rebounded on Monday, with the Sensex rising 329 points to 81,635.91 and the Nifty gaining 97.65 points to 24,967.75, tracking global optimism over a potential US Fed rate cut. IT stocks led the rally,\u2026",
+        "date": "2025-08-25",
+        "time": "01:21 IST"
+      }
+    ],
+    "summary": "Benchmark indices, including Sensex and Nifty, rebounded due to global optimism over a potential US Fed rate cut, with IT stocks leading the rally.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "COALINDIA": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"COALINDIA has a market cap of 241,085.93 and a current market price of 391.45. With a PE ratio of 7.41, it falls in the low PE slab, indicating potential undervaluation. The st",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ADANIGREEN": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"ADANIGREEN has a market cap of \u20b9158,040.87 and a current market price of \u20b9974.25. The stock has a PE ratio of 75.6, indicating high valuation relative to earnings. With a signi",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "SIEMENS": {
+    "news": [
+      {
+        "title": "Siemens, BHEL, Rated 'Underweight', As JPMorgan Initiates Coverage On Capital Goods Stocks",
+        "link": "https://www.ndtvprofit.com/markets/siemens-bhel-rated-underweight-as-jpmorgan-initiates-coverage-cg-power-cummins-rated-overweight-check-share-price-and-target-price",
+        "summary": "JPMorgan has initiated coverage on various capital goods stocks, including Thermax Ltd., Cummins India Ltd. and CG Power and Industrials Ltd. among others. The brokerage believes there are pockets of opportunity amidst a capex breather as \"India's capex growt\u2026",
+        "date": "2025-09-10",
+        "time": "03:57 IST"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST"
+      },
+      {
+        "title": "Harvard Business School Rock Center for Entrepreneurship Announces 2025-2026 Entrepreneurs-in-Residence, Venture Capital Advisors, and Legal Specialists",
+        "link": "https://www.hbs.edu/news/releases/Pages/rock-exec-fellows-2025-2026.aspx",
+        "summary": "The Harvard Business School (HBS) Arthur Rock Center for Entrepreneurship has announced its Entrepreneurs-In-Residence (EIR), Venture Capital Advisors (VCA), and Legal Specialists (LS) for the 2025-2026 academic year.",
+        "date": "2025-09-10",
+        "time": "00:00 IST"
+      },
+      {
+        "title": "Canvas X Pro 20.0.1010",
+        "link": "https://post.rlsbb.cc/canvas-x-pro-20-0-1010/",
+        "summary": "Description: Canvas X Pro\u00a0is the only technical illustration software you need. An intuitive 2D and 3D application that handles visual technical content creation from start to finish, X Pro gives you the power to visually communicate complex data with clarity\u2026",
+        "date": "2025-09-09",
+        "time": "16:09 IST"
+      },
+      {
+        "title": "Canvas X Pro 20.0.1010",
+        "link": "https://post.rlsbb.ru/canvas-x-pro-20-0-1010/",
+        "summary": "Description: Canvas X Pro\u00a0is the only technical illustration software you need. An intuitive 2D and 3D application that handles visual technical content creation from start to finish, X Pro gives you the power to visually communicate complex data with clarity\u2026",
+        "date": "2025-09-09",
+        "time": "15:50 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"JPMorgan has initiated coverage on various capital goods stocks, indicating potential opportunities in the sector. Meanwhile, equity benchmarks rose due to optimism over trade ",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "MANKIND": {
+    "news": [
+      {
+        "title": "Old/New Testament Reading for Wednesday September 10, 2025 (NIV)",
+        "link": "https://www.biblegateway.com/reading-plans/old-new-testament/2025/09/10/",
+        "summary": "",
+        "date": "2025-09-10",
+        "time": "04:06 IST"
+      },
+      {
+        "title": "Murray Rothbard\u2019s Lost Letters on Ayn Rand",
+        "link": "https://www.lewrockwell.com/2025/09/no_author/murray-rothbards-lost-letters-on-ayn-rand/",
+        "summary": "Abstract Relying on live-ink letters discovered in an Altoona, Pennsylvania, warehouse in 2022, this article provides a fresh look at an old controversy: Murray Rothbard\u2019s bitter parting from the inner orbit of Ayn Rand. The correspondence from Rothbard to\u00a0Na\u2026",
+        "date": "2025-09-10",
+        "time": "04:01 IST"
+      },
+      {
+        "title": "Nine Meals from Anarchy",
+        "link": "https://www.lewrockwell.com/2025/09/no_author/nine-meals-from-anarchy/",
+        "summary": "In 1906, Alfred Henry Lewis stated, \u201cThere are only nine meals between mankind and anarchy.\u201d Since then, his observation has been echoed by people as disparate as Robert Heinlein and Leon Trotsky. The key here is that, unlike all other commodities, food is th\u2026",
+        "date": "2025-09-10",
+        "time": "04:01 IST"
+      },
+      {
+        "title": "Trump to expand use of the National Guard to an additional city to help combat crime",
+        "link": "https://freerepublic.com/focus/f-news/4339488/posts",
+        "summary": "President Trump said Tuesday that he\u2019ll expand his use of the National Guard to an additional city to help combat crime and unrest, adding that an announcement could be imminent. \u201cWe\u2019re going to be announcing another city that we\u2019re going to very shortly, wor\u2026",
+        "date": "2025-09-10",
+        "time": "03:29 IST"
+      },
+      {
+        "title": "This iPhone 17 Pro Kevlar Case is like a Bulletproof Vest for your phone",
+        "link": "https://www.yankodesign.com/2025/09/09/this-iphone-17-pro-kevlar-case-is-like-a-bulletproof-vest-for-your-phone/",
+        "summary": "This iPhone 17 Pro Kevlar Case is like a Bulletproof Vest for your phoneThe annual ritual of a new iPhone launch brings with it an equally important, almost spiritual, quest for the perfect case. Let\u2019s be frank; the...",
+        "date": "2025-09-10",
+        "time": "01:45 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news articles do not relate to MANKIND or the healthcare sector, focusing instead on historical commentary, food security, crime management, and consumer products.\",\n  \"sen",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "NAUKRI": {
+    "news": [
+      {
+        "title": "Significant percentage of employees prioritise savings, investments under new tax rules: Report",
+        "link": "https://economictimes.indiatimes.com/news/economy/indicators/significant-percentage-of-employees-prioritise-savings-investments-under-new-tax-rules-report/articleshow/123787836.cms",
+        "summary": "A recent report reveals a shift in financial behavior. Professionals earning up to Rupees 12.75 lakhs are now focusing on savings and investments. The Naukri survey indicates that 57 percent are allocating surplus income to savings. Another 30 percent are usi\u2026",
+        "date": "2025-09-09",
+        "time": "13:18 IST"
+      },
+      {
+        "title": "Significant percentage of employees prioritise savings, investments under new tax rules: Report",
+        "link": "https://www.livemint.com/money/personal-finance/significant-percentage-of-employees-prioritise-savings-investments-under-new-tax-rules-report-11757417030204.html",
+        "summary": "Significant percentage of employees prioritise savings, investments under new tax rules: Report",
+        "date": "2025-09-09",
+        "time": "11:23 IST"
+      },
+      {
+        "title": "AMU Aligarh Faculty vacancy recruitment 1/2025",
+        "link": "https://www.sarkarinaukriblog.com/2025/09/amu-aligarh-faculty-vacancy-recruitment.html",
+        "summary": "Faculty vacancy recruitment in AMU 2025\n \n\nApplications on the prescribed online application form are invited for the recruitment of the following\u00a0Teaching Faculty Sarkari Naukri job vacancies\u00a0of Assistant Professors and Research Associate/Assistant for the y\u2026",
+        "date": "2025-09-09",
+        "time": "09:02 IST"
+      },
+      {
+        "title": "IOCL Officer Engineer Vacancy Recruitment 2025",
+        "link": "https://www.sarkarinaukriblog.com/2025/09/iocl-officer-engineer-vacancy.html",
+        "summary": "Recruitment of Officers/Engineers Grade-A in Indian Oil 2025\n\n\nIndian Oil Corporation Limited (IOCL) is looking for\u00a0dynamic and dedicated Graduate Engineers\u00a0of Indian Nationality with an excellent academic record\u00a0for the year 2025 to join as Engineers/Officer\u2026",
+        "date": "2025-09-09",
+        "time": "07:18 IST"
+      },
+      {
+        "title": "UPPSC Assistant Professor Degree College Recruitment Exam 2025",
+        "link": "https://www.sarkarinaukriblog.com/2025/09/uppsc-assistant-professor-degree-college.html",
+        "summary": "Assistant Professor Government Degree College Recruitment Examination 2025\n\n \nPublic Service Commission, Uttar Pradesh (UPPSC), Allahabad (UP) shall hold a preliminary examination for recruitment of various 1253\u00a0Group-A employee category\u00a0Gazetted Faculty Vaca\u2026",
+        "date": "2025-09-08",
+        "time": "10:34 IST"
+      }
+    ],
+    "summary": "A report highlights a shift in financial behavior among professionals, with many prioritizing savings and investments due to new tax rules. This trend may positively impact job platforms like Naukri as more individuals seek employment opportunities to enhance their financial stability.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "LUPIN": {
+    "news": [
+      {
+        "title": "\u2018Wednesday\u2019 Season 2 Ending Explained: Does Wednesday Stop Isaac and Francoise?",
+        "link": "https://decider.com/2025/09/09/wednesday-season-2-ending-explained/",
+        "summary": "What a way for Season 2 of Wednesday to end!",
+        "date": "2025-09-09",
+        "time": "22:00 IST"
+      },
+      {
+        "title": "Hulu to Stream New Cat's Eye Anime",
+        "link": "https://www.animenewsnetwork.com/news/2025-09-09/hulu-to-stream-new-cat-eye-anime/.228611",
+        "summary": "Series debuts on Hulu, Hulu on Disney+, on September 26",
+        "date": "2025-09-09",
+        "time": "20:10 IST"
+      },
+      {
+        "title": "French animation veteran Philippe Vidal Dumas dies",
+        "link": "https://www.c21media.net/news/french-animation-veteran-philippe-vidal-dumas-dies/",
+        "summary": "French animation veteran Philippe Vidal Dumas, whose directing credits include children's series such as The Garfield Show, has died aged 59. Vidal spent 35 years at studio Ellipse Animation, part of M...",
+        "date": "2025-09-09",
+        "time": "09:35 IST"
+      },
+      {
+        "title": "Progesterone Market Size Drives at 12.74% CAGR to Hit USD 5.05 Billion by 2034",
+        "link": "https://www.globenewswire.com/news-release/2025/09/08/3146267/0/en/Progesterone-Market-Size-Drives-at-12-74-CAGR-to-Hit-USD-5-05-Billion-by-2034.html",
+        "summary": "The global progesterone market is projected to grow from USD 1.72 billion in 2025 to expect USD 5.05 billion by 2034, registering a CAGR of 12.74% over the forecast period. The global progesterone market is projected to grow from USD 1.72 billion in 2025 to e\u2026",
+        "date": "2025-09-08",
+        "time": "15:00 IST"
+      },
+      {
+        "title": "Will the USFDA observations impact these 3 pharma stocks in today\u2019s trade",
+        "link": "https://www.thehindubusinessline.com/markets/will-the-usfda-observations-impact-these-3-pharma-stocks-in-todays-trade/article70023368.ece",
+        "summary": "USFDA inspections at Lupin, Zydus, and Aurobindo facilities result in observations, commitment to compliance with quality standards.",
+        "date": "2025-09-08",
+        "time": "01:41 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"USFDA inspections at Lupin facilities resulted in observations, highlighting the need for compliance with quality standards. This could impact Lupin's operations and reputation",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "SUZLON": {
+    "news": [
+      {
+        "title": "Retail investors hit hard: 8 of top 10 most held stocks in red",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/retail-investors-hit-hard-8-of-top-10-most-held-stocks-in-red/articleshow/123784904.cms",
+        "summary": "Data from the quarter reveals a worrying trend: most retail-favourite stocks have delivered negative returns despite their popularity. However, Tata Motors broke the pattern with a 4.5% gain in Q2FY26, while Tata Steel also managed a 5.7% rise, making them th\u2026",
+        "date": "2025-09-09",
+        "time": "10:46 IST"
+      },
+      {
+        "title": "GST 2.0 can renew promise of renewables biz, cut power bills",
+        "link": "https://economictimes.indiatimes.com/industry/renewables/gst-2-0-can-renew-promise-of-renewables-biz-cut-power-bills/articleshow/123709058.cms",
+        "summary": "The Goods and Services Tax (GST) Council decided to cut tax on renewable energy parts. Tax rate reduced from twelve percent to five percent. This will boost manufacturing and make renewable energy cheaper. Solar and wind power projects will cost less. Waaree \u2026",
+        "date": "2025-09-04",
+        "time": "19:25 IST"
+      },
+      {
+        "title": "GST 2.0 can renew promise of renewables biz, cut power bills",
+        "link": "https://economictimes.indiatimes.com/industry/renewables/gst-2-0-can-renew-promise-of-renewables-biz-cut-power-bills/articleshow/123706167.cms",
+        "summary": "The Goods and Services Tax (GST) Council decided to cut tax on renewable energy parts. Tax rate reduced from twelve percent to five percent. This will boost manufacturing and make renewable energy cheaper. Solar and wind power projects will cost less. Waaree \u2026",
+        "date": "2025-09-04",
+        "time": "19:25 IST"
+      },
+      {
+        "title": "Ahead of Market: 10 things that will decide stock market action on Friday",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/ahead-of-market-10-things-that-will-decide-stock-market-action-on-friday/articleshow/123701934.cms",
+        "summary": "Indian markets ended higher on Thursday as GST reforms supported consumption, while US tariff concerns lingered. Nifty closed at 24,734 and Sensex at 80,718, with active trading in stocks like Ola Electric, Mahindra & Mahindra, Bajaj Finance, and Reliance ami\u2026",
+        "date": "2025-09-04",
+        "time": "14:57 IST"
+      },
+      {
+        "title": "GST rate rationalisation incentivising shift towards clean energy alternatives",
+        "link": "https://www.thehindubusinessline.com/economy/gst-rate-rationalisation-incentivising-shift-towards-clean-energy-alternatives/article70012719.ece",
+        "summary": "On one hand, rationalisation in GST rates for solar PV cells and wind equipment helps boost clean energy economy, while higher tax on crude oil and gas exploration services and higher GST on coal will make fossil fuel production costlier.",
+        "date": "2025-09-04",
+        "time": "14:53 IST"
+      }
+    ],
+    "summary": "The GST Council's decision to cut tax on renewable energy parts from 12% to 5% is expected to lower costs for solar and wind projects, benefiting companies like Suzlon in the renewable energy sector.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "ATGL": {
+    "news": [
+      {
+        "title": "Dalal Street slumps as 50% tariff shock triggers broad-based selloff; Realty & IT stocks lead the decline",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/top-gainers-losers-today-aug-28-sensex-nifty-50-drag-as-broad-based-selloff-hit-dalal-street-amid-50-tariff-shock-realty-it-stocks-drag-the-most/article69983875.ece",
+        "summary": "Among the Sensex firms, Hero Motocorp traded with over 1% gains, Asian Paints, Titan, Bajaj Finance and Adani Enterprises followed with marginal increase",
+        "date": "2025-08-28",
+        "time": "08:32 IST"
+      },
+      {
+        "title": "Sensex tanks 550 pts, Nifty 50 slips below 24,800 mark as tariff worries hit banking, pharma, metal stocks",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/sensex-tanks-550-pts-nifty-50-slips-below-24800-mark-as-tariff-worries-hit-banking-pharma-metal-stocks/article69978379.ece",
+        "summary": "Both the Sensex and Nifty opened lower and extended losses, with the Nifty slipping below the 24,800 mark in the intraday trading session and the Sensex dropping nearly 695 points",
+        "date": "2025-08-26",
+        "time": "07:58 IST"
+      },
+      {
+        "title": "Sensex, Nifty 50 swing as investors eye inflation data, auto stocks lead rally",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/top-gainers-losers-today-12th-aug-2025-sensex-nifty-50-swing-as-investors-eye-inflation-data-auto-stocks-lead-rally/article69923215.ece",
+        "summary": "Equity indices volatile as investors await US, domestic inflation data; market experts closely monitor US tariffs for developments.",
+        "date": "2025-08-12",
+        "time": "07:40 IST"
+      }
+    ],
+    "summary": "Equity indices are volatile as investors await inflation data, impacting market sentiment. ATGL, in the oil and gas sector, may be influenced by broader market trends, but specific news about ATGL is not mentioned.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.75
+    }
+  },
+  "ABBOTINDIA": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex ends at 80,235 after 833-point swing; Nifty at 24,487",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-12-august-2025/article69919889.ece",
+        "summary": "Sensex, Nifty updates on 12 August 2025: Indian equity benchmarks closed lower in a volatile Tuesday session, weighed down by blue-chip bank stocks and caution ahead of domestic and US inflation data. The BSE Sensex fell 368.49 points (0.46%) to 80,235.59 aft\u2026",
+        "date": "2025-08-12",
+        "time": "01:24 IST"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rallies 746 points to 80,604; Nifty ends near 24,600",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-11-august-2025/article69917488.ece",
+        "summary": "Sensex, Nifty updates on 11 August 2025: The BSE Sensex surged 746 points (0.93%) to close at 80,604.08 on Monday, driven by strong buying in oil, auto, and banking stocks, alongside fresh foreign fund inflows. During intraday trade, the index touched 80,636.\u2026",
+        "date": "2025-08-11",
+        "time": "01:16 IST"
+      }
+    ],
+    "summary": "Indian equity benchmarks experienced volatility, with the BSE Sensex closing lower on August 12, 2025, after a previous surge on August 11, driven by strong buying in various sectors. This reflects broader market trends but does not directly impact ABBOTINDIA.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.85
+    }
+  },
+  "ICICIBANK": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue with rate limiting, which is not directly relevant to ICICIBANK's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polar",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BAJAJFINSV": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting that there may be issues with accessing information about BAJAJFINSV. This does not provide relevant insights into the company",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "VEDL": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue with rate limiting, which is not directly relevant to VEDL's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\": \"",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "CHOLAFIN": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting that there may be issues with accessing additional information about CHOLAFIN. This does not provide relevant insights into th",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "CUMMINSIND": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting no relevant updates or insights about CUMMINSIND.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 0.85\n  }\n}\n`",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BAJAJHFL": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting an issue with accessing further information about BAJAJHFL.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 0.",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "NTPCGREEN": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue (Error 429) related to request limits, which is not relevant to NTPCGREEN's financial performance or market activities.\",\n  \"sentiment\": {\n",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ASHOKLEY": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:48 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue (Error 429) related to request limits, which is not directly relevant to ASHOKLEY's financial performance or market conditions.\",\n  \"sentim",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "JSL": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:49 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting issues with accessing information. It does not provide relevant insights into JSL's performance or market conditions.\",\n  \"sen",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ADANIPORTS": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:55 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error, suggesting that there may be issues with accessing further information about ADANIPORTS. This does not provide relevant insights into the",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "HDFCLIFE": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:55 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue related to request limits, which is not relevant to HDFCLIFE's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\":",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ASIANPAINT": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:57 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue (Error 429) related to request limits, which is not relevant to ASIANPAINT's financial performance or market position.\",\n  \"sentiment\": {\n ",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "DLF": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:57 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": null,\n  \"sentiment\": {\n    \"polarity\": null,\n    \"confidence\": 0.0\n  }\n}\n```",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "LODHA": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Develope",
+        "date": "2025-09-11",
+        "time": "09:57 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue related to request limits, but does not provide any specific information about LODHA or its operations.\",\n  \"sentiment\": {\n    \"polarity\": ",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ADANIENT": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"ADANIENT's market cap is 273,817.84 with a CMP of 2372.4. The PE ratio is 77.45, indicating a high valuation in the Metals & Mining sector. The stock has seen a change of 1.38%",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "COFORGE": {
+    "news": [
+      {
+        "title": "EBITDA Jump: BSE, Dixon Tech, Waaree Energies shine in June quarter",
+        "link": "https://m.economictimes.com/markets/stocks/news/ebitda-jump-bse-dixon-tech-waaree-energies-shine-in-june-quarter/stocks-with-ebitda-jump/slideshow/123788419.cms",
+        "summary": "Quarterly EBITDA growth suggests that companies are seeing higher earnings before interest, taxes, depreciation, and amortization, indicating enhanced profitability and operational efficiency. Among the Nifty 200 segment, these 8 stocks have recorded over 70%\u2026",
+        "date": "2025-09-09",
+        "time": "13:38 IST"
+      },
+      {
+        "title": "Sensex, Nifty sustain positive momentum powered by strong IT gains, Infosys lead gainers",
+        "link": "https://www.thehindubusinessline.com/markets/top-gainers-losers-on-nse-bse-9th-sept-2025-sensex-nifty-sustain-positive-momentum-powered-strong-it-gains-infosys-lead-gainers/article70028947.ece",
+        "summary": "Gains were led by the IT sector, with Infosys surging over 4 per cent on the back of a proposed share buyback, boosting investor sentiment across Dalal Street",
+        "date": "2025-09-09",
+        "time": "08:22 IST"
+      },
+      {
+        "title": "Infosys shares gain 4%, board to consider buyback on Sept 11",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/infosys-shares-gain-4-board-to-consider-buyback-on-sept-11/article70028556.ece",
+        "summary": "Infosys shares surge 4% on buyback announcement, boosting investor confidence in technology stocks amid market headwinds.",
+        "date": "2025-09-09",
+        "time": "05:19 IST"
+      },
+      {
+        "title": "Infosys board to consider share buyback proposal on September 11",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/infosys-board-to-consider-share-buyback-proposal-on-september-11/article70026924.ece",
+        "summary": "The outcome of the meeting would be shared with stock exchanges following the meeting on Thursday, the company said in a notice to the exchanges",
+        "date": "2025-09-08",
+        "time": "15:46 IST"
+      },
+      {
+        "title": "Mid-size IT firms\u2019 wage hikes outstrip tech giants in fight for talent",
+        "link": "https://www.thehindubusinessline.com/info-tech/mid-size-it-firms-wage-hikes-outstrip-tech-giants-in-fight-for-talent/article70026216.ece",
+        "summary": "Mid-size Indian IT companies offer salary hikes up to 11%, surpassing global giants, focusing on niche skills and AI.",
+        "date": "2025-09-08",
+        "time": "14:59 IST"
+      }
+    ],
+    "summary": "The IT sector is experiencing growth, with mid-size companies like COFORGE potentially benefiting from salary hikes and enhanced profitability. Infosys's buyback announcement has also boosted investor sentiment in technology stocks, which may positively impact COFORGE's market perception.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "HINDZINC": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"HINDZINC's market fundamentals show a market cap of 186,885.86 and a current market price of 442.4. The PE ratio is 17.75, indicating it is within the sector's average range. T",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "EICHERMOT": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"EICHERMOT's market cap is 185,521.63 with a CMP of 6761.5. The PE ratio is 45.12, within the sector's slab of 40-50. The stock has seen a 52-week high of 6937.0 and a low of 45",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BAJFINANCE": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"BAJFINANCE has a market cap of 605,447.49 and a current market price of 973.0. With a PE ratio of 34.19, it falls within the sector's average. The stock has shown a growth rate",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "INDHOTEL": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"INDHOTEL has a market cap of approximately 110 billion, with a current market price of 772.4. The PE ratio is 61.67, indicating a high valuation relative to earnings. The stock",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "UNITDSPR": {
+    "news": [
+      {
+        "title": "Q1 Results Highlights: Ashok Leyland, Inox Green Energy, Borosil, IOC, Hindustan Copper up; NAVA, Prakash Pipes down; BGR loss widens, CCD loss narrows",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/q1-results-highlights-ashok-leyland-indian-oil-corporation-vodafone-idea-patanjali-foods-borosil-glenmark-pharma-inox-wind-hindustan-copper-inox-green-energy-bpcl-godrej-properties-samvardhana-muthoot/article69931458.ece",
+        "summary": "Q1 Results Highlights 14th August 2025: Find all the latest updates related to the FY26 Q1 results of Indian Oil Corporation, Ashok Leyland, Vodafone Idea, Patanjali Foods, Glenmark Pharma, IRB Infrastructure Developers, Inox Wind, Hindustan Copper, AstraZene\u2026",
+        "date": "2025-08-14",
+        "time": "03:58 IST"
+      },
+      {
+        "title": "Stock Market Highlights 14 August 2025: Sensex, Nifty end flat after volatile session as investors await outcome of US-Russia talks",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-updates-14-august-2025/article69929676.ece",
+        "summary": "Sensex, Nifty, Share Price Highlights: Benchmark stock indices Sensex and Nifty ended flat in a highly volatile trade on Thursday with investors taking a wait-and-see approach ahead of the US-Russia talks.\n\nExtending gains to the second day, the 30-share BSE \u2026",
+        "date": "2025-08-13",
+        "time": "15:12 IST"
+      },
+      {
+        "title": "Q1 Results Highlights: Muthoot, Godrej, Max Healthcare profits rise; BPCL soars on retail fuel margins, Dredging Corp narrows loss",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/q1-earnings-roundup-muthoot-godrej-max-bpcl-dredging/article69923850.ece",
+        "summary": "Q1 Results Today Live Updates 13th August 2025: Find all the latest updates related to the Q1FY26\u00a0results of Bharat Petroleum Corporation, Max Healthcare Institute Limited, Muthoot Finance, Samvardhana Motherson International, United Spirits, Vishal Mega Mart\u2026",
+        "date": "2025-08-12",
+        "time": "10:52 IST"
+      },
+      {
+        "title": "Share Market Highlights: Sensex ends at 80,235 after 833-point swing; Nifty at 24,487",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-12-august-2025/article69919889.ece",
+        "summary": "Sensex, Nifty updates on 12 August 2025: Indian equity benchmarks closed lower in a volatile Tuesday session, weighed down by blue-chip bank stocks and caution ahead of domestic and US inflation data. The BSE Sensex fell 368.49 points (0.46%) to 80,235.59 aft\u2026",
+        "date": "2025-08-12",
+        "time": "01:24 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"Recent news highlights include Q1 results from various companies, including those in the FMCG sector, but no specific mention of UNITDSPR. Market indices showed volatility with",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BHARTIHEXA": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": null,\n  \"sentiment\": {\n    \"polarity\": null,\n    \"confidence\": 0.0\n  }\n}\n```",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "SBICARD": {
+    "news": [],
+    "summary": "```json\n{\n  \"summary\": \"No news summaries provided for relevance assessment.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confidence\": 0.5\n  }\n}\n```",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "FORTIS": {
+    "news": [
+      {
+        "title": "The new second-hand bookshop that has opened in an old north London funeral parlour",
+        "link": "https://www.timeout.com/london/news/the-new-second-hand-bookshop-that-has-opened-in-an-old-north-london-funeral-parlour-090925",
+        "summary": "A Muswell Hill funeral directors has been converted into a colourful new shop selling pre-loved tomes",
+        "date": "2025-09-09",
+        "time": "14:51 IST"
+      },
+      {
+        "title": "Fortis $FTS Shares Sold by Baird Financial Group Inc.",
+        "link": "https://www.etfdailynews.com/2025/09/08/fortis-fts-shares-sold-by-baird-financial-group-inc/",
+        "summary": "Baird Financial Group Inc. cut its holdings in shares of Fortis (NYSE:FTS \u2013 Free Report) by 5.8% during the first quarter, according to its most recent filing with the Securities & Exchange Commission. The firm owned 32,887 shares of the utilities provider\u2019s \u2026",
+        "date": "2025-09-08",
+        "time": "07:48 IST"
+      },
+      {
+        "title": "Fortis sells Turks and Caicos utility to U.S. private equity fund",
+        "link": "https://biztoc.com/x/97b14bfee62de5f7",
+        "summary": "Fortis Inc. FTS-T has sold the dominant electrical utility in the Turks and Caicos Islands to a U.S. private equity fund, exiting an investment made when domestic politicians flirted with making the Caribbean country a Canadian province.\nLast Wednesday, Forti\u2026",
+        "date": "2025-09-07",
+        "time": "21:39 IST"
+      },
+      {
+        "title": "Punjab CM Bhagwant Mann progressing well: Fortis Hospital",
+        "link": "https://economictimes.indiatimes.com/news/india/punjab-cm-bhagwant-mann-progressing-well-fortis-hospital/articleshow/123745897.cms",
+        "summary": "Bhagwant Mann, Punjab's Chief Minister, is recovering well at Fortis Hospital Mohali. He was admitted on Friday due to exhaustion and a low heart rate. Hospital authorities report his vitals are now normal. A cabinet meeting he was to chair was postponed. Arv\u2026",
+        "date": "2025-09-07",
+        "time": "10:10 IST"
+      },
+      {
+        "title": "Punjab CM Bhagwant Mann showing improvement, under observation: Fortis Hospital",
+        "link": "https://economictimes.indiatimes.com/news/politics-and-nation/punjab-cm-bhagwant-mann-showing-improvement-under-observation-fortis-hospital/articleshow/123735501.cms",
+        "summary": "Bhagwant Mann, Punjab's Chief Minister, is recovering at Fortis Hospital Mohali. He was admitted after complaining of exhaustion and a low heart rate. Hospital officials report his vital signs are stable. Several AAP leaders, including Manish Sisodia, visited\u2026",
+        "date": "2025-09-06",
+        "time": "12:27 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"Fortis Inc. has sold its dominant electrical utility in the Turks and Caicos Islands to a U.S. private equity fund, marking an exit from a previous investment. Additionally, Pu",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ALKEM": {
+    "news": [
+      {
+        "title": "Progesterone Market Size Drives at 12.74% CAGR to Hit USD 5.05 Billion by 2034",
+        "link": "https://www.globenewswire.com/news-release/2025/09/08/3146267/0/en/Progesterone-Market-Size-Drives-at-12-74-CAGR-to-Hit-USD-5-05-Billion-by-2034.html",
+        "summary": "The global progesterone market is projected to grow from USD 1.72 billion in 2025 to expect USD 5.05 billion by 2034, registering a CAGR of 12.74% over the forecast period. The global progesterone market is projected to grow from USD 1.72 billion in 2025 to e\u2026",
+        "date": "2025-09-08",
+        "time": "15:00 IST"
+      },
+      {
+        "title": "Acetaminophen Market Trends and Forecasts, 2023-2024 & 2025-2033 | Rising OTC Demand, Wider Access to Essential Medicines, and Growth in Combination Therapies Drive Expansion",
+        "link": "https://www.globenewswire.com/news-release/2025/09/05/3145154/28124/en/Acetaminophen-Market-Trends-and-Forecasts-2023-2024-2025-2033-Rising-OTC-Demand-Wider-Access-to-Essential-Medicines-and-Growth-in-Combination-Therapies-Drive-Expansion.html",
+        "summary": "The global acetaminophen market is set to grow at a CAGR of 4.5% from 2025-2033, driven by continued demand for OTC pain relief and expanding access to essential medicines. Widely used across age groups for pain and fever, its usage in combination therapies a\u2026",
+        "date": "2025-09-05",
+        "time": "09:53 IST"
+      },
+      {
+        "title": "Alkem's Enzene powers into US with $70 m investment",
+        "link": "https://economictimes.indiatimes.com/industry/healthcare/biotech/alkems-enzene-powers-into-us-with-70-m-investment/articleshow/123683410.cms",
+        "summary": "Enzene Biosciences, an Alkem Labs subsidiary, has inaugurated a new US manufacturing plant. The facility is located in New Jersey. This venture represents a $70 million investment. It aligns with calls to boost local pharma manufacturing. Enzene's technology \u2026",
+        "date": "2025-09-03",
+        "time": "18:19 IST"
+      },
+      {
+        "title": "Wellbeing Nutrition up for sale: Top FMCG, pharma firms sounded out",
+        "link": "https://www.livemint.com/companies/news/wellbeing-nutrition-acquisition-hindustan-unilever-hul-fireside-ventures-strategic-sale-pharma-companies-fmcg-11756471234640.html",
+        "summary": "The deal could value the company, backed by Hindustan Unilever and Fireside Ventures, at around  \u20b91,500-1,600 crore.",
+        "date": "2025-08-29",
+        "time": "14:02 IST"
+      },
+      {
+        "title": "Markets to deliver 7-8%, GST cuts could spark consumption revival: HDFC Sec\u2019s Varun Lohchab",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/markets-to-deliver-7-8-gst-cuts-could-spark-consumption-revival-hdfc-secs-varun-lohchab/articleshow/123519739.cms",
+        "summary": "HDFC Sec\u2019s Varun Lohchab sees Indian markets delivering steady but modest returns, with earnings growth sustaining in double digits and consumption set to recover gradually aided by GST and tax reforms.",
+        "date": "2025-08-26",
+        "time": "07:05 IST"
+      }
+    ],
+    "summary": "Alkem Labs' subsidiary, Enzene Biosciences, has opened a new $70 million manufacturing plant in New Jersey, enhancing local pharma production. The global progesterone market is expected to grow significantly, while the acetaminophen market will see steady demand. Overall, Indian markets are projected to deliver modest returns with sustained earnings growth.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85
+    }
+  },
+  "LT": {
+    "news": [
+      {
+        "title": "JOHNBULL \u76e3\u4fee\u300cUNION HERCULES MADE\uff08\u30e6\u30cb\u30aa\u30f3 \u30d8\u30e9\u30af\u30ec\u30b9 \u30e1\u30a4\u30c9\uff09\u300d\u306e2025\u5e74\u79cb\u51ac\u30b3\u30ec\u30af\u30b7\u30e7\u30f3LOOKBOOK\u516c\u958b",
+        "link": "https://prtimes.jp/main/html/rd/p/000000249.000061295.html",
+        "summary": "[\u682a\u5f0f\u4f1a\u793e\u30b8\u30e7\u30f3\u30d6\u30eb]\n[\u753b\u50cf1: https://prcdn.freetls.fastly.net/release_image/61295/249/61295-249-008bd93d1d661f6a848eca3469ad4695-1081x1921.jpg?width=536&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&...",
+        "date": "2025-09-10",
+        "time": "05:36 IST"
+      },
+      {
+        "title": "Show HN: Nixite \u2013 automatically install all your Linux software unattendedly",
+        "link": "https://github.com/aspizu/nixite",
+        "summary": "Nixite generates a bash script to automatically install all your Linux software unattendedly. Nixite prevents prompts and picks the best installation method. Nixite supports Ubuntu-based systems and Arch-based systems. Nixite installs a nixite-updater script \u2026",
+        "date": "2025-09-10",
+        "time": "05:20 IST"
+      },
+      {
+        "title": "The Tech Bro Murders S01E01 1080p DISC WEB-DL H264-RAWR",
+        "link": "https://post.rlsbb.cc/the-tech-bro-murders-s01e01-1080p-disc-web-dl-h264-rawr/",
+        "summary": "The pressure of Silicon Valley turns dreamers dark, Lt. Sandra Brown uncovers murdered tech tycoons and millionaire killers.Season 1, Episode 01 \u2013 \u201cKiller Code\u201dPolice have a puzzle to solve when they find a gifted programmer and a jilted lover at the scene of\u2026",
+        "date": "2025-09-10",
+        "time": "05:05 IST"
+      },
+      {
+        "title": "The Tech Bro Murders S01E01 1080p DISC WEB-DL H264-RAWR",
+        "link": "https://post.rlsbb.ru/the-tech-bro-murders-s01e01-1080p-disc-web-dl-h264-rawr/",
+        "summary": "The pressure of Silicon Valley turns dreamers dark, Lt. Sandra Brown uncovers murdered tech tycoons and millionaire killers.Season 1, Episode 01 \u2013 \u201cKiller Code\u201dPolice have a puzzle to solve when they find a gifted programmer and a jilted lover at the scene of\u2026",
+        "date": "2025-09-10",
+        "time": "04:54 IST"
+      },
+      {
+        "title": "Little useless-useful R functions \u2013 Markov babbler",
+        "link": "https://www.r-bloggers.com/2025/09/little-useless-useful-r-functions-markov-babbler/",
+        "summary": "This one is named, yes, you guessed it, after Markov chains.  The babbler is there to connotate the simplicity of useless R function. It\u2019s simple calculation of probability of words chaining and drawing the multiple times appeared chained words\u2026Read more \u203a\n\u2026",
+        "date": "2025-09-10",
+        "time": "04:22 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news items provided do not relate to LT's construction sector or financial performance. They cover unrelated topics such as software installation, a fictional crime series,",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "LTIM": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:06 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not relevant to LTIM's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "HINDALCO": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:07 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not relevant to HINDALCO's financial performance or market conditions.\",\n  \"sentiment\": {\n    \"polarity\": \"neut",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "DABUR": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:07 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue related to request limits, which does not pertain to DABUR's business or market performance.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BAJAJHLDNG": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not relevant to BAJAJHLDNG's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity\": \"ne",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "SHRIRAMFIN": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not relevant to SHRIRAMFIN's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity\": \"ne",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "HCLTECH": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not directly relevant to HCLTECH's financial performance or operations.\",\n  \"sentiment\": {\n    \"polarity\": \"neu",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ADANIPOWER": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for requests, which is not relevant to ADANIPOWER's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity\": \"neutra",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "MAXHEALTH": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news regarding a rate limit error for developer accounts is not relevant to MAXHEALTH's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\": \"neutra",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "IDBI": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news about rate limiting for developer accounts is irrelevant to IDBI's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    \"confide",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "IRFC": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for requests, which is not relevant to IRFC's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\": \"neutral\",\n    ",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "HEROMOTOCO": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not relevant to HEROMOTOCO's financial performance or market conditions.\",\n  \"sentiment\": {\n    \"polarity\": \"ne",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "BSE": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:18 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not directly relevant to BSE's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity\": \"",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "PATANJALI": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:19 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a rate limit error for API requests, which is not relevant to PATANJALI's financial performance or market activities.\",\n  \"sentiment\": {\n    \"polarity\": \"neu",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "HAL": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:20 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue regarding API request limits, which is not relevant to HAL's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity\": \"",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "SWIGGY": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:20 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue related to API rate limits, which is not directly relevant to SWIGGY's financial performance or market position.\",\n  \"sentiment\": {\n    \"po",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "ICICIGI": {
+    "news": [
+      {
+        "title": "News fetch failed",
+        "link": "",
+        "summary": "Error 429: {\"status\":\"error\",\"code\":\"rateLimited\",\"message\":\"You have made too many requests recently. Developer accounts are limited to 100 requests over a 24 hour period (50 requests available every 12 hours).",
+        "date": "2025-09-11",
+        "time": "11:20 IST"
+      }
+    ],
+    "summary": "```json\n{\n  \"summary\": \"The news indicates a technical issue with request limits, which is not directly relevant to ICICIGI's financial performance or market position.\",\n  \"sentiment\": {\n    \"polarity",
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5
+    }
+  },
+  "symbol::HDFCBANK": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news does not pertain to HDFCBANK specifically."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T06:49:31.436058Z"
+  },
+  "symbol::COFORGE": {
+    "news": [
+      {
+        "title": "Infosys board to consider share buyback proposal on September 11",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/infosys-board-to-consider-share-buyback-proposal-on-september-11/article70026924.ece",
+        "summary": "The outcome of the meeting would be shared with stock exchanges following the meeting on Thursday, the company said in a notice to the exchanges",
+        "date": "2025-09-08",
+        "time": "15:46 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "A midcap stock surges up to 22,344% since last Ganesh Chaturthi; 32 others zoom up to 2,557%",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/a-midcap-stock-surges-up-to-22344-since-last-ganesh-chaturthi-32-others-zoom-up-to-2557/articleshow/123539486.cms",
+        "summary": "Since last Ganesh Chaturthi, 33 stocks delivered significant returns. Elitecon International led with substantial growth. Kothari Industrial Corporation and Colab Platforms also saw major surges. Several other stocks, including Paytm, experienced gains. Nifty\u2026",
+        "date": "2025-08-27",
+        "time": "05:49 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "This midcap, Paytm among 33 stocks that surged up to 22,344% since last Ganesh Chaturthi",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/this-midcap-paytm-among-33-stocks-that-surged-up-to-22344-since-last-ganesh-chaturthi/articleshow/123539277.cms",
+        "summary": "As India celebrates Ganesh Chaturthi, a retrospective analysis reveals impressive stock market performances. Over the past year, 33 stocks have delivered remarkable returns, with Elitecon International leading at 22,344%. While the Nifty index experienced flu\u2026",
+        "date": "2025-08-27",
+        "time": "05:37 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Stocks in news: Tata Motors, ICICI Bank, Voltas, IDFC First Bank, Coforge",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-tata-motors-icici-bank-voltas-idfc-first-bank-coforge/articleshow/123225993.cms",
+        "summary": "The market experienced a decline, reversing the gains from the prior session, resulting in a loss of approximately one percent. Tata Motors' Q1 consolidated net profit decreased by 63%, while ICICI Bank raised the minimum balance for new savings accounts. Vol\u2026",
+        "date": "2025-08-11",
+        "time": "01:17 IST",
+        "source": "The Times of India"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news items do not specifically mention COFORGE or its performance."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T06:49:35.008987Z"
+  },
+  "sector::Top Indian Market News": {
+    "sector": "Top Indian Market News",
+    "news": [
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Indian Derivatives Market in Spotlight as Jane Street vs. SEBI Court Battle Begins",
+        "link": "https://financialpost.com/pmn/business-pmn/indian-derivatives-market-in-spotlight-as-jane-street-vs-sebi-court-battle-begins",
+        "summary": "Before the trading day starts we bring you a digest of the key news and events that are likely to move markets. Today we look at:",
+        "date": "2025-09-09",
+        "time": "03:25 IST",
+        "source": "Financial Post"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rises 314 pts, Nifty tops 24,850; Infosys jumps 5% on buyback buzz",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-9-september-2025/article70026610.ece",
+        "summary": "Sensex, Nifty updates on 9 Sept 2025: The Sensex gained 314 points to close at 81,101 and the Nifty ended 95 points higher at 24,869 on Tuesday, supported by IT stocks and hopes of a U.S. Fed rate cut. Infosys surged over 5% after announcing a board meet to c\u2026",
+        "date": "2025-09-09",
+        "time": "01:28 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Pre-market action: Here's the trade setup for today's session",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/pre-market-action-heres-the-trade-setup-for-todays-session/articleshow/123770188.cms",
+        "summary": "Indian stock markets closed slightly higher after a volatile trading session, with investors awaiting key inflation data from India and the US. These figures are expected to influence the US Federal Reserve's monetary policy decisions. The rupee strengthened,\u2026",
+        "date": "2025-09-09",
+        "time": "00:41 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "T LOunge for September 8th 2025",
+        "link": "https://tomandlorenzo.com/2025/09/t-lounge-for-september-8th-2025/",
+        "summary": "Canto Bar & Kitchen, Vikhroli, Mumbai \u2013 India Darlings, we\u2019re feeling the need for a bright and airy sort of LOunge; not just because it\u2019s MONDAY but also because the world conspired to produce an astonishing amount of celebrity style content while your two m\u2026",
+        "date": "2025-09-08",
+        "time": "13:30 IST",
+        "source": "tomandlorenzo.com"
+      },
+      {
+        "title": "Forbes Asia 20th Anniversary Retrospective",
+        "link": "https://www.forbes.com/sites/forbesasiateam/2025/09/07/forbes-asia-20th-anniversary-retrospective/",
+        "summary": "We highlight noteworthy cover stories of tycoons and their companies that have made their mark in the region over the past two decades.",
+        "date": "2025-09-08",
+        "time": "01:30 IST",
+        "source": "Forbes"
+      },
+      {
+        "title": "Share Market Highlights: Sensex, Nifty end higher; autos and steel shine, IT drags",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-8-september-2025/article69796834.ece",
+        "summary": "Sensex, Nifty updates on 8 Sept 2025: The Sensex ended marginally higher on Monday, rising 76.54 points, or 0.09%, to close at 80,787.30 after touching an intraday high of 81,171.38. The Nifty 50 gained 32.15 points, or 0.13%, to settle at 24,773.15. Gains we\u2026",
+        "date": "2025-09-08",
+        "time": "01:25 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Stocks in news: Hyundai India, Vedanta, Adani Power, Tata Motors, Aurobindo Pharma",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-hyundai-india-vedanta-adani-power-tata-motors-aurobindo-pharma/articleshow/123749047.cms",
+        "summary": "Indian markets remained mostly stable on Friday, with several companies making headlines. Hyundai India will reduce prices following GST reforms, while Adani Power will develop a hydroelectric project in Bhutan. Vedanta's bid for Jaiprakash Associates include\u2026",
+        "date": "2025-09-08",
+        "time": "00:31 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Tale of two regulators: Why the market loves new RBI, Sebi chiefs",
+        "link": "https://www.livemint.com/industry/rbi-sebi-new-chiefs-sanjay-malhotra-tuhin-kanta-pandey-india-financial-regulation-11757241150712.html",
+        "summary": "Shaktikanta Das, the former RBI governor, had tightened the screws on fintechs, non-bank financiers and banks. Madhabi Puri Buch, at Sebi, had taken the mutual fund industry, brokerages and AIFs to task. Now, Sanjay Malhotra and Tuhin Kanta Pandey are going a\u2026",
+        "date": "2025-09-07",
+        "time": "11:30 IST",
+        "source": "Livemint"
+      },
+      {
+        "title": "Economic Digest: Nepal\u2019s Business News in a Snap",
+        "link": "https://english.khabarhub.com/2025/07/494679/",
+        "summary": "KATHMANDU: Economic Digest offers a concise yet comprehensive overview of significant business happenings in Nepal, presented in easily digestible summaries. Nepal\u2019s economy is facing simultaneous pressures from natural disasters, market volatility, and regul\u2026",
+        "date": "2025-09-07",
+        "time": "02:15 IST",
+        "source": "Khabarhub.com"
+      }
+    ],
+    "summary": "Indian equity benchmarks rose on optimism over US-India trade talks and potential US Federal Reserve rate cuts. The Sensex and Nifty gained points, supported by IT stocks and positive market sentiment ahead of key inflation data releases.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.9,
+      "reason": "The news highlights market gains and positive investor sentiment driven by trade talks and expected monetary policy changes."
+    },
+    "evidence": [
+      "Sensex rose 323.83 points to 81,425.15",
+      "Nifty gained 95 points to 24,869",
+      "Optimism over US Federal Reserve rate cut"
+    ],
+    "last_fetched": "2025-09-11T07:23:37.935831Z"
+  },
+  "sector::IT": {
+    "sector": "IT",
+    "news": [
+      {
+        "title": "TaskUs (NASDAQ:TASK) Downgraded by Morgan Stanley to Equal Weight",
+        "link": "https://www.etfdailynews.com/2025/09/10/taskus-nasdaqtask-downgraded-by-morgan-stanley-to-equal-weight/",
+        "summary": "Morgan Stanley cut shares of TaskUs (NASDAQ:TASK \u2013 Free Report) from an overweight rating to an equal weight rating in a report issued on Tuesday morning, MarketBeat.com reports. The brokerage currently has $16.50 price objective on the stock, down from their\u2026",
+        "date": "2025-09-10",
+        "time": "06:46 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Oppenheimer Forecasts Strong Price Appreciation for Agilysys (NASDAQ:AGYS) Stock",
+        "link": "https://www.etfdailynews.com/2025/09/10/oppenheimer-forecasts-strong-price-appreciation-for-agilysys-nasdaqagys-stock/",
+        "summary": "Agilysys (NASDAQ:AGYS \u2013 Free Report) had its price target boosted by Oppenheimer from $120.00 to $125.00 in a research report sent to investors on Tuesday morning, Marketbeat.com reports. The firm currently has an outperform rating on the software maker\u2019s sto\u2026",
+        "date": "2025-09-10",
+        "time": "06:46 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Devina Mehra: What does \u2018merit\u2019 mean? And how it relates to investing",
+        "link": "https://www.livemint.com/opinion/online-views/inequality-british-museum-gender-equality-merit-vs-reservation-caste-discrimination-privilege-investing-portfolio-nifty-11757419673766.html",
+        "summary": "In investing, as in life, we should attain clarity on whether success is better attributed to our skills or our luck. What is parity? What is privilege? These are pressing questions.",
+        "date": "2025-09-10",
+        "time": "06:30 IST",
+        "source": "Livemint"
+      },
+      {
+        "title": "September US rate cut looks certain, inflation data holds the key: Ed Yardeni",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/september-us-rate-cut-looks-certain-inflation-data-holds-the-key-ed-yardeni/articleshow/123801889.cms",
+        "summary": "Economist Ed Yardeni suggests the Fed's September rate cut hinges on upcoming inflation data; hotter data points to a 25 basis point cut, while cooler data could prompt a 50 basis point reduction. He cautions lower rates won't solve labor shortages and might \u2026",
+        "date": "2025-09-10",
+        "time": "06:26 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Govt panel pushes for sweeping reform, stricter laws to fight fake news, calls it direct threat to democracy",
+        "link": "https://economictimes.indiatimes.com/news/india/govt-panel-pushes-for-sweeping-reform-stricter-laws-to-fight-fake-news-calls-it-direct-threat-to-democracy/articleshow/123801878.cms",
+        "summary": "A parliamentary committee has pushed for stricter measures to combat fake news, calling it a threat to public order and democracy. Recommendations include amending penal provisions, increasing fines and mandating fact-checking mechanisms across media platform\u2026",
+        "date": "2025-09-10",
+        "time": "06:25 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Not a market to go bargain-hunting; earnings to drive market recovery, says InCred\u2019s Aditya Sood",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/not-a-market-to-go-bargain-hunting-earnings-to-drive-market-recovery-says-increds-aditya-sood/articleshow/123801708.cms",
+        "summary": "InCred Asset's Aditya Sood suggests Indian markets are poised for a comeback, hinging on earnings growth. Despite recent flat returns, potential US Federal Reserve rate cuts and a favorable bond spread create a supportive environment. Sood is cautiously optim\u2026",
+        "date": "2025-09-10",
+        "time": "06:17 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "IT stocks rally up to 8%: Here\u2019s what is fueling the surge",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/it-stocks-rally-up-to-8-heres-what-is-fueling-the-surge/articleshow/123801466.cms",
+        "summary": "Indian IT stocks continued their rebound on Tuesday, with the Nifty IT index posting gains for the second straight session. Broad-based buying lifted both large- and mid-cap stocks, driven by renewed sector optimism.",
+        "date": "2025-09-10",
+        "time": "06:14 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Deepfakes are rewriting the rules of geopolitics",
+        "link": "https://www.helpnetsecurity.com/2025/09/10/deepfakes-and-misinformation-in-geopolitics/",
+        "summary": "Deception and media manipulation have always been part of warfare, but AI has taken them to a new level. Entrust reports that deepfakes were created every five minutes in 2024, while the European Parliament estimates that 8 million will circulate across the E\u2026",
+        "date": "2025-09-10",
+        "time": "06:00 IST",
+        "source": "Help Net Security"
+      },
+      {
+        "title": "TaskUs (NASDAQ:TASK) Shares Gap Down Following Analyst Downgrade",
+        "link": "https://www.etfdailynews.com/2025/09/10/taskus-nasdaqtask-shares-gap-down-following-analyst-downgrade/",
+        "summary": "TaskUs, Inc. (NASDAQ:TASK \u2013 Get Free Report) shares gapped down prior to trading on Tuesday after Morgan Stanley downgraded the stock from an overweight rating to an equal weight rating. The stock had previously closed at $18.21, but opened at $17.56. Morgan \u2026",
+        "date": "2025-09-10",
+        "time": "05:43 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Dev Accelerator IPO Fully Subscribed On Day One - Check GMP, Other Details",
+        "link": "https://www.ndtvprofit.com/ipos/dev-accelerator-ipo-day-one-check-subscription-status-gmp-and-more",
+        "summary": "Dev Accelerator Ltd.'s initial public offering was fully subscribed within an hour of launch on Wednesday. The IPO is entirely a fresh issue of 2.47 crore equity shares worth Rs 143 crore at the upper end of the price band. The company has set the price band \u2026",
+        "date": "2025-09-10",
+        "time": "05:17 IST",
+        "source": "Ndtvprofit.com"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news items do not provide specific insights or developments directly impacting the IT sector."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T06:52:44.884241Z"
+  },
+  "sector::Automobile and Auto Components": {
+    "sector": "Automobile and Auto Components",
+    "news": [
+      {
+        "title": "Auto dealers urge PM for relief on \u20b92,500-cr cess credits under GST 2.0",
+        "link": "https://economictimes.indiatimes.com/industry/auto/auto-news/auto-dealers-urge-pm-for-relief-on-2500-cr-cess-credits-under-gst-2-0/articleshow/123800142.cms",
+        "summary": "Automobile dealers are urgently seeking Prime Minister Modi's intervention to prevent the lapse of \u20b92,500 crore in compensation cess credits with the upcoming GST regime changes. Fada warns of severe financial strain on dealerships, impacting working capital,\u2026",
+        "date": "2025-09-10",
+        "time": "04:53 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Head to Head Comparison: Bridgestone (OTCMKTS:BRDCY) & BYD (OTCMKTS:BYDDY)",
+        "link": "https://www.etfdailynews.com/2025/09/06/head-to-head-comparison-bridgestone-otcmktsbrdcy-byd-otcmktsbyddy/",
+        "summary": "Bridgestone (OTCMKTS:BRDCY \u2013 Get Free Report) and BYD (OTCMKTS:BYDDY \u2013 Get Free Report) are both large-cap auto/tires/trucks companies, but which is the better stock? We will compare the two companies based on the strength of their profitability, dividends, v\u2026",
+        "date": "2025-09-06",
+        "time": "07:16 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Ola Electric Share Price Live: Shares rise nearly 5% in early trade",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/ola-stocks-ola-electric-mobility-share-price-live-updates/article70002592.ece",
+        "summary": "Ola stocks today, Ola Electric Mobility share price live updates: Shares of Ola Electric continue gaining momentum. The stock had hit a record low in July 2025, and rebounded about 31 per cent in August \u2014 the biggest monthly rally since listing.  Last week, t\u2026",
+        "date": "2025-09-02",
+        "time": "04:22 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Ola Electric shares jump 15% in two sessions on PLI certification for its Gen 3 scooters",
+        "link": "https://www.moneycontrol.com/news/business/markets/ola-electric-shares-jump-15-in-two-sessions-on-pli-certification-for-its-gen-3-scooters-13495442.html",
+        "summary": "Ola Electric share price: The stock has now recovered nearly 41% from its 52-week low in just over a month.",
+        "date": "2025-08-28",
+        "time": "07:26 IST",
+        "source": "Moneycontrol"
+      },
+      {
+        "title": "Ola Electric's Top-Selling Gen 3 Scooters Qualify For Benefits Under PLI Scheme",
+        "link": "https://www.ndtvprofit.com/business/ola-electrics-top-selling-gen-3-scooters-qualify-for-benefits-under-pli-scheme",
+        "summary": "Ola Electric Mobility Ltd. on Tuesday said it is now eligible for benefits under the government's Production Linked Incentive (PLI) scheme for its top selling Gen 3 scooter portfolio. S1 Pro Sport deliveries are set to commence in January 2026, while deliveri\u2026",
+        "date": "2025-08-26",
+        "time": "07:38 IST",
+        "source": "Ndtvprofit.com"
+      },
+      {
+        "title": "Share Market Highlights: US tariffs on Indian goods drag markets; Sensex, Nifty fall over 1%",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-26-aug-2025/article69975262.ece",
+        "summary": "Sensex, Nifty updates on 26 Aug 2025: Indian equity markets closed sharply lower on Tuesday as global headwinds and fresh US trade measures rattled sentiment. The BSE Sensex fell 849 points, or 1.04%, to 80,786, while the NSE Nifty50 lost 256 points, or 1.02%\u2026",
+        "date": "2025-08-26",
+        "time": "01:31 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Automotive Key Blank Market 2025 Driven by Smart Key Adoption to Reach USD 9.67 Billion by 2034",
+        "link": "https://www.globenewswire.com/news-release/2025/08/11/3131026/0/en/Automotive-Key-Blank-Market-2025-Driven-by-Smart-Key-Adoption-to-Reach-USD-9-67-Billion-by-2034.html",
+        "summary": "According to Towards Automotive consultants, the global automotive key blank market is projected to reach approximately USD 9.67 billion by 2034, increasing from USD 6.00 billion in 2024, at a CAGR of 4.70% during the forecast period 2025 to 2034. According t\u2026",
+        "date": "2025-08-11",
+        "time": "14:00 IST",
+        "source": "GlobeNewswire"
+      }
+    ],
+    "summary": "Automobile dealers are urging Prime Minister Modi to intervene to prevent a loss of \u20b92,500 crore in compensation cess credits due to upcoming GST changes, which could severely impact dealership working capital. Ola Electric shares have rebounded significantly, aided by eligibility for government incentives.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.75,
+      "reason": "The news highlights financial strain on dealerships and market volatility, indicating a challenging environment for the sector."
+    },
+    "evidence": [
+      "Dealers seek intervention to prevent \u20b92,500 crore loss",
+      "Ola Electric shares rebounded but faced a record low",
+      "Indian equity markets closed sharply lower, affecting sentiment"
+    ],
+    "last_fetched": "2025-09-11T06:53:03.848812Z"
+  },
+  "sector::Information Technology": {
+    "sector": "Information Technology",
+    "news": [
+      {
+        "title": "Comerica Bank Has $216,000 Stake in Xerox Holdings Co. $XRX",
+        "link": "https://www.etfdailynews.com/2025/09/10/comerica-bank-has-216000-stake-in-xerox-holdings-co-xrx/",
+        "summary": "Comerica Bank lowered its stake in shares of Xerox Holdings Co. (NYSE:XRX \u2013 Free Report) by 56.5% in the first quarter, Holdings Channel.com reports. The firm owned 44,755 shares of the information technology services provider\u2019s stock after selling 58,205 sha\u2026",
+        "date": "2025-09-10",
+        "time": "07:14 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Govt panel pushes for sweeping reform, stricter laws to fight fake news, calls it direct threat to democracy",
+        "link": "https://economictimes.indiatimes.com/news/india/govt-panel-pushes-for-sweeping-reform-stricter-laws-to-fight-fake-news-calls-it-direct-threat-to-democracy/articleshow/123801878.cms",
+        "summary": "A parliamentary committee has pushed for stricter measures to combat fake news, calling it a threat to public order and democracy. Recommendations include amending penal provisions, increasing fines and mandating fact-checking mechanisms across media platform\u2026",
+        "date": "2025-09-10",
+        "time": "06:25 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Dev Accelerator IPO Fully Subscribed On Day One - Check GMP, Other Details",
+        "link": "https://www.ndtvprofit.com/ipos/dev-accelerator-ipo-day-one-check-subscription-status-gmp-and-more",
+        "summary": "Dev Accelerator Ltd.'s initial public offering was fully subscribed within an hour of launch on Wednesday. The IPO is entirely a fresh issue of 2.47 crore equity shares worth Rs 143 crore at the upper end of the price band. The company has set the price band \u2026",
+        "date": "2025-09-10",
+        "time": "05:17 IST",
+        "source": "Ndtvprofit.com"
+      },
+      {
+        "title": "Plenary session of the 10th Eastern Economic Forum",
+        "link": "https://www.globalsecurity.org/wmd/library/news/russia/2025/09/russia-250905-kremlin03.htm",
+        "summary": "Vladimir Putin took part in the 10th Eastern Economic Forum.",
+        "date": "2025-09-09",
+        "time": "09:16 IST",
+        "source": "Globalsecurity.org"
+      },
+      {
+        "title": "Financial Contrast: Bridgeline Digital (NASDAQ:BLIN) vs. Upwork (NASDAQ:UPWK)",
+        "link": "https://www.etfdailynews.com/2025/09/09/financial-contrast-bridgeline-digital-nasdaqblin-vs-upwork-nasdaqupwk/",
+        "summary": "Bridgeline Digital (NASDAQ:BLIN \u2013 Get Free Report) and Upwork (NASDAQ:UPWK \u2013 Get Free Report) are both computer and technology companies, but which is the better stock? We will compare the two companies based on the strength of their institutional ownership, \u2026",
+        "date": "2025-09-09",
+        "time": "08:16 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Principal Financial Group (NASDAQ:PFG) vs. Ping An Insurance Co. of China (OTCMKTS:PNGAY) Critical Contrast",
+        "link": "https://www.etfdailynews.com/2025/09/09/principal-financial-group-nasdaqpfg-vs-ping-an-insurance-co-of-china-otcmktspngay-critical-contrast/",
+        "summary": "Ping An Insurance Co. of China (OTCMKTS:PNGAY \u2013 Get Free Report) and Principal Financial Group (NASDAQ:PFG \u2013 Get Free Report) are both large-cap finance companies, but which is the better stock? We will contrast the two businesses based on the strength of the\u2026",
+        "date": "2025-09-09",
+        "time": "07:13 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "MosChip Technologies shares slide 10% after rallying 59% in 7 days. Should you buy the dip?",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/moschip-technologies-shares-slide-10-after-rallying-59-in-7-days-should-you-buy-the-dip/articleshow/123779769.cms",
+        "summary": "MosChip Technologies shares tumbled 10% on Tuesday following a 59% rally in seven sessions, driven by India\u2019s semiconductor push and strong volumes. While technical indicators suggest overbought conditions, analysts say long-term investors can consider using \u2026",
+        "date": "2025-09-09",
+        "time": "06:17 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Sale bots at work: Online marketplaces, retailers turn to AI this festive season",
+        "link": "https://economictimes.indiatimes.com/tech/artificial-intelligence/sale-bots-at-work-online-marketplaces-retailers-turn-to-ai-this-festive-season/articleshow/123773047.cms",
+        "summary": "Ecommerce firms are betting on generative AI to forecast demand, personalise shopping and streamline logistics. The coming festive quarter will reveal if the tech is truly battle-ready",
+        "date": "2025-09-09",
+        "time": "00:30 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "U.S. Global Investors Announces Fiscal Year 2025 Results and Strategic International ETF Listings for GoGold in Mexico and Colombia",
+        "link": "https://www.globenewswire.com/news-release/2025/09/08/3146440/0/en/U-S-Global-Investors-Announces-Fiscal-Year-2025-Results-and-Strategic-International-ETF-Listings-for-GoGold-in-Mexico-and-Colombia.html",
+        "summary": "SAN ANTONIO, Sept. 08, 2025 (GLOBE NEWSWIRE) -- U.S. Global Investors, Inc. (NASDAQ: GROW) (the \u201cCompany\u201d), a registered investment advisory firm1 with deep expertise in global markets and specialized sectors from gold mining to airlines, today announced a ne\u2026",
+        "date": "2025-09-08",
+        "time": "20:05 IST",
+        "source": "GlobeNewswire"
+      },
+      {
+        "title": "Polymers Market Size to Worth USD 1,351.59 Billion by 2034",
+        "link": "https://www.globenewswire.com/news-release/2025/09/08/3146252/0/en/Polymers-Market-Size-to-Worth-USD-1-351-59-Billion-by-2034.html",
+        "summary": "According to Towards Chemical and Materials, the global polymers market size was reached at USD 796.53 billion in 2024 and is expected to be worth around USD 1,351.59 billion by 2034, growing at a compound annual growth rate (CAGR) of 5.43% over the forecast \u2026",
+        "date": "2025-09-08",
+        "time": "14:40 IST",
+        "source": "GlobeNewswire"
+      }
+    ],
+    "summary": "Comerica Bank significantly reduced its stake in Xerox Holdings by 56.5%, indicating potential concerns about the company's performance. Additionally, comparisons between Bridgeline Digital and Upwork highlight competitive dynamics in the information technology sector.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.7,
+      "reason": "The reduction in stake by Comerica Bank suggests a lack of confidence in Xerox's future performance."
+    },
+    "evidence": [
+      "Comerica Bank lowered its stake in Xerox by 56.5%.",
+      "Bridgeline Digital and Upwork are compared, indicating competitive pressures.",
+      "Xerox's performance may be questioned due to significant stake reduction."
+    ],
+    "last_fetched": "2025-09-11T07:23:52.224415Z"
+  },
+  "sector::Banking": {
+    "sector": "Banking",
+    "news": [
+      {
+        "title": "IT stocks rally up to 8%: Here\u2019s what is fueling the surge",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/it-stocks-rally-up-to-8-heres-what-is-fueling-the-surge/articleshow/123801466.cms",
+        "summary": "Indian IT stocks continued their rebound on Tuesday, with the Nifty IT index posting gains for the second straight session. Broad-based buying lifted both large- and mid-cap stocks, driven by renewed sector optimism.",
+        "date": "2025-09-10",
+        "time": "06:14 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Yes Bank shares in focus as RBI clears board restructuring linked to Sumitomo-SBI share agreement",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/yes-bank-shares-in-focus-as-rbi-clears-board-restructuring-linked-to-sumitomo-sbi-share-agreement/articleshow/123798870.cms",
+        "summary": "Yes Bank shares: The lender obtained approval from the Reserve Bank of India (RBI) for changes to its Articles of Association. These changes are associated with an important strategic partnership between Sumitomo Mitsui Banking Corporation (SMBC) and the Stat\u2026",
+        "date": "2025-09-10",
+        "time": "03:29 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "GST Reforms: How Life-Saving, Imported Drugs For Cancer, Autoimmune, Rare Diseases Are Now Cheaper",
+        "link": "https://www.news18.com/business/gst-reforms-how-life-saving-imported-drugs-for-cancer-autoimmune-rare-diseases-are-now-cheaper-9561133.html",
+        "summary": "While GST cuts do not make many expensive therapies easily affordable even now, they do bring patients a little closer to accessing them",
+        "date": "2025-09-10",
+        "time": "02:46 IST",
+        "source": "News18"
+      },
+      {
+        "title": "Rapido overtakes Uber, Ola; Urban Company's pre-IPO raise",
+        "link": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/rapido-overtakes-uber-ola-cyber-cover-gains-ground/articleshow/123797555.cms",
+        "summary": "Happy Wednesday! Rapido's rise has made larger rivals Uber react. This and more in today's ETtech Morning Dispatch.",
+        "date": "2025-09-10",
+        "time": "01:37 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "NAB to Cut 410 Support Roles, Shift Some Banking Work to India",
+        "link": "https://biztoc.com/x/a4cc62876c4c2ec4",
+        "summary": "{ window.open(this.href, '_blank'); }, 200); return false;\"&gt;Why did the US job growth get revised down sharply? { window.open(this.href, '_blank'); }, 200); return false;\"&gt;How will Supreme Cour\u2026 [+796 chars]",
+        "date": "2025-09-10",
+        "time": "00:13 IST",
+        "source": "Biztoc.com"
+      },
+      {
+        "title": "Japan\u2019s Sumitomo Mitsui to exit Kotak ahead of Yes Bank stake purchase",
+        "link": "https://www.livemint.com/industry/banking/smbc-to-exit-kotak-bank-stake-after-yes-bank-deal-approval-sumitomo-mitsui-11757428742859.html",
+        "summary": "The foreign lender will sell its entire 1.65% stake in Kotak Bank in a block deal worth at least  \u20b96,166 crore, according to deal terms. SMBC is likely selling the stake to avoid conflict of interest as it has received RBI's approval to acquire nearly 25% in \u2026",
+        "date": "2025-09-09",
+        "time": "15:56 IST",
+        "source": "Livemint"
+      },
+      {
+        "title": "NSE appoints Srinivas Injeti as Chairman of company's board",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/nse-appoints-srinivas-lnjeti-as-chairman-of-companys-board/articleshow/123786777.cms",
+        "summary": "The National Stock Exchange (NSE) has appointed retired IAS officer Srinivas Injeti as its new Chairperson. Backed by SEBI approval, Injeti brings four decades of regulatory, governance, and financial services experience, including leading reforms in insolven\u2026",
+        "date": "2025-09-09",
+        "time": "12:19 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "3 Dividend Stocks To Consider With Up To 7.5% Yield",
+        "link": "https://finance.yahoo.com/news/3-dividend-stocks-consider-7-113228298.html",
+        "summary": "As U.S. markets continue to rally, with major indexes reaching new highs amid hopes for interest rate cuts, investors are increasingly looking towards...",
+        "date": "2025-09-09",
+        "time": "11:32 IST",
+        "source": "Yahoo Entertainment"
+      },
+      {
+        "title": "Explained: What is China's anti-involution shift and how it impacts Indian stocks",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/explained-what-is-chinas-anti-involution-shift-and-how-it-impacts-indian-stocks/articleshow/123785099.cms",
+        "summary": "China\u2019s 2025 anti-involution strategy to curb oversupply in steel, solar, and EVs is reshaping global markets. Analysts see upside for Indian stocks like Reliance, Tata Steel, JSW Steel, Hindalco, and Vedanta while EVs show mixed impact and second-order gains\u2026",
+        "date": "2025-09-09",
+        "time": "10:57 IST",
+        "source": "The Times of India"
+      }
+    ],
+    "summary": "Yes Bank received RBI approval for changes to its Articles of Association, facilitating a strategic partnership with Sumitomo Mitsui Banking Corporation. This move is expected to strengthen Yes Bank's position in the market.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.9,
+      "reason": "The RBI approval indicates regulatory support and potential growth for Yes Bank, which is viewed positively by investors."
+    },
+    "evidence": [
+      "Yes Bank obtained RBI approval for changes to its Articles of Association.",
+      "The changes are linked to a strategic partnership with SMBC.",
+      "Such partnerships can enhance operational capabilities and market position."
+    ],
+    "last_fetched": "2025-09-11T07:42:54.455172Z"
+  },
+  "symbol::CANBK": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "No relevant news items provided."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T07:44:01.976466Z"
+  },
+  "symbol::INFY": {
+    "news": [
+      {
+        "title": "Amundi Sells 379,266 Shares of American Noble Gas Inc. $INFY",
+        "link": "https://www.etfdailynews.com/2025/09/09/amundi-sells-379266-shares-of-american-noble-gas-inc-infy/",
+        "summary": "Amundi reduced its stake in American Noble Gas Inc. (NYSE:INFY \u2013 Free Report) by 21.4% during the 1st quarter, according to the company in its most recent 13F filing with the Securities and Exchange Commission. The firm owned 1,394,009 shares of the technolog\u2026",
+        "date": "2025-09-09",
+        "time": "08:04 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Ieq Capital LLC Reduces Stock Holdings in American Noble Gas Inc. $INFY",
+        "link": "https://www.etfdailynews.com/2025/09/07/ieq-capital-llc-reduces-stock-holdings-in-american-noble-gas-inc-infy/",
+        "summary": "Ieq Capital LLC trimmed its holdings in shares of American Noble Gas Inc. (NYSE:INFY \u2013 Free Report) by 17.4% during the 1st quarter, Holdings Channel reports. The institutional investor owned 14,794 shares of the technology company\u2019s stock after selling 3,110\u2026",
+        "date": "2025-09-07",
+        "time": "09:39 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "American Noble Gas (NYSE:INFY) Earns Sell Rating from Analysts at Rothschild & Co Redburn",
+        "link": "https://www.etfdailynews.com/2025/09/06/american-noble-gas-nyseinfy-earns-sell-rating-from-analysts-at-rothschild-co-redburn/",
+        "summary": "Rothschild & Co Redburn started coverage on shares of American Noble Gas (NYSE:INFY \u2013 Free Report) in a research note released on Wednesday, Marketbeat Ratings reports. The brokerage issued a sell rating and a $12.00 price objective on the technology company\u2019\u2026",
+        "date": "2025-09-06",
+        "time": "07:44 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "American Noble Gas Inc. (NYSE:INFY) Receives $18.48 Consensus PT from Analysts",
+        "link": "https://www.etfdailynews.com/2025/09/05/american-noble-gas-inc-nyseinfy-receives-18-48-consensus-pt-from-analysts/",
+        "summary": "American Noble Gas Inc. (NYSE:INFY \u2013 Get Free Report) has received an average rating of \u201cHold\u201d from the twelve brokerages that are presently covering the stock, Marketbeat reports. Two investment analysts have rated the stock with a sell rating, five have giv\u2026",
+        "date": "2025-09-05",
+        "time": "06:29 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Northwestern Mutual Wealth Management Co. Has $490,000 Position in American Noble Gas Inc. $INFY",
+        "link": "https://www.etfdailynews.com/2025/09/03/northwestern-mutual-wealth-management-co-has-490000-position-in-american-noble-gas-inc-infy/",
+        "summary": "Northwestern Mutual Wealth Management Co. lowered its stake in shares of American Noble Gas Inc. (NYSE:INFY \u2013 Free Report) by 18.4% in the first quarter, according to its most recent 13F filing with the Securities & Exchange Commission. The firm owned 26,850 \u2026",
+        "date": "2025-09-03",
+        "time": "08:30 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Ameriprise Financial Inc. Has $44.81 Million Stock Holdings in American Noble Gas Inc. $INFY",
+        "link": "https://www.etfdailynews.com/2025/08/29/ameriprise-financial-inc-has-44-81-million-stock-holdings-in-american-noble-gas-inc-infy/",
+        "summary": "Ameriprise Financial Inc. decreased its stake in American Noble Gas Inc. (NYSE:INFY \u2013 Free Report) by 12.1% in the 1st quarter, according to the company in its most recent disclosure with the Securities and Exchange Commission. The firm owned 2,455,199 shares\u2026",
+        "date": "2025-08-29",
+        "time": "08:19 IST",
+        "source": "ETF Daily News"
+      }
+    ],
+    "summary": "Several institutional investors have reduced their stakes in American Noble Gas Inc. (NYSE:INFY) during the first quarter, with Rothschild & Co issuing a sell rating and a $12.00 price target, indicating bearish sentiment among analysts.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.75,
+      "reason": "The reduction in stakes by multiple investors and the sell rating from Rothschild & Co suggest a lack of confidence in the stock's performance."
+    },
+    "evidence": [
+      "Amundi reduced its stake by 21.4%.",
+      "Rothschild & Co issued a sell rating with a $12.00 price target.",
+      "Average rating from brokerages is 'Hold' with two sell ratings."
+    ],
+    "last_fetched": "2025-09-11T07:44:12.107613Z"
+  },
+  "sector::Financial Services": {
+    "sector": "Financial Services",
+    "news": [
+      {
+        "title": "Vident Advisory LLC Purchases New Stake in JFrog Ltd. $FROG",
+        "link": "https://www.etfdailynews.com/2025/09/10/vident-advisory-llc-purchases-new-stake-in-jfrog-ltd-frog/",
+        "summary": "Vident Advisory LLC purchased a new stake in JFrog Ltd. (NASDAQ:FROG \u2013 Free Report) in the 1st quarter, HoldingsChannel reports. The fund purchased 7,554 shares of the company\u2019s stock, valued at approximately $242,000. Several other hedge funds have also boug\u2026",
+        "date": "2025-09-10",
+        "time": "07:22 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Comerica Bank Has $216,000 Stake in Xerox Holdings Co. $XRX",
+        "link": "https://www.etfdailynews.com/2025/09/10/comerica-bank-has-216000-stake-in-xerox-holdings-co-xrx/",
+        "summary": "Comerica Bank lowered its stake in shares of Xerox Holdings Co. (NYSE:XRX \u2013 Free Report) by 56.5% in the first quarter, Holdings Channel.com reports. The firm owned 44,755 shares of the information technology services provider\u2019s stock after selling 58,205 sha\u2026",
+        "date": "2025-09-10",
+        "time": "07:14 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Oppenheimer Forecasts Strong Price Appreciation for Agilysys (NASDAQ:AGYS) Stock",
+        "link": "https://www.etfdailynews.com/2025/09/10/oppenheimer-forecasts-strong-price-appreciation-for-agilysys-nasdaqagys-stock/",
+        "summary": "Agilysys (NASDAQ:AGYS \u2013 Free Report) had its price target boosted by Oppenheimer from $120.00 to $125.00 in a research report sent to investors on Tuesday morning, Marketbeat.com reports. The firm currently has an outperform rating on the software maker\u2019s sto\u2026",
+        "date": "2025-09-10",
+        "time": "06:46 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "IT stocks rally up to 8%: Here\u2019s what is fueling the surge",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/it-stocks-rally-up-to-8-heres-what-is-fueling-the-surge/articleshow/123801466.cms",
+        "summary": "Indian IT stocks continued their rebound on Tuesday, with the Nifty IT index posting gains for the second straight session. Broad-based buying lifted both large- and mid-cap stocks, driven by renewed sector optimism.",
+        "date": "2025-09-10",
+        "time": "06:14 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Auto dealers urge PM for relief on \u20b92,500-cr cess credits under GST 2.0",
+        "link": "https://economictimes.indiatimes.com/industry/auto/auto-news/auto-dealers-urge-pm-for-relief-on-2500-cr-cess-credits-under-gst-2-0/articleshow/123800142.cms",
+        "summary": "Automobile dealers are urgently seeking Prime Minister Modi's intervention to prevent the lapse of \u20b92,500 crore in compensation cess credits with the upcoming GST regime changes. Fada warns of severe financial strain on dealerships, impacting working capital,\u2026",
+        "date": "2025-09-10",
+        "time": "04:53 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "GST Reforms: How Life-Saving, Imported Drugs For Cancer, Autoimmune, Rare Diseases Are Now Cheaper",
+        "link": "https://www.news18.com/business/gst-reforms-how-life-saving-imported-drugs-for-cancer-autoimmune-rare-diseases-are-now-cheaper-9561133.html",
+        "summary": "While GST cuts do not make many expensive therapies easily affordable even now, they do bring patients a little closer to accessing them",
+        "date": "2025-09-10",
+        "time": "02:46 IST",
+        "source": "News18"
+      },
+      {
+        "title": "View: India needed tax reform. It got a new rate card",
+        "link": "https://economictimes.indiatimes.com/news/economy/policy/view-india-needed-tax-reform-it-got-a-new-rate-card/articleshow/123797870.cms",
+        "summary": "India's consumption tax cuts, hailed as a major reform, have yet to impress the stock market, overshadowed by concerns like US tariffs and implementation challenges. While some sectors like autos may benefit, broader investor sentiment remains cautious due to\u2026",
+        "date": "2025-09-10",
+        "time": "02:27 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Urban Company raises Rs 854 crore from anchor investors ahead of IPO launch",
+        "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/urban-company-raises-rs-854-crore-from-anchor-investors-ahead-of-ipo-launch/articleshow/123797780.cms",
+        "summary": "Urban Company garnered Rs 854 crore from anchor investors before its IPO. The IPO opens for subscription from September 10-12, with a price band of Rs 98-103 per share. The company aims to raise Rs 472 crore through fresh shares. Existing investors will sell \u2026",
+        "date": "2025-09-10",
+        "time": "02:07 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Rapido overtakes Uber, Ola; Urban Company's pre-IPO raise",
+        "link": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/rapido-overtakes-uber-ola-cyber-cover-gains-ground/articleshow/123797555.cms",
+        "summary": "Happy Wednesday! Rapido's rise has made larger rivals Uber react. This and more in today's ETtech Morning Dispatch.",
+        "date": "2025-09-10",
+        "time": "01:37 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news items primarily focus on various sectors such as technology, automobiles, and IPOs, with no direct relevance to financial services."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T08:10:55.304813Z"
+  },
+  "symbol::GMRAIRPORT": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "No relevant news items provided to assess."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T09:12:21.575140Z"
+  },
+  "sector::Fast Moving Consumer Goods": {
+    "sector": "Fast Moving Consumer Goods",
+    "news": [
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Skift Power Rankings:\u00a0Who\u2019s Making the Biggest Bets in Travel",
+        "link": "http://skift.com/2025/09/09/skift-power-rankings-whos-making-the-biggest-bets-in-travel/",
+        "summary": "Non-core expansion. Rewired distribution. Live public-policy experiments. This year\u2019s Power Rankings spotlight the leaders taking the biggest risks in travel, staking cash, reputation, and time on moves they can\u2019t easily unwind. The next 12 months will reveal\u2026",
+        "date": "2025-09-09",
+        "time": "13:10 IST",
+        "source": "Skift"
+      },
+      {
+        "title": "FMCG trade, industry brace for choppy GST 2.0 transition",
+        "link": "https://www.thehindubusinessline.com/news/fmcg-trade-industry-brace-for-choppy-gst-20-transition/article70028676.ece",
+        "summary": "TAXING switch. Distributors want manufacturers to provide credit notes, price protection and inventory adjustments to guard against short-term losses",
+        "date": "2025-09-09",
+        "time": "06:07 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "FMCG trade, industry brace for choppy GST 2.0 transition",
+        "link": "https://www.thehindubusinessline.com/economy/fmcg-trade-industry-brace-for-choppy-gst-20-transition/article70028676.ece",
+        "summary": "TAXING switch. Distributors want manufacturers to provide credit notes, price protection and inventory adjustments to guard against short-term losses",
+        "date": "2025-09-09",
+        "time": "06:07 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "FMCG distributors push companies for clear guidelines to smooth GST transition",
+        "link": "https://www.livemint.com/companies/fmcg-distributors-gst-transition-gst-rate-cut-fmcg-supply-chain-gst-on-consumer-goods-aicpdf-retailer-compensation-11757340776776.html",
+        "summary": "Unless FMCG companies provide a clear mechanism for price adjustment, credit notes or compensation, distributors will suffer financial losses once the new rates kick in on 22 September, the All India Consumer Products Distributors Federation said.",
+        "date": "2025-09-08",
+        "time": "14:53 IST",
+        "source": "Livemint"
+      },
+      {
+        "title": "Polymers Market Size to Worth USD 1,351.59 Billion by 2034",
+        "link": "https://www.globenewswire.com/news-release/2025/09/08/3146252/0/en/Polymers-Market-Size-to-Worth-USD-1-351-59-Billion-by-2034.html",
+        "summary": "According to Towards Chemical and Materials, the global polymers market size was reached at USD 796.53 billion in 2024 and is expected to be worth around USD 1,351.59 billion by 2034, growing at a compound annual growth rate (CAGR) of 5.43% over the forecast \u2026",
+        "date": "2025-09-08",
+        "time": "14:40 IST",
+        "source": "GlobeNewswire"
+      },
+      {
+        "title": "Reviewing UFP Technologies (NASDAQ:UFPT) & Brambles (OTCMKTS:BXBLY)",
+        "link": "https://www.etfdailynews.com/2025/09/08/reviewing-ufp-technologies-nasdaqufpt-brambles-otcmktsbxbly/",
+        "summary": "UFP Technologies (NASDAQ:UFPT \u2013 Get Free Report) and Brambles (OTCMKTS:BXBLY \u2013 Get Free Report) are both industrials companies, but which is the better investment? We will compare the two businesses based on the strength of their valuation, risk, analyst reco\u2026",
+        "date": "2025-09-08",
+        "time": "05:17 IST",
+        "source": "ETF Daily News"
+      },
+      {
+        "title": "Forbes Asia 20th Anniversary Retrospective",
+        "link": "https://www.forbes.com/sites/forbesasiateam/2025/09/07/forbes-asia-20th-anniversary-retrospective/",
+        "summary": "We highlight noteworthy cover stories of tycoons and their companies that have made their mark in the region over the past two decades.",
+        "date": "2025-09-08",
+        "time": "01:30 IST",
+        "source": "Forbes"
+      },
+      {
+        "title": "50% US tariffs are harsh and unsustainable, change certain: Anand Shah, ICICI Prudential AMC",
+        "link": "https://economictimes.indiatimes.com/wealth/invest/50-us-tariffs-are-harsh-and-unsustainable-change-certain-anand-shah-icici-prudential-amc/articleshow/123730450.cms",
+        "summary": "ICICI Prudential\u2019s Anand Shah expects tariff resolution through dialogue. He advises tilting portfolios to 50% equity allocation given current valuations, and favours consumer services and manufacturing over IT and FMCG as bottom-up stock selection becomes ke\u2026",
+        "date": "2025-09-08",
+        "time": "01:00 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Kiranas, distributors turn lean as countdown to September 22 begins",
+        "link": "https://economictimes.indiatimes.com/industry/services/retail/kiranas-distributors-turn-lean-as-countdown-to-september-22-begins/articleshow/123751897.cms",
+        "summary": "Neighborhood grocers and quick commerce platforms are limiting supplies from companies. They want to avoid unsold stock before the new GST rules. Companies are shortening supply cycles to stores. Prices of large packs will decrease after GST 2.0. Smaller pack\u2026",
+        "date": "2025-09-07",
+        "time": "18:59 IST",
+        "source": "The Times of India"
+      }
+    ],
+    "summary": "Distributors in the FMCG sector are urging manufacturers for price adjustments and compensation mechanisms to mitigate financial losses due to new GST rates effective September 22. Concerns over unsold stock and supply limitations are also highlighted as companies adapt to the upcoming changes.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.75,
+      "reason": "The news indicates potential financial strain on distributors and manufacturers due to new regulations, suggesting a challenging environment for the FMCG sector."
+    },
+    "evidence": [
+      "Distributors demand credit notes and price protection to avoid losses.",
+      "FMCG companies face pressure from distributors regarding new GST rules.",
+      "Concerns about unsold stock leading to supply limitations."
+    ],
+    "last_fetched": "2025-09-11T08:55:11.985492Z"
+  },
+  "sector::Power": {
+    "sector": "Power",
+    "news": [
+      {
+        "title": "Adani Power shares in focus: Stock rises over 1.22% after Bhutan hydroelectric project announcement",
+        "link": "https://www.thehindubusinessline.com/markets/stock-markets/adani-power-shares-in-focus-stock-rises-over-122-after-bhutan-hydroelectric-project-announcement/article70032837.ece",
+        "summary": "Adani Power signs shareholders agreement with Druk Green Power Corp Ltd (DGPC), Bhutan\u2019s state-owned utility, to develop a 570 MW Wangchhu hydroelectric project",
+        "date": "2025-09-10",
+        "time": "07:16 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "September US rate cut looks certain, inflation data holds the key: Ed Yardeni",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/september-us-rate-cut-looks-certain-inflation-data-holds-the-key-ed-yardeni/articleshow/123801889.cms",
+        "summary": "Economist Ed Yardeni suggests the Fed's September rate cut hinges on upcoming inflation data; hotter data points to a 25 basis point cut, while cooler data could prompt a 50 basis point reduction. He cautions lower rates won't solve labor shortages and might \u2026",
+        "date": "2025-09-10",
+        "time": "06:26 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Deepfakes are rewriting the rules of geopolitics",
+        "link": "https://www.helpnetsecurity.com/2025/09/10/deepfakes-and-misinformation-in-geopolitics/",
+        "summary": "Deception and media manipulation have always been part of warfare, but AI has taken them to a new level. Entrust reports that deepfakes were created every five minutes in 2024, while the European Parliament estimates that 8 million will circulate across the E\u2026",
+        "date": "2025-09-10",
+        "time": "06:00 IST",
+        "source": "Help Net Security"
+      },
+      {
+        "title": "Auto dealers urge PM for relief on \u20b92,500-cr cess credits under GST 2.0",
+        "link": "https://economictimes.indiatimes.com/industry/auto/auto-news/auto-dealers-urge-pm-for-relief-on-2500-cr-cess-credits-under-gst-2-0/articleshow/123800142.cms",
+        "summary": "Automobile dealers are urgently seeking Prime Minister Modi's intervention to prevent the lapse of \u20b92,500 crore in compensation cess credits with the upcoming GST regime changes. Fada warns of severe financial strain on dealerships, impacting working capital,\u2026",
+        "date": "2025-09-10",
+        "time": "04:53 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "iPhone 17: Pro cameras, AI brains, price in India & all you need to know",
+        "link": "https://economictimes.indiatimes.com/industry/cons-products/electronics/iphone-17-price-india-features-specs-colours-camera-apple-intelligence-air-pro-max-a19-chip-battery-ceramic-shield-what-is-new/articleshow/123798900.cms",
+        "summary": "Apple's iPhone 17 lineup, unveiled for 2025, introduces redesigned Pro models, a new iPhone Air, and AI-driven features in iOS 26. The series boasts advancements in performance, photography, and design. The Pro models feature triple 48MP cameras and the A19 P\u2026",
+        "date": "2025-09-10",
+        "time": "03:58 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Lights, Solar, Action: How a Mira Road society slashed electricty bill by 65% - from Rs 52,000 monthly to Rs 18,000",
+        "link": "https://economictimes.indiatimes.com/news/india/lights-solar-action-how-a-mira-road-society-slashed-electricty-bill-by-65-from-rs-52000-monthly-to-rs-18000/articleshow/123797701.cms",
+        "summary": "Nav Yuwan Housing Society in Mira Road cut electricity bills significantly. They partnered with Aga Khan Agency for Habitat for a green retrofit. Motion sensors, solar panels, and water conservation were implemented. Residents saw reduced energy and water con\u2026",
+        "date": "2025-09-10",
+        "time": "02:07 IST",
+        "source": "The Times of India"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine"
+      },
+      {
+        "title": "Gifting companies plan to hitch growth ride with Swiggy, Blinkit",
+        "link": "https://www.livemint.com/companies/news/archies-swiggy-blinkit-gifting-quick-commerce-retail-fmcg-11757336262966.html",
+        "summary": "Swiggy has launched 'Giftables', its instant gifting service in Bengaluru, taking cue from bigger peer Blinkit to capture festive demand, enhancing collaboration with gifting firms like FNP and Archies, which see quick commerce as a beneficial sales channel.",
+        "date": "2025-09-10",
+        "time": "00:30 IST",
+        "source": "Livemint"
+      },
+      {
+        "title": "Supreme Court to quickly weigh President Donald Trump's power to impose sweeping tariffs",
+        "link": "https://roanoke.com/news/nation-world/business/article_d1a76a88-a9a0-5b6e-a6e1-7d183a023c09.html",
+        "summary": "The small businesses and states that challenged the tariffs in court also agreed to the accelerated timetable.",
+        "date": "2025-09-09",
+        "time": "21:00 IST",
+        "source": "Roanoke Times"
+      },
+      {
+        "title": "Apple unveils its latest iPhone lineup amid Trump's trade war",
+        "link": "https://richmond.com/life-entertainment/nation-world/technology/article_a449197b-30e3-59cc-8c0f-c214b59de01a.html",
+        "summary": "The new devices come with display and camera upgrades, as well as a new a A19 chip to help power Apple's AI features.",
+        "date": "2025-09-09",
+        "time": "19:30 IST",
+        "source": "Richmond.com"
+      }
+    ],
+    "summary": "Adani Power has signed a shareholders agreement with Druk Green Power Corp Ltd to develop a 570 MW hydroelectric project in Bhutan, indicating a strategic expansion in the renewable energy sector.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.9,
+      "reason": "The partnership signifies growth potential and investment in renewable energy, which is favorable for the power sector."
+    },
+    "evidence": [
+      "Adani Power signs agreement with DGPC for hydroelectric project",
+      "570 MW capacity indicates significant investment",
+      "Focus on renewable energy aligns with global trends"
+    ],
+    "last_fetched": "2025-09-11T08:56:54.771877Z"
+  },
+  "symbol::ADANIPOWER": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news does not pertain to ADANIPOWER."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T09:00:17.051299Z"
+  },
+  "symbol::KOTAKBANK": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news does not pertain to KOTAKBANK specifically."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T09:06:00.848734Z"
+  },
+  "symbol::LICI": {
+    "news": [
+      {
+        "title": "Share Market Highlights: Sensex gains 329 points, Nifty near 25,000 as IT stocks rally; rupee ends lower",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-25th-aug-2025/article69972681.ece",
+        "summary": "Sensex, Nifty updates on 25 August 2025: Benchmark indices rebounded on Monday, with the Sensex rising 329 points to 81,635.91 and the Nifty gaining 97.65 points to 24,967.75, tracking global optimism over a potential US Fed rate cut. IT stocks led the rally,\u2026",
+        "date": "2025-08-25",
+        "time": "01:21 IST",
+        "source": "BusinessLine"
+      }
+    ],
+    "summary": "Benchmark indices, including Sensex and Nifty, rebounded due to global optimism over a potential US Fed rate cut, positively impacting market sentiment, which may benefit financial services like LICI.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.8,
+      "reason": "The news indicates a positive market trend that could favor financial stocks."
+    },
+    "evidence": [
+      "Sensex rose by 329 points",
+      "Nifty gained 97.65 points",
+      "Global optimism over US Fed rate cut"
+    ],
+    "last_fetched": "2025-09-11T09:12:00.280285Z"
+  },
+  "symbol::LTIM": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news does not pertain to LTIM's specific operations or market conditions."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-11T09:12:07.344914Z"
   }
 }

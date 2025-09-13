@@ -684,15 +684,33 @@ def ohlc(symbol: str,
     return JSONResponse(content=resp)
 
 # ------------------------ OpenAI -----------------------------------------
-from news_service_v1 import get_symbol_news, get_large_caps_news
+from news_service_v1 import get_symbol_news, get_sector_news
 
+@app.get("/api/news/sector")
+def api_sector_news(sector: str, model: str = "gpt-4o-mini", max_results: int = 10):
+    """
+    Query params:
+      - sector: string (required) -- one of your allowed sectors
+      - model: optional
+      - max_results: optional (default 10)
+    Returns { <sector>: { news: [...], summary:..., sentiment:... } }
+    """
+    if not sector:
+        return JSONResponse(status_code=400, content={"error": "sector is required"})
+    try:
+        return get_sector_news(sector=sector, model=model, max_results=max_results, use_cache=False)
+    except Exception as e:
+        logger.exception("api_sector_news failed")
+        return JSONResponse(status_code=500, content={"error": str(e)})
+
+# (Optional) keep existing symbol endpoint but allow sector param passthrough
 @app.get("/api/news/symbol/{symbol}")
-def api_symbol_news(symbol: str, model: str = "gpt-4o-mini"):
-    return get_symbol_news(symbol, model=model, use_cache=False)
-
-@app.get("/api/news/large_caps")
-def api_large_caps_news(model: str = "gpt-4o-mini"):
-    return get_large_caps_news(model=model)
+def api_symbol_news(symbol: str, model: str = "gpt-4o-mini", sector: Optional[str] = None):
+    try:
+        return get_symbol_news(symbol=symbol, model=model, use_cache=False, sector=sector)
+    except Exception as e:
+        logger.exception("api_symbol_news failed")
+        return JSONResponse(status_code=500, content={"error": str(e)})
 
 
 #------------------------ Caching the fundamentals ------------------------

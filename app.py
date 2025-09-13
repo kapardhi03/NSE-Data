@@ -176,7 +176,7 @@ if mode == "Data":
     #     st.info(f"🕒 {datetime.now(IST).strftime('%H:%M:%S IST')}")
 
     # Tabs
-    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "📰 News"])
+    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "News"])
 
     # ============== TAB 1: Stocks ==============
     with tabs[0]:
@@ -553,55 +553,310 @@ if mode == "Data":
                 st.info("📉 No Short Buildup data found at this time.")
 
         # ============== TAB 5: News (Compact) ==============
+    
     with tabs[4]:
-        st.subheader("📰 Large Caps News — Compact View")
-
+        # ---------- Sector News panel (updated tab 4: marker shows sentiment valence, not confidence) ----------
         import requests
-        api_host = os.environ.get("TRUVITH_API_HOST", "http://localhost:8000")
+        import datetime
+        from datetime import datetime
+        import plotly.graph_objects as go
+        import pandas as pd
 
-        if st.session_state['batch_news'] is None:
-            with st.spinner("Fetching batch news..."):
-                resp = requests.get(f"{api_host}/api/news/large_caps", timeout=600)
-                if resp.status_code == 200:
-                    st.session_state['batch_news'] = resp.json()
-                    st.session_state['batch_news_last_refresh'] = datetime.now()
-                else:
-                    st.error(f"Failed: {resp.status_code}")
+        st.markdown("### 📰 News")
+        ALLOWED_SECTORS = [
+            "Top Indian Market News",
+            "Financial Services", "Banking", "Automobile", "Fast Moving Consumer Goods", "Pharma",
+            "Information Technology", "Oil Gas and Consumable Fuels", "Power", "Energy"
+        ]
+
+        col_s1, col_s2 = st.columns([3, 1])
+        with col_s1:
+            chosen_sector = st.selectbox("Choose sector", ALLOWED_SECTORS, index=0)
+        with col_s2:
+            fetch_sector_news_btn = st.button("🔎 Fetch Sector News")
+
+        # session cache
+        if "last_sector_news" not in st.session_state:
+            st.session_state["last_sector_news"] = {}
+        if "last_sector_news_ts" not in st.session_state:
+            st.session_state["last_sector_news_ts"] = {}
+
+        # Fetch sector news on demand
+        if fetch_sector_news_btn or chosen_sector not in st.session_state["last_sector_news"]:
+            with st.spinner(f"Fetching news for '{chosen_sector}'..."):
+                api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
+                try:
+                    resp = requests.get(
+                        f"{api_host}/api/news/sector",
+                        params={"sector": chosen_sector, "max_results": 10},
+                        timeout=30
+                    )
+                    if resp.status_code == 200:
+                        json_resp = resp.json()
+                        payload = json_resp.get(chosen_sector) or json_resp
+                        st.session_state["last_sector_news"][chosen_sector] = payload
+                        if "last_sector_news_ts" not in st.session_state or not isinstance(st.session_state["last_sector_news_ts"], dict):
+                            st.session_state["last_sector_news_ts"] = {}
+                        st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
+                    else:
+                        st.error(f"Failed to fetch: {resp.status_code}")
+                        st.stop()
+                except Exception as e:
+                    st.error(f"Error fetching sector news: {e}")
                     st.stop()
 
-        if st.session_state['batch_news']:
-            news_data = st.session_state['batch_news']
-            rows = []
-            for sym, data in news_data.items():
-                sentiment = data.get("sentiment", {})
-                polarity = sentiment.get("polarity", "neutral")
-                conf = sentiment.get("confidence", 0)
-                color = (
-                    "🟢 Positive" if polarity == "positive"
-                    else "🔴 Negative" if polarity == "negative"
-                    else "🟠 Neutral"
-                )
-                rows.append({
-                    "Symbol": sym,
-                    "Summary": data.get("summary", ""),
-                    "Sentiment": f"{color} ({conf:.2f})"
-                })
+        sector_payload = st.session_state["last_sector_news"].get(chosen_sector)
+        if not sector_payload:
+            st.info("No sector news available yet. Click 'Fetch Sector News'.")
+        else:
+            # Aggregated summary
+            st.markdown("#### Summary")
+            st.write(sector_payload.get("summary") or "No summary available.")
 
-            df_news = pd.DataFrame(rows)
+            # Sentiment object
+            sentiment = sector_payload.get("sentiment", {}) or {}
+            pol = sentiment.get("polarity", sentiment.get("Polarity", "neutral"))
+            # model confidence value (0..1) if any
+            try:
+                confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
+            except Exception:
+                confidence = 0.0
+            reason = sentiment.get("reason", sentiment.get("Reason", "")) or ""
+            evidence = sector_payload.get("evidence", []) or sector_payload.get("evidences", []) or []
 
-            st.dataframe(
-                df_news,
-                use_container_width=True,
-                hide_index=True,
-                height=600
+            # Show reason + evidence
+            st.markdown("##### Reason")
+            if reason:
+                st.write(reason)
+            if evidence:
+                for ev in evidence:
+                    st.write(f"- {ev}")
+
+            # -----------------------------
+            # Compute sentiment valence position (0..1) to plot:
+            # - Prefer explicit numeric 'score' or 'valence' from model
+            # - If in [-1,1], map to [0,1] via (v+1)/2
+            # - If absent, fallback: positive -> confidence, negative -> 1-confidence, neutral -> 0.5
+            # -----------------------------
+            val = None
+            for k in ("score", "valence", "sentiment_score"):
+                if k in sentiment:
+                    val = sentiment[k]
+                    break
+            # coerce to float if possible
+            try:
+                val = float(val) if val is not None else None
+            except Exception:
+                val = None
+
+            if val is not None:
+                # treat signed [-1,1] -> convert to [0,1]
+                if -1.0 <= val <= 1.0:
+                    sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
+                else:
+                    # assume already 0..1
+                    sentiment_pos = max(0.0, min(1.0, val))
+            else:
+                # fallback mapping using polarity + confidence
+                pol_lower = (pol or "neutral").lower()
+                if pol_lower == "positive":
+                    sentiment_pos = max(0.0, min(1.0, confidence))
+                elif pol_lower == "negative":
+                    sentiment_pos = max(0.0, min(1.0, 1.0 - confidence))
+                else:
+                    sentiment_pos = 0.5
+
+            # ensure safe HTML for hover (strip problematic chars)
+            def _safe_html(s: str) -> str:
+                return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
+
+            evidence_list = evidence if isinstance(evidence, (list, tuple)) else []
+            ev_text = ""
+            for ev in evidence_list[:3]:
+                ev_text += f"- {_safe_html(ev)}<br>"
+
+            hovertext = (
+                f"<b>Plotted valence (0..1):</b> {sentiment_pos:.2f}<br>"
+                f"<b>Polarity:</b> {pol.title()}<br>"
+                f"<b>Confidence:</b> {confidence:.2f}<br>"
+            )
+            if reason:
+                hovertext += f"<b>Reason:</b> {_safe_html(reason)}<br>"
+            if ev_text:
+                hovertext += f"<b>Evidence:</b><br>{ev_text}"
+
+            # -----------------------------
+            # Plot: neutral line guide; diamond marker AT sentiment_pos (not confidence)
+            # -----------------------------
+            # Visual tunables (thin & compact)
+            ruler_px = None
+            ruler_height_px = 120
+            line_width_px = 1
+            marker_size = 10
+            glow_size = int(marker_size * 1.6)
+
+            # color interpolation by plotted position (left=red, right=green)
+            def _interp_color(t: float) -> str:
+                def lerp(a, b, u): return int(a + (b - a) * u)
+                r1,g1,b1 = (0xef,0x44,0x44)
+                r2,g2,b2 = (0xf9,0x73,0x16)
+                r3,g3,b3 = (0x16,0xa3,0x4a)
+                if t <= 0.5:
+                    u = t / 0.5
+                    r = lerp(r1, r2, u); g = lerp(g1, g2, u); b = lerp(b1, b2, u)
+                else:
+                    u = (t - 0.5) / 0.5
+                    r = lerp(r2, r3, u); g = lerp(g2, g3, u); b = lerp(b2, b3, u)
+                return f"#{r:02x}{g:02x}{b:02x}"
+
+            def _alpha_rgba(hexcol, alpha=0.25):
+                hexcol = hexcol.lstrip('#')
+                r, g, b = int(hexcol[0:2], 16), int(hexcol[2:4], 16), int(hexcol[4:6], 16)
+                return f"rgba({r},{g},{b},{alpha})"
+
+            mcolor = _interp_color(sentiment_pos)
+            glow_color = _alpha_rgba(mcolor, 0.22)
+
+            # Build plotly figure
+            fig = go.Figure()
+            ypos = 0.5
+
+            # neutral base line
+            fig.add_shape(
+                type="line",
+                x0=0, x1=1, y0=ypos, y1=ypos,
+                line=dict(color="#c7cdd3", width=line_width_px),
+                xref="x", yref="y"
             )
 
-            if st.session_state['batch_news_last_refresh']:
-                st.caption(f"🕒 Last refreshed: {st.session_state['batch_news_last_refresh'].strftime('%Y-%m-%d %H:%M:%S')}")
+            # small contextual ticks (non-mapping)
+            ticks_y = ypos - 0.004
+            tick_height = 0.008
+            zone_defs = [
+                {"x0": 0.0,  "x1": 0.33, "color": "#ef4444"},
+                {"x0": 0.33, "x1": 0.66, "color": "#f97316"},
+                {"x0": 0.66, "x1": 1.0,  "color": "#16a34a"},
+            ]
+            for z in zone_defs:
+                fig.add_shape(
+                    type="rect",
+                    x0=z["x0"], x1=z["x1"], y0=ticks_y - tick_height, y1=ticks_y + tick_height,
+                    fillcolor=z["color"], line_width=0, opacity=0.92,
+                    xref="x", yref="y"
+                )
 
-    # Footer
-    st.markdown("---")
-    st.caption("🔒 Internal Tool • 📊 Data from NSE • ⚡ Optimized for Performance")
+            # soft glow behind marker
+            fig.add_trace(go.Scatter(
+                x=[sentiment_pos], y=[ypos],
+                mode="markers",
+                marker=dict(size=glow_size, color=_alpha_rgba(mcolor, 0.20), opacity=0.95, line=dict(width=0)),
+                hoverinfo="skip",
+                showlegend=False
+            ))
+
+            # diamond marker exactly ON the line at sentiment_pos (hover shows reason)
+            fig.add_trace(go.Scatter(
+                x=[sentiment_pos], y=[ypos],
+                mode="markers+text",
+                marker=dict(size=marker_size, symbol="diamond", color=mcolor, line=dict(width=0.5, color="rgba(0,0,0,0.18)")),
+                text=[f"{sentiment_pos:.2f}"],
+                textposition="top center",
+                hovertemplate=hovertext,
+                showlegend=False
+            ))
+
+            # annotation above marker (polarity + confidence)
+            pol_label = "Positive" if pol == "positive" else "Negative" if pol == "negative" else "Neutral"
+            fig.add_annotation(
+                x=sentiment_pos, y=ypos + 0.14,
+                text=f"{pol_label} • {sentiment_pos:.2f}",
+                showarrow=False,
+                font=dict(size=11, color="#0f172a"),
+                bgcolor="#ffffff",
+                bordercolor="#e6e6e6",
+                borderwidth=1,
+                borderpad=4,
+                opacity=0.95,
+                xanchor="center"
+            )
+
+            fig.update_xaxes(range=[0, 1], showticklabels=True, tickformat=".2f", title_text="Plotted valence (0 = very negative, 1 = very positive)")
+            fig.update_yaxes(visible=False)
+            fig.update_layout(height=ruler_height_px, margin=dict(l=6, r=6, t=6, b=6), plot_bgcolor="rgba(0,0,0,0)")
+
+            # render
+            if ruler_px:
+                fig.update_layout(width=ruler_px)
+                st.plotly_chart(fig, use_container_width=False)
+            else:
+                st.plotly_chart(fig, use_container_width=True)
+
+            # accessibility badge
+            color_label = "🟢 Positive" if pol == "positive" else "🔴 Negative" if pol == "negative" else "🟠 Neutral"
+            st.markdown(f"**Sentiment:** {color_label}  — confidence {confidence:.2f}  • plotted valence {sentiment_pos:.2f}")
+
+            # Top news list (images + titles + summary)
+            st.markdown("#### Top news")
+            news_items = sector_payload.get("news", []) or []
+
+            def _find_image(n):
+                for k in ("urlToImage", "image", "image_url", "cover", "thumbnail"):
+                    if n.get(k):
+                        return n.get(k)
+                mm = n.get("multimedia") or n.get("media")
+                if isinstance(mm, list) and mm:
+                    first = mm[0]
+                    if isinstance(first, dict):
+                        return first.get("url") or first.get("uri")
+                    if isinstance(first, str):
+                        return first
+                return None
+
+            for n in news_items:
+                title = n.get("title") or n.get("headline") or "Untitled"
+                link = n.get("link") or n.get("url") or ""
+                summary = n.get("summary") or n.get("description") or n.get("content") or ""
+                src = n.get("source") or n.get("source_name") or ""
+                date = n.get("date") or n.get("publishedAt") or ""
+                time_str = n.get("time") or ""
+                img = _find_image(n)
+
+                col_img, col_text = st.columns([1, 5])
+                with col_img:
+                    if img:
+                        try:
+                            st.image(img, use_column_width=True)
+                        except Exception:
+                            st.write("")
+                    else:
+                        st.write("")
+
+                with col_text:
+                    if link:
+                        st.markdown(f"**[{title}]({link})**")
+                    else:
+                        st.markdown(f"**{title}**")
+                    if summary:
+                        st.write(summary)
+                    st.caption(f"{src} • {date} {time_str}")
+                    st.markdown("---")
+
+            # Download CSV
+            df_news = pd.DataFrame(news_items)
+            if not df_news.empty:
+                csv_bytes = df_news.to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    "Download Sector News CSV",
+                    data=csv_bytes,
+                    file_name=f"sector_news_{chosen_sector.replace(' ', '_')}_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+                    mime="text/csv"
+                )
+
+        # Footer
+        st.markdown("---")
+        st.caption("🔒 Internal Tool • 📊 Data from NSE • ⚡ Optimized for Performance")
+
+
 
 # -----------------------
 # Mode: Analytics
@@ -610,7 +865,7 @@ elif mode == "Analytics":
     import requests
 
     st.header("📊 Stock Analytics — Detailed View")
-    api_host = os.environ.get("TRUVITH_API_HOST", "http://localhost:8000")
+    api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
 
     # Symbol selector
     large_syms, _ = cached_load_symbol_sets()
@@ -644,12 +899,188 @@ elif mode == "Analytics":
     """, unsafe_allow_html=True)
 
     # ================= Sentiment ==================
-    st.subheader("🧠 Sentiment Analysis")
-    sentiment = news_obj.get("sentiment", {})
-    polarity = sentiment.get("polarity", "neutral")
-    conf = sentiment.get("confidence", 0)
-    badge_class = "badge-positive" if polarity=="positive" else "badge-negative" if polarity=="negative" else "badge-neutral"
-    st.markdown(f"<span class='badge {badge_class}'>{polarity.title()} ({conf:.2f})</span>", unsafe_allow_html=True)
+    # st.subheader("🧠 Sentiment Analysis")
+
+    # pull objects from the news payload
+    sentiment = news_obj.get("sentiment", {}) or {}
+    polarity = sentiment.get("polarity", sentiment.get("Polarity", "neutral"))
+    confidence = 0.0
+    try:
+        confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
+    except Exception:
+        confidence = 0.0
+    
+    reason = sentiment.get("reason", sentiment.get("Reason", "")) or ""
+    evidence = news_obj.get("evidence", []) or sentiment.get("evidence", []) or []
+    # -----------------------------
+    # Compute plotted valence (0..1) — prefer explicit model score/valence
+    # -----------------------------
+    val = None
+    for k in ("score", "valence", "sentiment_score"):
+        if k in sentiment:
+            val = sentiment[k]
+            break
+    try:
+        val = float(val) if val is not None else None
+    except Exception:
+        val = None
+
+    if val is not None:
+        # if model returned a signed valence (-1..1), map to 0..1
+        if -1.0 <= val <= 1.0:
+            sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
+        else:
+            sentiment_pos = max(0.0, min(1.0, val))
+    else:
+        # fallback: use polarity + confidence
+        pl = (polarity or "neutral").lower()
+        if pl == "positive":
+            sentiment_pos = max(0.0, min(1.0, confidence))
+        elif pl == "negative":
+            sentiment_pos = max(0.0, min(1.0, 1.0 - confidence))
+        else:
+            sentiment_pos = 0.5
+
+    # sanitize small HTML strings for hover
+    def _safe_html(s: str) -> str:
+        return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
+
+    evidence_list = evidence if isinstance(evidence, (list, tuple)) else []
+    ev_text = ""
+    for ev in evidence_list[:3]:
+        ev_text += f"- {_safe_html(ev)}<br>"
+
+    hovertext = (
+        f"<b>Plotted valence (0..1):</b> {sentiment_pos:.2f}<br>"
+        f"<b>Polarity:</b> {polarity.title()}<br>"
+        f"<b>Confidence:</b> {confidence:.2f}<br>"
+    )
+    if reason:
+        hovertext += f"<b>Reason:</b> {_safe_html(reason)}<br>"
+    if ev_text:
+        hovertext += f"<b>Evidence:</b><br>{ev_text}"
+
+    # -----------------------------
+    # Render single thin line + diamond marker (plots valence, not confidence)
+    # -----------------------------
+    import plotly.graph_objects as go
+
+    # visual tuning (compact)
+    ruler_height_px = 120
+    line_width_px = 1
+    marker_size = 10
+    glow_size = int(marker_size * 1.6)
+
+    def _interp_color(t: float) -> str:
+        def lerp(a, b, u): return int(a + (b - a) * u)
+        r1,g1,b1 = (0xef,0x44,0x44)
+        r2,g2,b2 = (0xf9,0x73,0x16)
+        r3,g3,b3 = (0x16,0xa3,0x4a)
+        if t <= 0.5:
+            u = t / 0.5
+            r = lerp(r1, r2, u); g = lerp(g1, g2, u); b = lerp(b1, b2, u)
+        else:
+            u = (t - 0.5) / 0.5
+            r = lerp(r2, r3, u); g = lerp(g2, g3, u); b = lerp(b2, b3, u)
+        return f"#{r:02x}{g:02x}{b:02x}"
+
+    def _alpha_rgba(hexcol, alpha=0.25):
+        hexcol = hexcol.lstrip('#')
+        r, g, b = int(hexcol[0:2], 16), int(hexcol[2:4], 16), int(hexcol[4:6], 16)
+        return f"rgba({r},{g},{b},{alpha})"
+
+    mcolor = _interp_color(sentiment_pos)
+    glow_color = _alpha_rgba(mcolor, 0.22)
+
+    fig = go.Figure()
+    ypos = 0.5
+
+    # thin neutral guide line
+    fig.add_shape(
+        type="line",
+        x0=0, x1=1, y0=ypos, y1=ypos,
+        line=dict(color="#c7cdd3", width=line_width_px),
+        xref="x", yref="y"
+    )
+
+    # small colored ticks under the line for context
+    ticks_y = ypos - 0.004
+    tick_height = 0.008
+    zone_defs = [
+        {"x0": 0.0,  "x1": 0.33, "color": "#ef4444"},
+        {"x0": 0.33, "x1": 0.66, "color": "#f97316"},
+        {"x0": 0.66, "x1": 1.0,  "color": "#16a34a"},
+    ]
+    for z in zone_defs:
+        fig.add_shape(
+            type="rect",
+            x0=z["x0"], x1=z["x1"], y0=ticks_y - tick_height, y1=ticks_y + tick_height,
+            fillcolor=z["color"], line_width=0, opacity=0.9,
+            xref="x", yref="y"
+        )
+
+    # glow behind marker
+    fig.add_trace(go.Scatter(
+        x=[sentiment_pos], y=[ypos],
+        mode="markers",
+        marker=dict(size=glow_size, color=glow_color, opacity=0.9, line=dict(width=0)),
+        hoverinfo="skip",
+        showlegend=False
+    ))
+
+    # diamond marker (hover shows reason)
+    fig.add_trace(go.Scatter(
+        x=[sentiment_pos], y=[ypos],
+        mode="markers+text",
+        marker=dict(size=marker_size, symbol="diamond", color=mcolor, line=dict(width=0.5, color="rgba(0,0,0,0.18)")),
+        text=[f"{sentiment_pos:.2f}"],
+        textposition="top center",
+        hovertemplate=hovertext,
+        showlegend=False
+    ))
+
+    # annotation above marker
+    pol_label = "Positive" if polarity == "positive" else "Negative" if polarity == "negative" else "Neutral"
+    fig.add_annotation(
+        x=sentiment_pos, y=ypos + 0.14,
+        text=f"{pol_label} • {confidence:.2f}",
+        showarrow=False,
+        font=dict(size=11, color="#0f172a"),
+        bgcolor="#ffffff",
+        bordercolor="#e6e6e6",
+        borderwidth=1,
+        borderpad=4,
+        opacity=0.95,
+        xanchor="center"
+    )
+
+    fig.update_xaxes(range=[0, 1], showticklabels=True, tickformat=".2f", title_text="Plotted valence (0 = very negative, 1 = very positive)")
+    fig.update_yaxes(visible=False)
+    fig.update_layout(height=ruler_height_px, margin=dict(l=6, r=6, t=6, b=6), plot_bgcolor="rgba(0,0,0,0)")
+
+    st.plotly_chart(fig, use_container_width=True)
+    # badge (keeps your previous visual)
+    # badge_class = "badge-positive" if polarity == "positive" else "badge-negative" if polarity == "negative" else "badge-neutral"
+    # st.markdown(f"<span class='badge {badge_class}'>{polarity.title()} ({confidence:.2f})</span>", unsafe_allow_html=True)
+
+    # --- Aggregated summary (if present) ---
+    summary_text = news_obj.get("summary") or ""
+    if summary_text:
+        st.markdown("#### Summary")
+        st.write(summary_text)
+
+    # --- Reason + Evidence (text) ---
+    
+
+    st.markdown("##### Reason")
+    if reason:
+        st.write(reason)
+    if evidence:
+        for ev in evidence:
+            st.write(f"- {ev}")
+
+    # ================= end Sentiment block ==================
+
 
     # ================= News ==================
     st.subheader("📰 Latest News")
@@ -687,7 +1118,7 @@ elif mode == "Analytics":
                 pivot_view = pivot.loc[(pivot.index >= min_year) & (pivot.index <= max_year)]
                 st.caption(f"Showing last 3 fiscal years: {min_year} - {max_year}")
 
-                left, right = st.columns([2,4])
+                left, right = st.columns([2,3])
 
                 # ---- Left: Quarterly Table ----
                 with left:
@@ -720,10 +1151,12 @@ elif mode == "Analytics":
     except Exception as e:
         st.error(f"Quarterly analysis failed: {e}")
 
+    st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
+
     # ================= Fundamentals (minimal) ==================
     fundamentals = load_fundamentals_cache().get(symbol, {})
     if fundamentals:
-        st.subheader("Fundamentals (Quick View)")
+        st.subheader("Fundamentals")
         cols = st.columns(min(len(fundamentals), 6))  # max 6 per row
         for idx, (k, v) in enumerate(fundamentals.items()):
             cols[idx % 6].markdown(
@@ -752,7 +1185,7 @@ else:
             return "127.0.0.1"
     # load symbols
     large_syms, cand_syms = cached_load_symbol_sets()
-    api_host = os.environ.get("TRUVITH_API_HOST", f"http://{get_local_ip()}:8000")
+    api_host = os.environ.get("MY_API_HOST", f"http://{get_local_ip()}:8000")
     import requests
     import plotly.graph_objects as go
     import socket
