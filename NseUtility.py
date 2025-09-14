@@ -25,6 +25,7 @@ logging.basicConfig(level=logging.INFO)
 
 
 class NseUtils:
+    
     equity_market_list = ['NIFTY 50', 'NIFTY NEXT 50', 'NIFTY MIDCAP 50', 'NIFTY MIDCAP 100',
                           'NIFTY MIDCAP 150', 'NIFTY SMALLCAP 50', 'NIFTY SMALLCAP 100', 'NIFTY SMALLCAP 250',
                           'NIFTY MIDSMALLCAP 400', 'NIFTY 100', 'NIFTY 200', 'NIFTY AUTO',
@@ -56,8 +57,6 @@ class NseUtils:
         }
         self.base_url = "https://www.nseindia.com"
         self.timeout = timeout
-
-        # requests session with retry/backoff config
         self.session = requests.Session()
         retries_cfg = Retry(
             total=retries,
@@ -68,20 +67,17 @@ class NseUtils:
         self.session.mount("https://", HTTPAdapter(max_retries=retries_cfg))
         self.session.mount("http://", HTTPAdapter(max_retries=retries_cfg))
 
-        # prime session cookies
         try:
-            self._prime_session()
+            self._prime_session()       
         except Exception:
             logger.debug("Initial session priming failed; priming will be attempted per-request.")
 
-        # lazy-loaded large caps
         try:
             self.large_caps = self.get_large_caps()
         except Exception:
             self.large_caps = set()
 
     # -------------------- helpers --------------------
-    
     def safe_float(self, value, default=None):
         if value is None:
             return default
@@ -164,9 +160,7 @@ class NseUtils:
             return pd.DataFrame(data)
         except Exception:
             return None
-
     # -------------------- public methods --------------------
-
     def pre_market_info(self, category: str = 'All') -> pd.DataFrame:
         mapping = {"NIFTY 50": "NIFTY", "Nifty Bank": "BANKNIFTY", "Emerge": "SME",
                    "Securities in F&O": "FO", "Others": "OTHERS", "All": "ALL"}
@@ -320,7 +314,6 @@ class NseUtils:
             return "Mid Cap"
         else:
             return "Small Cap"
-
 
     def get_corporate_filings(self):
         """Return corporate-filings JSON if available."""
@@ -927,11 +920,6 @@ class NseUtils:
         
         return []
 
-
-
-
-
-    
     def get_insider_trading(self, from_date: str = None, to_date: str = None):
         try:
             if from_date is None:
