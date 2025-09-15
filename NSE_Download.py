@@ -4,14 +4,14 @@ import pandas as pd
 from pprint import pprint
 import json
 from datetime import datetime
-#Create a NSE instance of NSEUtility
-# nse = NseUtility.NseUtils()
+
 nse = NseUtility.NseUtils()
 
 pd.set_option("display.max_rows", None, "display.max_columns", None)
 
 # Input Reference
 # Following Indices exist - To be used as Input within NseUtility
+
 """
 equity_market_list = ['NIFTY 50', 'NIFTY NEXT 50', 'NIFTY MIDCAP 50', 'NIFTY MIDCAP 100', 'NIFTY MIDCAP 150',
                       'NIFTY SMALLCAP 50',
@@ -32,6 +32,7 @@ equity_market_list = ['NIFTY 50', 'NIFTY NEXT 50', 'NIFTY MIDCAP 50', 'NIFTY MID
                       'NIFTY MIDCAP LIQUID 15']
 pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Others', 'All']
 """
+
 #---------------------  Full List of Equity Symbols --------------------#
 # print(nse.get_equity_full_list())
 # print(len(nse.get_equity_full_list(list_only=True)))
@@ -40,6 +41,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 #------------------------  Full List of FNO Symbols --------------------#
 # print(nse.get_fno_full_list())
 # print(nse.get_fno_full_list(list_only=True))
+# print(f"Most Active Underlying{nse.most_active_underlying()}")
 #---------------------------  Pre Market Data  -------------------------#
 # pprint(nse.pre_market_info('All'))
 # pprint(nse.pre_market_info('NIFTY 50'))
@@ -122,7 +124,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # print(nse.get_index_pb_ratio().head())
 # print(nse.get_index_div_yield().head())
 #-----------------------    MOST ACTIVE EQUITIES    -------------------#
-# print(nse.most_active_equity_stocks_by_volume())
+# print(f"Most active equities by volume: {nse.most_active_equity_stocks_by_volume()}")
 # print(nse.most_active_equity_stocks_by_value())
 #-----------------------    MOST ACTIVE DERIVATIVES    -------------------#
 # print(nse.most_active_index_calls())
@@ -140,10 +142,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # print(nse.get_upcoming_results_calendar())
 #----------------------------        Get List of ETFs    --------------------------#
 # print(nse.get_etf_list())
-
-
-#----------------------------        Dividends and AGM's    --------------------------#
-
+#---------------------------- Dividends and AGM's  --------------------------#
 # import json
 # from pprint import pprint
 
@@ -176,14 +175,10 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 #     sym = row.get("symbol")
 #     if sym in dividend_syms:
 #         pprint(sym)
-
-
-
+#---------------------------- Promotors pledge  --------------------------#
 # data = nse.get_Promotors_Pledge('INFY')
 # pprint(data)
-
-
-
+#---------------------------- OI Sprouts  --------------------------#
 # response = nse.get_oi_spurts()
 # # pprint(response)
 # pprint(response["RIOIRIP"])

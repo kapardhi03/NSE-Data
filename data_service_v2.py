@@ -9,7 +9,9 @@ import functools
 import pandas as pd
 import os
 import logging
+
 import polars as pl
+
 from NseUtility import NseUtils
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -458,7 +460,7 @@ app = FastAPI(title="Truvith Data Service")
 # CORS - restrict in prod
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8501", "http://127.0.0.1:8501", "http://192.168.29.104:8501", "*"],
+    allow_origins=["http://localhost:8501", "http://192.168.68.112:8501", "*"],
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
@@ -488,6 +490,7 @@ def _set_cached_response(key: str, resp: dict):
         except StopIteration:
             pass
     _OHLC_SIMPLE_CACHE[key] = resp
+
 
 @app.get("/api/ohlc/{symbol}")
 def ohlc(symbol: str,
@@ -709,6 +712,7 @@ def api_symbol_news(symbol: str, model: str = "gpt-4o-mini", sector: Optional[st
         logger.exception("api_symbol_news failed")
         return JSONResponse(status_code=500, content={"error": str(e)})
 
+
 #------------------------ Caching the fundamentals ------------------------
 import json
 import os
@@ -722,6 +726,9 @@ CACHED_FIELDS = [
     "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
     "Sector"
 ]
+
+
+
 
 # --------------------- Most Active ------------------------------------------
 def get_top_derivatives_not_in_equities(top_n: int = 10) -> List[str]:
