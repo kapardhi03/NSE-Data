@@ -93,18 +93,18 @@
         "image": "https://bl-i.thgim.com/public/incoming/5iltxi/article70000180.ece/alternates/LANDSCAPE_1200/IMG_PO16_Candle_2_2_1_GTE482N4.jpg"
       }
     ],
-    "summary": "Indian equity markets are experiencing a rally, with the Nifty 50 achieving its eighth consecutive gain, driven by positive global trends and hopes for a US Federal Reserve rate cut. Institutional investors are adjusting their positions in the iShares MSCI India ETF, reflecting market optimism.",
+    "summary": "Indian equity markets are experiencing a rally, with the Nifty 50 gaining for eight consecutive sessions, driven by positive global trends and expectations of a US Federal Reserve rate cut. Institutional investors are adjusting their positions in the iShares MSCI India ETF, reflecting market dynamics.",
     "sentiment": {
       "polarity": "positive",
       "confidence": 0.9,
-      "reason": "The news highlights a strong upward trend in Indian markets and positive investor sentiment."
+      "reason": "The news highlights a sustained rally in Indian markets and positive investor sentiment driven by favorable economic indicators."
     },
     "evidence": [
-      "Nifty 50 marks eighth consecutive session of gains",
-      "Expectations of a US Federal Reserve rate cut",
-      "Institutional investors adjusting positions in iShares MSCI India ETF"
+      "Nifty 50 marks eighth consecutive session of gains.",
+      "Expectations of a US Federal Reserve rate cut support market optimism.",
+      "Institutional investors adjusting positions in iShares MSCI India ETF."
     ],
-    "last_fetched": "2025-09-15T05:25:30.257686Z"
+    "last_fetched": "2025-09-15T07:06:56.276972Z"
   },
   "symbol::HDFCBANK": {
     "news": [],
@@ -112,10 +112,10 @@
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.5,
-      "reason": "The news does not pertain to HDFCBANK directly."
+      "reason": "The news does not pertain to HDFCBANK."
     },
     "evidence": [],
-    "last_fetched": "2025-09-15T05:26:04.941072Z"
+    "last_fetched": "2025-09-15T07:07:29.011668Z"
   },
   "symbol::BAJAJFINSV": {
     "news": [],
@@ -197,5 +197,587 @@
       "Zacks Research dropped FY2025 EPS estimates"
     ],
     "last_fetched": "2025-09-15T05:26:15.426235Z"
+  },
+  "symbol::BAJFINANCE": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news does not pertain to BAJFINANCE."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T06:05:43.489495Z"
+  },
+  "symbol::RELIANCE": {
+    "news": [
+      {
+        "title": "Ronan Cox Purchases 39 Shares of Zotefoams (LON:ZTF) Stock",
+        "link": "https://www.etfdailynews.com/2025/09/14/ronan-cox-purchases-39-shares-of-zotefoams-lonztf-stock/",
+        "summary": "Zotefoams plc (LON:ZTF \u2013 Get Free Report) insider Ronan Cox purchased 39 shares of Zotefoams stock in a transaction that occurred on Thursday, September 11th. The shares were purchased at an average cost of GBX 392 per share, with a total value of \u00a3152.88. Ro\u2026",
+        "date": "2025-09-14",
+        "time": "05:31 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/zotefoams-plc-logo-1200x675.jpg&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Elon Musk\u2019s $1 trillion Tesla pay cheque tied to \u2018superhuman effort\u2019 and \u2018impossible goals\u2019",
+        "link": "https://economictimes.indiatimes.com/news/international/global-trends/elon-musks-1-trillion-tesla-pay-cheque-tied-to-superhuman-effort-and-impossible-goals/articleshow/123878592.cms",
+        "summary": "Tesla chair Robyn Denholm defends Elon Musk's proposed $1 trillion stock package, emphasizing his unique leadership and the ambitious goals required to earn it. She highlights the board's belief in Musk's ability to achieve \"impossible things\" and generate si\u2026",
+        "date": "2025-09-14",
+        "time": "05:14 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123878623,width-1200,height-630,imgsize-64464,overlay-economictimes/articleshow.jpg"
+      },
+      {
+        "title": "Shringar House of Mangalsutra IPO allotment soon. Check GMP, status and other details",
+        "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/shringar-house-of-mangalsutra-ipo-allotment-soon-check-gmp-status-and-other-details/articleshow/123867288.cms",
+        "summary": "Shringar House of Mangalsutra IPO, worth Rs 400.95 crore, saw strong demand, subscribing over 60 times. Allotment will be announced on September 15, with listing on September 17. The grey market premium of Rs 31 suggests potential 18\u201319% gains, though the act\u2026",
+        "date": "2025-09-13",
+        "time": "09:26 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123867277,width-1200,height-630,imgsize-75512,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Zotefoams (LON:ZTF) Insider Acquires 38 Shares",
+        "link": "https://www.etfdailynews.com/2025/09/13/zotefoams-lonztf-insider-acquires-38-shares/",
+        "summary": "Zotefoams plc (LON:ZTF \u2013 Get Free Report) insider Gary McGrath bought 38 shares of the stock in a transaction on Thursday, September 11th. The shares were acquired at an average cost of GBX 392 per share, for a total transaction of \u00a3148.96. Gary McGrath also \u2026",
+        "date": "2025-09-13",
+        "time": "05:20 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/zotefoams-plc-logo-1200x675.jpg&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Ten-League International Holdings Limited Receives Nasdaq Notification Regarding Minimum Bid Price Deficiency",
+        "link": "https://www.globenewswire.com/news-release/2025/09/12/3149437/0/en/Ten-League-International-Holdings-Limited-Receives-Nasdaq-Notification-Regarding-Minimum-Bid-Price-Deficiency.html",
+        "summary": "SINGAPORE, Sept. 12, 2025 (GLOBE NEWSWIRE) -- Ten-League International Holdings Limited (NASDAQ: TLIH) (the \u201cCompany\u201d), a Singapore-based provider of turnkey project solutions, today announced that on September 9, 2025, it received a deficiency letter (the \u201cN\u2026",
+        "date": "2025-09-12",
+        "time": "20:30 IST",
+        "source": "GlobeNewswire",
+        "image": "https://ml.globenewswire.com/Resource/Download/7e35bdc6-58d7-4ac2-bca7-ab34bd1aa88a"
+      },
+      {
+        "title": "Nucor And Reliance Seen As Steel's Strongest Defenders Against Market Challenges",
+        "link": "https://finance.yahoo.com/news/nucor-reliance-seen-steels-strongest-174422457.html",
+        "summary": "The North American steel sector is grappling with weak pricing and muted demand growth, leaving investors cautious in the absence of clear catalysts. With...",
+        "date": "2025-09-12",
+        "time": "17:44 IST",
+        "source": "Yahoo Entertainment",
+        "image": "https://media.zenfs.com/en/Benzinga/6edc7cb8cc3f089a68555d7a579ad161"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news items do not directly relate to Reliance or its operations."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T06:05:31.431655Z"
+  },
+  "symbol::ETERNAL": {
+    "news": [
+      {
+        "title": "Dev Accelerator IPO valued at 310x P/E, yet retail bids soar 59X! Here\u2019s why",
+        "link": "https://economictimes.indiatimes.com/markets/ipos/fpos/dev-accelerator-ipo-valued-at-310x-p/e-yet-retail-bids-soar-59x-heres-why/articleshow/123844387.cms",
+        "summary": "Dev Accelerator's IPO witnessed strong retail investor interest, subscribing over 48 times on the second day, despite valuation concerns. SBI Securities estimates a high FY25 P/E multiple of 310.10, significantly above peers. While SBI Securities suggests cau\u2026",
+        "date": "2025-09-12",
+        "time": "05:45 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123844359,width-1200,height-630,imgsize-18396,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Stock Market Highlights 12 September 2025: Sensex closed 355.97 pts or 0.44% higher at 81,904.70. Nifty 50 increased by 108.50 pts or 0.43% to settle at 25,114.00",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-12-september-2025/article70037458.ece",
+        "summary": "Sensex, Nifty, Share Prices LIVE 12 September 2025: Benchmark indices the BSE Sensex and NSE Nifty spurted up 0.5 per cent each at mid-session on Friday. Sensex closed 355.97 pts or 0.44% higher at 81,904.70. Nifty 50 increased by 108.50 pts or 0.43% to settl\u2026",
+        "date": "2025-09-12",
+        "time": "01:12 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/bss9hi/article69972677.ece/alternates/LANDSCAPE_1200/IMG_PO27_Markets_2_1_7QEA4EGP.jpg"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rises 124 points, Nifty reclaims 25,000 despite rupee hitting record low",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-11-septmber-2025/article69123955.ece",
+        "summary": "Sensex, Nifty updates on 11 September 2025: The benchmark indices ended higher on Thursday, extending their winning run, buoyed by global market optimism and hopes of a US Federal Reserve rate cut. The BSE Sensex gained 123.58 points, or 0.15 per cent, to clo\u2026",
+        "date": "2025-09-11",
+        "time": "01:15 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/di6bsa/article69079701.ece/alternates/LANDSCAPE_1200/PO16_BS_Stock_growth.jpg"
+      },
+      {
+        "title": "Plenary session of the 10th Eastern Economic Forum",
+        "link": "https://www.globalsecurity.org/wmd/library/news/russia/2025/09/russia-250905-kremlin03.htm",
+        "summary": "Vladimir Putin took part in the 10th Eastern Economic Forum.",
+        "date": "2025-09-09",
+        "time": "09:16 IST",
+        "source": "Globalsecurity.org",
+        "image": null
+      },
+      {
+        "title": "Trexquant Investment LP Lowers Holdings in GRAVITY Co., Ltd. $GRVY",
+        "link": "https://www.etfdailynews.com/2025/09/09/trexquant-investment-lp-lowers-holdings-in-gravity-co-ltd-grvy/",
+        "summary": "Trexquant Investment LP lowered its holdings in shares of GRAVITY Co., Ltd. (NASDAQ:GRVY \u2013 Free Report) by 29.9% during the first quarter, HoldingsChannel.com reports. The firm owned 9,325 shares of the technology company\u2019s stock after selling 3,978 shares du\u2026",
+        "date": "2025-09-09",
+        "time": "07:14 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/gravity-co-ltd-logo-1200x675.png?v=20240522102745&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rises 314 pts, Nifty tops 24,850; Infosys jumps 5% on buyback buzz",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-9-september-2025/article70026610.ece",
+        "summary": "Sensex, Nifty updates on 9 Sept 2025: The Sensex gained 314 points to close at 81,101 and the Nifty ended 95 points higher at 24,869 on Tuesday, supported by IT stocks and hopes of a U.S. Fed rate cut. Infosys surged over 5% after announcing a board meet to c\u2026",
+        "date": "2025-09-09",
+        "time": "01:28 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/8bfcpv/article70021800.ece/alternates/LANDSCAPE_1200/PO_Candle_chart.jpg"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news items do not directly pertain to ETERNAL or its market performance."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T06:05:51.650024Z"
+  },
+  "symbol::PNB": {
+    "news": [
+      {
+        "title": "LIC shares fall 15% in a year, over 70% of portfolio stocks fall up to 70%",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/lic-shares-fall-15-in-a-year-over-70-of-portfolio-stocks-fall-up-to-70/articleshow/123822766.cms",
+        "summary": "LIC is facing a challenging year, with its shares down 15% and over 70% of its portfolio stocks in the red, some plunging as much as 74%. Despite the overall slump, select holdings like Tourism Finance Corporation and Laurus Labs have delivered strong gains.",
+        "date": "2025-09-11",
+        "time": "05:26 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123822785,width-1200,height-630,imgsize-39366,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/5iltxi/article70000180.ece/alternates/LANDSCAPE_1200/IMG_PO16_Candle_2_2_1_GTE482N4.jpg"
+      },
+      {
+        "title": "Share Market Highlights: Sensex rises 314 pts, Nifty tops 24,850; Infosys jumps 5% on buyback buzz",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-9-september-2025/article70026610.ece",
+        "summary": "Sensex, Nifty updates on 9 Sept 2025: The Sensex gained 314 points to close at 81,101 and the Nifty ended 95 points higher at 24,869 on Tuesday, supported by IT stocks and hopes of a U.S. Fed rate cut. Infosys surged over 5% after announcing a board meet to c\u2026",
+        "date": "2025-09-09",
+        "time": "01:28 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/8bfcpv/article70021800.ece/alternates/LANDSCAPE_1200/PO_Candle_chart.jpg"
+      },
+      {
+        "title": "All You Need To Know Going Into Trade On Monday",
+        "link": "https://www.ndtvprofit.com/markets/stock-market-today-all-you-need-to-know-going-into-trade-on-august-25-2025",
+        "summary": "The NSE Nifty 50 ended 213.65 points or 0.85% lower at 24,870.10 and the BSE Sensex closed 693.86 points or 0.85% down at 81,306.85. Nifty Aug futures is down by 0.93% to 24,890 at a premium of 19.90 points. Nifty Aug futures open interest down by 5.64%. Nift\u2026",
+        "date": "2025-08-25",
+        "time": "01:38 IST",
+        "source": "Ndtvprofit.com",
+        "image": "https://media.assettype.com/bloombergquint%2F2024-08-08%2Ff5dqiapj%2Fstock-market-6368031_1280.jpg?rect=0%2C39%2C1280%2C672&w=1200&auto=format%2Ccompress&ogImage=true"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news does not pertain to PNB specifically."
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T06:06:07.450785Z"
+  },
+  "sector::Information Technology": {
+    "sector": "Information Technology",
+    "news": [
+      {
+        "title": "Comparing Bureau Veritas Registre International De Classification (OTCMKTS:BVRDF) & Equifax (NYSE:EFX)",
+        "link": "https://www.etfdailynews.com/2025/09/14/comparing-bureau-veritas-registre-international-de-classification-otcmktsbvrdf-equifax-nyseefx/",
+        "summary": "Equifax (NYSE:EFX \u2013 Get Free Report) and Bureau Veritas Registre International De Classification (OTCMKTS:BVRDF \u2013 Get Free Report) are both large-cap business services companies, but which is the superior stock? We will contrast the two companies based on the\u2026",
+        "date": "2025-09-14",
+        "time": "06:05 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/bureau-veritas-sa-logo-1200x675.png?v=20240530100452&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Corporate Actions This Week: Godfrey Phillips, National Fertilizer, India Glycols, BEML And More",
+        "link": "https://www.ndtvprofit.com/markets/corporate-actions-this-week-godfrey-phillips-national-fertilizer-india-glycols-beml-and-more",
+        "summary": "The week of Sept. 15, is filled with corporate actions, including dividends, a bonus issue, and a stock split. Investors should be aware of these dates to ensure they meet the eligibility requirements for these benefits. Under India's T+1 settlement cycle, yo\u2026",
+        "date": "2025-09-14",
+        "time": "04:52 IST",
+        "source": "Ndtvprofit.com",
+        "image": "https://media.assettype.com/bloombergquint%2F2025-08-10%2Fivnoz0um%2Fdiviends.png?rect=0%2C76%2C1215%2C638&w=1200&auto=format%2Ccompress&ogImage=true"
+      },
+      {
+        "title": "New index fund bets on sector toppers: Should you invest?",
+        "link": "https://www.thehindubusinessline.com/portfolio/mutual-funds/this-new-index-fund-bets-only-on-sector-toppers-should-you-invest/article70036672.ece",
+        "summary": "Invest in Bandhan Mutual Fund's BSE India Sector Leaders scheme for long-term wealth creation and sector-leading stock exposure.",
+        "date": "2025-09-13",
+        "time": "15:51 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/lazlrt/article70046588.ece/alternates/LANDSCAPE_1200/PO14_Circuit_arrows.jpg"
+      },
+      {
+        "title": "Weekly wrap: 8 BSE 500 stocks deliver double-digit returns. Infosys joins top Sensex gainers",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/weekly-wrap-8-bse-500-stocks-deliver-double-digit-returns-infosys-joins-top-sensex-gainers/articleshow/123866624.cms",
+        "summary": "Markets posted modest weekly gains with 64% of BSE 500 stocks closing positive. Dilip Buildcon led gainers with 18%, while Godfrey Phillips India topped losers with 9%. Sectoral strength came from capital goods and IT, while consumer durables lagged.",
+        "date": "2025-09-13",
+        "time": "08:20 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123866619,width-1200,height-630,imgsize-15858,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Dynamic Technology Lab Private Ltd Buys New Stake in Xerox Holdings Co. $XRX",
+        "link": "https://www.etfdailynews.com/2025/09/13/dynamic-technology-lab-private-ltd-buys-new-stake-in-xerox-holdings-co-xrx/",
+        "summary": "Dynamic Technology Lab Private Ltd bought a new stake in Xerox Holdings Co. (NYSE:XRX \u2013 Free Report) during the first quarter, HoldingsChannel reports. The institutional investor bought 74,609 shares of the information technology services provider\u2019s stock, va\u2026",
+        "date": "2025-09-13",
+        "time": "08:02 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/xerox-corp-logo-1200x675.jpg&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Nifty closes above 25,000 for a 2nd day, points to more gains",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/nifty-closes-above-25000-for-a-2nd-day-points-to-more-gains/articleshow/123863208.cms",
+        "summary": "Domestic equities marked a second consecutive week of gains, propelled by a surge in IT stocks following positive remarks from Donald Trump on India and Infosys' share buyback announcement. The NSE Nifty closed above 25,000, fueling optimism for further gains\u2026",
+        "date": "2025-09-13",
+        "time": "03:58 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123863218,width-1200,height-630,imgsize-58226,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "From 'Game Of Rich' To Powering 8.5 Crore Households",
+        "link": "https://www.ndtvprofit.com/markets/national-stock-exchange-of-india-nse-ashish-kumar-chauhan-stock-trading-investors",
+        "summary": "Ashish Kumar Chauhan, chief executive officer of National Stock Exchange of India Ltd, has highlighted NSE's role in popularising stock trading and making it more accessible to the average Indian. The managing director discussed NSE's role in having stock tra\u2026",
+        "date": "2025-09-13",
+        "time": "00:30 IST",
+        "source": "Ndtvprofit.com",
+        "image": "https://media.assettype.com/bloombergquint%2F2025-07-25%2Fenhka0e7%2F43db2c6e-ccdb-4d2a-b4b3-7ec385a45060.jpg?w=1200&auto=format%2Ccompress&ogImage=true"
+      },
+      {
+        "title": "Enovix Korea Named 2025 Best Workplace for Job Creation in Korea by Ministry of Employment and Labor",
+        "link": "https://www.globenewswire.com/news-release/2025/09/12/3149451/0/en/Enovix-Korea-Named-2025-Best-Workplace-for-Job-Creation-in-Korea-by-Ministry-of-Employment-and-Labor.html",
+        "summary": "FREMONT, Calif., Sept. 12, 2025 (GLOBE NEWSWIRE) -- Enovix Corporation (Nasdaq: ENVX) (\u201cCompany\u201d or \u201cEnovix\u201d), a leader in advanced silicon battery technology, announced today that Enovix Korea has been honored with the prestigious 2025 Best Workplaces of Kor\u2026",
+        "date": "2025-09-12",
+        "time": "21:27 IST",
+        "source": "GlobeNewswire",
+        "image": "https://ml.globenewswire.com/Resource/Download/f1d6e335-1319-44d6-993b-ddf24cacd36c"
+      },
+      {
+        "title": "Stock Index Futures Muted After Record Rally, U.S. Confidence Data on Tap",
+        "link": "https://www.barchart.com/story/news/34768810/stock-index-futures-muted-after-record-rally-u-s-confidence-data-on-tap",
+        "summary": "September S&P 500 E-Mini futures (ESU25) are down -0.11%, and September Nasdaq 100 E-Mini futures (NQU25) are down -0.04% this morning, taking a breather as ...",
+        "date": "2025-09-12",
+        "time": "10:13 IST",
+        "source": "Barchart.com",
+        "image": "https://s.yimg.com/ny/api/res/1.2/C.uNNRGF8l9OSKZ2fzzavg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD04MDA-/https://media.zenfs.com/en/barchart_com_477/d6d981efc385e17f22d05db5c2b145bf"
+      },
+      {
+        "title": "Equifax (NYSE:EFX) & PAGEGROUP (OTCMKTS:MPGPF) Head-To-Head Contrast",
+        "link": "https://www.etfdailynews.com/2025/09/12/equifax-nyseefx-pagegroup-otcmktsmpgpf-head-to-head-contrast/",
+        "summary": "Equifax (NYSE:EFX \u2013 Get Free Report) and PAGEGROUP (OTCMKTS:MPGPF \u2013 Get Free Report) are both business services companies, but which is the superior investment? We will contrast the two businesses based on the strength of their institutional ownership, risk, \u2026",
+        "date": "2025-09-12",
+        "time": "07:30 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/pagegroup-plc-logo-1200x675.png?v=20221128160232&w=240&h=240&zc=2"
+      }
+    ],
+    "summary": "Domestic equities gained, driven by a surge in IT stocks following positive remarks from Donald Trump on India and Infosys' share buyback announcement, with the NSE Nifty closing above 25,000.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.9,
+      "reason": "The news highlights a positive trend in the IT sector, boosted by favorable comments and corporate actions."
+    },
+    "evidence": [
+      "Surge in IT stocks following positive remarks from Donald Trump.",
+      "Infosys' share buyback announcement contributed to market optimism.",
+      "NSE Nifty closed above 25,000, indicating strong market performance."
+    ],
+    "last_fetched": "2025-09-15T06:07:04.698816Z"
+  },
+  "sector::Fast Moving Consumer Goods": {
+    "sector": "Fast Moving Consumer Goods",
+    "news": [
+      {
+        "title": "Brands and artisans are left in a lurch after international carriers stop shipments to the U.S.",
+        "link": "http://digiday.com/marketing/brands-and-artisans-are-left-in-a-lurch-after-international-carriers-stop-shipments-to-the-us/",
+        "summary": "In total, 88 postal operators notified the U.N. postal agency that they were suspending some or all services to the U.S.",
+        "date": "2025-09-11",
+        "time": "04:01 IST",
+        "source": "Digiday",
+        "image": "https://digiday.com/wp-content/uploads/sites/3/2025/04/digital-spend-tariff-digiday.jpg"
+      },
+      {
+        "title": "GST slabs: FMCG players could tweak popular price points",
+        "link": "https://economictimes.indiatimes.com/industry/cons-products/fmcg/gst-slabs-fmcg-players-could-tweak-popular-price-points/articleshow/123815563.cms",
+        "summary": "Consumer goods companies in India are contemplating a temporary shift away from popular low-price points like \u20b95 and \u20b910 due to policy ambiguity surrounding new GST slabs. Firms are grappling with the challenge of adjusting prices on existing inventory manufa\u2026",
+        "date": "2025-09-10",
+        "time": "18:37 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123815619,width-1200,height-630,imgsize-97352,overlay-economictimes/articleshow.jpg"
+      },
+      {
+        "title": "Sierra CEO Bret Taylor on why the AI bubble feels like the dotcom boom",
+        "link": "https://www.theverge.com/decoder-podcast-with-nilay-patel/773904/sierra-ceo-bret-taylor-ai-agents-openai-bubble-interview",
+        "summary": "Welcome to Decoder. This is Alex Heath. For my final episode as your Thursday guest host, I recently sat down with Bret Taylor, the CEO of AI startup Sierra and the chairman of OpenAI, for a live event in San Francisco, California, hosted by Alix Partners.\u00a0 V\u2026",
+        "date": "2025-09-10",
+        "time": "16:44 IST",
+        "source": "The Verge",
+        "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/Bret_Taylor.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+      },
+      {
+        "title": "For Indian FMCG giants, Nepal\u2019s political crisis is more safety risk than revenue shock",
+        "link": "https://www.livemint.com/companies/nepal-political-crisis-indian-fmcg-impact-11757502172856.html",
+        "summary": "Indian consumer goods companies like Dabur and Marico are monitoring their operations in Nepal amid the political unrest, prioritizing employee safety and business continuity..Analysts expect only a limited impact on revenues as Nepal contributes a small shar\u2026",
+        "date": "2025-09-10",
+        "time": "12:56 IST",
+        "source": "Livemint",
+        "image": "https://www.livemint.com/lm-img/img/2025/09/10/1600x900/PTI09-10-2025-000268B-0_1757508901240_1757508923606.jpg"
+      },
+      {
+        "title": "Share Market Highlights: Markets extend gains; IT, capital goods drive rally as trade talks cheer sentiment",
+        "link": "https://www.thehindubusinessline.com/markets/stock-market-highlights-10-sept-2025/article70030918.ece",
+        "summary": "Sensex, Nifty updates on 10 Septemebr 2025: Equity benchmarks ended higher on Wednesday, buoyed by optimism over India-US trade talks and hopes of a US Federal Reserve rate cut next week. The Sensex rose 323.83 points (0.40%) to 81,425.15, while the Nifty gai\u2026",
+        "date": "2025-09-10",
+        "time": "01:07 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/5iltxi/article70000180.ece/alternates/LANDSCAPE_1200/IMG_PO16_Candle_2_2_1_GTE482N4.jpg"
+      },
+      {
+        "title": "Skift Power Rankings:\u00a0Who\u2019s Making the Biggest Bets in Travel",
+        "link": "http://skift.com/2025/09/09/skift-power-rankings-whos-making-the-biggest-bets-in-travel/",
+        "summary": "Non-core expansion. Rewired distribution. Live public-policy experiments. This year\u2019s Power Rankings spotlight the leaders taking the biggest risks in travel, staking cash, reputation, and time on moves they can\u2019t easily unwind. The next 12 months will reveal\u2026",
+        "date": "2025-09-09",
+        "time": "13:10 IST",
+        "source": "Skift",
+        "image": "https://skift.com/wp-content/uploads/2025/09/power-archive-social.png?resize=1024,682"
+      },
+      {
+        "title": "FMCG trade, industry brace for choppy GST 2.0 transition",
+        "link": "https://www.thehindubusinessline.com/news/fmcg-trade-industry-brace-for-choppy-gst-20-transition/article70028676.ece",
+        "summary": "TAXING switch. Distributors want manufacturers to provide credit notes, price protection and inventory adjustments to guard against short-term losses",
+        "date": "2025-09-09",
+        "time": "06:07 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/s5dkbh/article70028670.ece/alternates/LANDSCAPE_1200/IMG_BL01_MR_FMCG_2_1_NCEN4MQA.jpg"
+      },
+      {
+        "title": "FMCG trade, industry brace for choppy GST 2.0 transition",
+        "link": "https://www.thehindubusinessline.com/economy/fmcg-trade-industry-brace-for-choppy-gst-20-transition/article70028676.ece",
+        "summary": "TAXING switch. Distributors want manufacturers to provide credit notes, price protection and inventory adjustments to guard against short-term losses",
+        "date": "2025-09-09",
+        "time": "06:07 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/s5dkbh/article70028670.ece/alternates/LANDSCAPE_1200/IMG_BL01_MR_FMCG_2_1_NCEN4MQA.jpg"
+      },
+      {
+        "title": "FMCG distributors push companies for clear guidelines to smooth GST transition",
+        "link": "https://www.livemint.com/companies/fmcg-distributors-gst-transition-gst-rate-cut-fmcg-supply-chain-gst-on-consumer-goods-aicpdf-retailer-compensation-11757340776776.html",
+        "summary": "Unless FMCG companies provide a clear mechanism for price adjustment, credit notes or compensation, distributors will suffer financial losses once the new rates kick in on 22 September, the All India Consumer Products Distributors Federation said.",
+        "date": "2025-09-08",
+        "time": "14:53 IST",
+        "source": "Livemint",
+        "image": "https://www.livemint.com/lm-img/img/2025/09/08/1600x900/2-0-849475027-fmcg1-0_1679629591486_1757342765420.JPG"
+      },
+      {
+        "title": "Polymers Market Size to Worth USD 1,351.59 Billion by 2034",
+        "link": "https://www.globenewswire.com/news-release/2025/09/08/3146252/0/en/Polymers-Market-Size-to-Worth-USD-1-351-59-Billion-by-2034.html",
+        "summary": "According to Towards Chemical and Materials, the global polymers market size was reached at USD 796.53 billion in 2024 and is expected to be worth around USD 1,351.59 billion by 2034, growing at a compound annual growth rate (CAGR) of 5.43% over the forecast \u2026",
+        "date": "2025-09-08",
+        "time": "14:40 IST",
+        "source": "GlobeNewswire",
+        "image": "https://ml.globenewswire.com/Resource/Download/01eb1f79-0c67-420b-b423-376619f975cd"
+      }
+    ],
+    "summary": "Indian FMCG companies are facing challenges due to policy changes affecting pricing strategies, with distributors seeking protections against potential losses from new GST rates. The political unrest in Nepal is also being monitored, but analysts expect limited revenue impact.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.75,
+      "reason": "The news highlights significant challenges for FMCG companies regarding pricing and potential financial losses."
+    },
+    "evidence": [
+      "Distributors demand credit notes and price protection due to new GST rates.",
+      "FMCG companies are adjusting pricing strategies amid policy ambiguity.",
+      "Political unrest in Nepal is being monitored by Indian companies."
+    ],
+    "last_fetched": "2025-09-15T06:07:23.622486Z"
+  },
+  "symbol::M&M": {
+    "news": [
+      {
+        "title": "UBS Group Issues Positive Forecast for C3.ai (NYSE:AI) Stock Price",
+        "link": "https://www.etfdailynews.com/2025/09/14/ubs-group-issues-positive-forecast-for-c3-ai-nyseai-stock-price/",
+        "summary": "C3.ai (NYSE:AI \u2013 Get Free Report) had its target price raised by equities researchers at UBS Group from $16.00 to $17.00 in a research report issued to clients and investors on Friday,Benzinga reports. The firm currently has a \u201cneutral\u201d rating on the stock. U\u2026",
+        "date": "2025-09-14",
+        "time": "06:46 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/c3ai-inc-logo-1200x675.png?v=20221129192538&w=240&h=240&zc=2"
+      },
+      {
+        "title": "AFC Gamma Inc. (NASDAQ:AFCG) Receives Average Rating of \u201cModerate Buy\u201d from Analysts",
+        "link": "https://www.etfdailynews.com/2025/09/14/afc-gamma-inc-nasdaqafcg-receives-average-rating-of-moderate-buy-from-analysts/",
+        "summary": "Shares of AFC Gamma Inc. (NASDAQ:AFCG \u2013 Get Free Report) have been assigned a consensus recommendation of \u201cModerate Buy\u201d from the four ratings firms that are presently covering the company, MarketBeat.com reports. Three investment analysts have rated the stoc\u2026",
+        "date": "2025-09-14",
+        "time": "06:34 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/afc-gamma-inc-logo-1200x675.png?v=20221214141406&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Cantor Fitzgerald Predicts Paylocity FY2026 Earnings",
+        "link": "https://www.etfdailynews.com/2025/09/14/cantor-fitzgerald-predicts-paylocity-fy2026-earnings/",
+        "summary": "Paylocity Holding Corporation (NASDAQ:PCTY \u2013 Free Report) \u2013 Investment analysts at Cantor Fitzgerald issued their FY2026 earnings per share estimates for shares of Paylocity in a research note issued to investors on Thursday, September 11th. Cantor Fitzgerald\u2026",
+        "date": "2025-09-14",
+        "time": "05:44 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/paylocity-holding-co-logo-1200x675.png?v=20210430062443&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Q3 EPS Estimates for Groupe Dynamite Lifted by Stifel Canada",
+        "link": "https://www.etfdailynews.com/2025/09/14/q3-eps-estimates-for-groupe-dynamite-lifted-by-stifel-canada/",
+        "summary": "Groupe Dynamite Inc. (TSE:GRG \u2013 Free Report) \u2013 Equities researchers at Stifel Canada upped their Q3 2026 earnings per share estimates for shares of Groupe Dynamite in a research report issued on Wednesday, September 10th. Stifel Canada analyst M. Landry now f\u2026",
+        "date": "2025-09-14",
+        "time": "05:32 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/groupe-dynamite-inc-logo-1200x675.png?v=20250620085308&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Northland Capmk Estimates Safe Pro Group Q3 Earnings",
+        "link": "https://www.etfdailynews.com/2025/09/14/northland-capmk-estimates-safe-pro-group-q3-earnings/",
+        "summary": "Safe Pro Group Inc. (NASDAQ:SPAI \u2013 Free Report) \u2013 Equities researchers at Northland Capmk issued their Q3 2025 earnings estimates for shares of Safe Pro Group in a research note issued on Tuesday, September 9th. Northland Capmk analyst M. Latimore anticipates\u2026",
+        "date": "2025-09-14",
+        "time": "05:29 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/safe-pro-group-inc-common-stock-logo-1200x675.png?v=20241212124907&w=240&h=240&zc=2"
+      },
+      {
+        "title": "Analysts Offer Predictions for Steel Dynamics Q3 Earnings",
+        "link": "https://www.etfdailynews.com/2025/09/14/analysts-offer-predictions-for-steel-dynamics-q3-earnings/",
+        "summary": "Steel Dynamics, Inc. (NASDAQ:STLD \u2013 Free Report) \u2013 Investment analysts at Seaport Res Ptn reduced their Q3 2025 earnings per share (EPS) estimates for Steel Dynamics in a research note issued on Wednesday, September 10th. Seaport Res Ptn analyst M. Englert no\u2026",
+        "date": "2025-09-14",
+        "time": "05:28 IST",
+        "source": "ETF Daily News",
+        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/steel-dynamics-inc-logo-1200x675.jpg?v=20221104113720&w=240&h=240&zc=2"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.5,
+      "reason": "The news items do not pertain to M&M or the automobile sector."
+    },
+    "evidence": [
+      "News items focus on unrelated companies and sectors.",
+      "No mention of M&M or the automobile industry.",
+      "MarketCap and PE ratios are not influenced by these news."
+    ],
+    "last_fetched": "2025-09-15T07:07:34.870502Z"
+  },
+  "sector::Automobile": {
+    "sector": "Automobile",
+    "news": [
+      {
+        "title": "F&O Talk| Nifty closes at 8-week high, Bulls to now eye 25,500\u201325,700 levels: Sudeep Shah",
+        "link": "https://economictimes.indiatimes.com/markets/expert-view/fo-talk-nifty-closes-at-8-week-high-bulls-to-now-eye-2550025700-levels-sudeep-shah/articleshow/123868255.cms",
+        "summary": "Indian equities closed the week higher as GST reforms, strong domestic demand, and softer US inflation boosted sentiment. Nifty and Sensex gained over 1.5%, while analysts see potential breakout levels for further upside in Nifty and Bank Nifty.",
+        "date": "2025-09-13",
+        "time": "10:44 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123868271,width-1200,height-630,imgsize-347856,overlay-etmarkets/articleshow.jpg"
+      },
+      {
+        "title": "Stock Market Highlights 12 September 2025: Sensex closed 355.97 pts or 0.44% higher at 81,904.70. Nifty 50 increased by 108.50 pts or 0.43% to settle at 25,114.00",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-12-september-2025/article70037458.ece",
+        "summary": "Sensex, Nifty, Share Prices LIVE 12 September 2025: Benchmark indices the BSE Sensex and NSE Nifty spurted up 0.5 per cent each at mid-session on Friday. Sensex closed 355.97 pts or 0.44% higher at 81,904.70. Nifty 50 increased by 108.50 pts or 0.43% to settl\u2026",
+        "date": "2025-09-12",
+        "time": "01:12 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/bss9hi/article69972677.ece/alternates/LANDSCAPE_1200/IMG_PO27_Markets_2_1_7QEA4EGP.jpg"
+      },
+      {
+        "title": "Auto industry in a bind on compensation cess as GST 2.0 kicks in from Sept 22",
+        "link": "https://www.thehindubusinessline.com/news/auto-industry-in-a-bind-on-compensation-cess-as-gst-20-kicks-in-from-sept-22/article70038233.ece",
+        "summary": "Auto industry seeks government reprieve on compensation cess issue, facing \u20b92,500 crore loss, hoping for resolution before September 22.",
+        "date": "2025-09-11",
+        "time": "15:04 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/news/kjvpfd/article70038452.ece/alternates/LANDSCAPE_1200/maruti.jpg"
+      },
+      {
+        "title": "Michael Hudson: Trump\u2019s Economic War Against Europe, Korea and Japan",
+        "link": "https://www.nakedcapitalism.com/2025/09/michael-hudson-trumps-economic-war-against-europe-korea-and-japan.html",
+        "summary": "On the impact of Trump overplaying his hand with trade partners who aren't all that dependent on the US.",
+        "date": "2025-09-11",
+        "time": "08:00 IST",
+        "source": "Nakedcapitalism.com",
+        "image": null
+      },
+      {
+        "title": "CNBC's Inside India newsletter: What\u2019s keeping the Indian middle class from driving an electric car?",
+        "link": "https://www.cnbc.com/2025/09/11/cnbcs-inside-india-newsletter-whats-keeping-the-middle-class-from-driving-an-ev.html",
+        "summary": "EV giants are making moves in India, driving old market players to learn new tricks, and the Indian middle class is left wondering: could my next SUV be electric?",
+        "date": "2025-09-11",
+        "time": "06:55 IST",
+        "source": "CNBC",
+        "image": "https://image.cnbcfm.com/api/v1/image/108197285-1757562885936-gettyimages-2224572384-aditya-notitle250715_npOm3.jpeg?v=1757562929&w=1920&h=1080"
+      },
+      {
+        "title": "FADA warns of stock build-up, seeks inventory discipline by automakers to protect dealer viability",
+        "link": "https://economictimes.indiatimes.com/industry/auto/auto-news/fada-warns-of-stock-build-up-seeks-inventory-discipline-by-automakers-to-protect-dealer-viability/articleshow/123813176.cms",
+        "summary": "Indian auto dealers are facing financial strain due to high inventory levels, thin margins, and rising costs associated with electric vehicle transition and digitalization. The Federation of Automobile Dealers Associations (FADA) is urging automakers to imple\u2026",
+        "date": "2025-09-10",
+        "time": "16:31 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123813128,width-1200,height-630,imgsize-44804,overlay-economictimes/articleshow.jpg"
+      },
+      {
+        "title": "Auto dealers urge PM for relief on \u20b92,500-cr cess credits under GST 2.0",
+        "link": "https://economictimes.indiatimes.com/industry/auto/auto-news/auto-dealers-urge-pm-for-relief-on-2500-cr-cess-credits-under-gst-2-0/articleshow/123800142.cms",
+        "summary": "Automobile dealers are urgently seeking Prime Minister Modi's intervention to prevent the lapse of \u20b92,500 crore in compensation cess credits with the upcoming GST regime changes. Fada warns of severe financial strain on dealerships, impacting working capital,\u2026",
+        "date": "2025-09-10",
+        "time": "04:53 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123800128,width-1200,height-630,imgsize-42222,overlay-economictimes/articleshow.jpg"
+      },
+      {
+        "title": "CNH chief says US tariffs on India mark \u2018pause\u2019 in trade talks",
+        "link": "https://www.thehindubusinessline.com/companies/cnh-chief-says-us-tariffs-on-india-mark-pause-in-trade-talks/article70030169.ece",
+        "summary": "Firm currently shipping from India to the US only when absolutely necessary, as higher duties made most consignments uneconomical",
+        "date": "2025-09-10",
+        "time": "03:43 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/news/iuz9gl/article70030388.ece/alternates/LANDSCAPE_1200/Image%20-%20Mr.%20Gerrit%20Marx%20Chief%20Executive%20Officer%20CNH.jpg"
+      },
+      {
+        "title": "Lakeland Fire + Safety Reports Fiscal Second Quarter 2026 Financial Results",
+        "link": "https://www.globenewswire.com/news-release/2025/09/09/3147325/0/en/Lakeland-Fire-Safety-Reports-Fiscal-Second-Quarter-2026-Financial-Results.html",
+        "summary": "Lakeland Fire + Safety Reports Fiscal Second Quarter 2026 Financial Results......",
+        "date": "2025-09-09",
+        "time": "20:01 IST",
+        "source": "GlobeNewswire",
+        "image": "https://ml.globenewswire.com/Resource/Download/853426e1-ec8b-4f99-b196-74543514c3ba"
+      },
+      {
+        "title": "Automobile dealers urge PM to resolve issues on compensation cess",
+        "link": "https://www.thehindubusinessline.com/news/automobile-dealers-urge-pm-to-resolve-issues-on-compensation-cess/article70029575.ece",
+        "summary": "Automobile dealers seek resolution on compensation cess issue from PM Modi before GST 2.0, facing potential \u20b92,500 crore loss.",
+        "date": "2025-09-09",
+        "time": "12:52 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/4a2jg9/article70029678.ece/alternates/LANDSCAPE_1200/IMG_BL---PTI102420190001_2_1_E59I51L5.jpg"
+      }
+    ],
+    "summary": "Indian auto dealers are facing financial strain due to high inventory and costs related to the electric vehicle transition. They are urgently seeking government intervention to resolve a \u20b92,500 crore compensation cess issue before GST changes take effect.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.9,
+      "reason": "The news highlights significant financial challenges for auto dealers, indicating a negative outlook for the sector."
+    },
+    "evidence": [
+      "Auto industry seeks government reprieve on compensation cess issue, facing \u20b92,500 crore loss.",
+      "Automobile dealers are urgently seeking Prime Minister Modi's intervention to prevent the lapse of \u20b92,500 crore in compensation cess credits.",
+      "Indian auto dealers are facing financial strain due to high inventory levels, thin margins, and rising costs."
+    ],
+    "last_fetched": "2025-09-15T07:08:02.312954Z"
   }
 }

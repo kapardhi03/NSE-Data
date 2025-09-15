@@ -460,9 +460,9 @@ app = FastAPI(title="Truvith Data Service")
 # CORS - restrict in prod
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8501", "http://192.168.68.112:8501", "*"],
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
