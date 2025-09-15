@@ -779,5 +779,510 @@
       "Indian auto dealers are facing financial strain due to high inventory levels, thin margins, and rising costs."
     ],
     "last_fetched": "2025-09-15T07:08:02.312954Z"
+  },
+  "sector::Top Indian Market News::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "sector": "Top Indian Market News",
+    "news": [
+      {
+        "title": "India Eases Minimum Equity Offer Size in Boost for Mega-Cap IPOs",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-12/india-eases-minimum-equity-offer-size-in-boost-for-mega-cap-ipos",
+        "summary": "India's securities market regulator made it easier for very large private companies to go public by allowing them to make an initial public\u00a0...",
+        "date": "2025-09-12",
+        "time": "20:53 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/ikTLMp8UMYAA/v1/1200x800.jpg"
+      },
+      {
+        "title": "India Investors Whiplashed by Tariffs, Taxes and Valuations",
+        "link": "https://www.bloomberg.com/news/newsletters/2025-09-11/indian-investors-face-volatility-with-tariffs-gst-and-stock-valuations",
+        "summary": "In the thick of India's financialization boom, Abhinandan Lodha is giving an age-old business a new twist. He describes it as \u201cbranded land\u201d or\u00a0...",
+        "date": "2025-09-11",
+        "time": "10:46 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iOUUGzwd38Nw/v0/-1x-1.webp"
+      },
+      {
+        "title": "Indian Gold ETFs Continue to Shine on Safe Haven Appeal",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-12/india-market-buzz-tech-lags-ai-boom-gold-shines-for-investors",
+        "summary": "Indian stocks may lag behind their regional peers with Nifty futures largely flat \u00b7 Export-driven sectors face challenges, including a margin\u00a0...",
+        "date": "2025-09-12",
+        "time": "08:28 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iIXls_aeHI2c/v0/1200x800.png"
+      },
+      {
+        "title": "KKR, Blackstone Help India Become Asia\u2019s Private Equity HQ",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-10/kkr-blackstone-turn-india-into-asia-s-buyout-hq-after-china-dip",
+        "summary": "Global asset managers from KKR & Co. to Blackstone Inc. are ramping up investments in India and elevating locally-based executives to key\u00a0...",
+        "date": "2025-09-10",
+        "time": "10:15 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iOF6HBhZcgG8/v0/1200x800.jpg"
+      },
+      {
+        "title": "Stocks",
+        "link": "https://www.bloomberg.com/markets/stocks",
+        "summary": "Market News \u00b7 Cantor Doubled Size of Investment Bank, Sees More Growth Ahead \u00b7 Lazard Said to Hire Two Managing Directors From Bank of America \u00b7 JPMorgan\u00a0...",
+        "date": "2015-01-28",
+        "time": "10:28 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Microsoft CEO-Backed Groww to Make Public Filing for India IPO",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-12/microsoft-ceo-backed-groww-to-make-public-filing-for-india-ipo",
+        "summary": "Chief Executive Officer Satya Nadella, the firm is seeking to raise between $650 million and $800 million at a valuation of up to $8 billion,\u00a0...",
+        "date": "2025-09-12",
+        "time": "17:37 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iA3LQ8E7Qeb8/v1/1200x900.jpg"
+      },
+      {
+        "title": "US Defense Team Heads to India as Leaders Revive Trade Talks",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-11/us-defense-team-heads-to-india-as-leaders-revive-trade-talks",
+        "summary": "A team from the US Defense Department and Boeing Co. executives are expected to visit India to negotiate the sale of surveillance aircraft.",
+        "date": "2025-09-11",
+        "time": "12:14 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Embrace Chips, India, and Skip Those Tech Dreams",
+        "link": "https://www.bloomberg.com/opinion/articles/2025-09-11/embrace-chips-india-and-skip-those-tech-dreams",
+        "summary": "It is a truth universally acknowledged that a nation of reasonable size and prosperity must be in want of a semiconductor industry.",
+        "date": "2025-09-12",
+        "time": "02:30 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iCqnBrrdavjo/v1/-1x-1.webp"
+      },
+      {
+        "title": "BYD\u2019s Senior Management Set to Visit India as Modi-Xi Reset Ties",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-10/china-s-byd-to-send-senior-staff-set-to-visit-india-after-modi-xi-ease-relations",
+        "summary": "BYD Co. is gearing up for a renewed push into India as warming diplomatic ties pave the way for the Chinese electric-vehicle giant to penetrate\u00a0...",
+        "date": "2025-09-10",
+        "time": "11:35 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iqw2jiHj2cpc/v1/-1x-1.webp"
+      },
+      {
+        "title": "Trade setup for September 15: Top 15 things to know before the opening bells",
+        "link": "https://www.moneycontrol.com/news/business/markets/trade-setup-for-september-15-top-15-things-to-know-before-the-opening-bells-13545276.html",
+        "summary": "The Nifty 50 continued its upward journey for the eighth consecutive session on September 12, rising 0.4 percent to close at its highest\u00a0...",
+        "date": "2025-09-14",
+        "time": "23:07 IST",
+        "source": "Moneycontrol",
+        "image": "https://images.moneycontrol.com/static-mcnews/2025/09/20250906042355_sensex_nifty1.jpg?impolicy=website&width=1600&height=900"
+      }
+    ],
+    "summary": "India's securities market regulator is facilitating IPOs for large private companies, while global asset managers increase investments. Despite challenges in export-driven sectors, the Nifty 50 continues to rise, indicating a positive market trend.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.85,
+      "reason": "The news highlights regulatory support for IPOs and increased foreign investment, contributing to a bullish market sentiment."
+    },
+    "evidence": [
+      "India's securities market regulator eases IPO process for large private companies.",
+      "Global asset managers like KKR and Blackstone are ramping up investments in India.",
+      "The Nifty 50 has risen for eight consecutive sessions, indicating strong market performance."
+    ],
+    "last_fetched": "2025-09-15T09:34:23.101854Z"
+  },
+  "sector::Financial Services::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "sector": "Financial Services",
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T08:47:27.738886Z"
+  },
+  "sector::Top Indian Market News::IN::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "sector": "Top Indian Market News",
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T08:52:00.276494Z"
+  },
+  "symbol::BHARTIARTL::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T08:52:20.410438Z"
+  },
+  "sector::Indian Stock Market::IN::anytime::en::www.bloomberg.com::10": {
+    "sector": "Indian Stock Market",
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T09:05:56.926893Z"
+  },
+  "symbol::INFY::IN::anytime::en::www.bloomberg.com::10": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T09:15:34.756026Z"
+  },
+  "symbol::INFY::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "news": [
+      {
+        "title": "INFY: Infosys Ltd Stock Price Quote - New York - Bloomberg",
+        "link": "https://www.bloomberg.com/quote/INFY:US",
+        "summary": "Infosys Limited provides IT consulting and software services, including e-business, program management and supply chain solutions.",
+        "date": "2014-03-15",
+        "time": "09:30 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Bearishness on Indian Tech Bellwether Infosys Reaches Post-Brexit High",
+        "link": "https://www.bloomberg.com/news/articles/2023-06-08/bearishness-on-india-s-infosys-reaches-post-brexit-high-amid-recession-fears",
+        "summary": "The stock is down 15% so far in 2023 on concerns over an earnings slowdown, making it the worst performer on the NSE Nifty 50 Index after Adani Enterprises Ltd.",
+        "date": "2023-06-07",
+        "time": "12:30 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/isqjQ.KvZgAw/v1/-1x-1.webp"
+      },
+      {
+        "title": "Infosys Ltd",
+        "link": "https://www.bloomberg.com/profile/company/INFY:US",
+        "summary": "Infosys Limited provides IT consulting and software services, including e-business, program management and supply chain solutions.",
+        "date": "2019-03-02",
+        "time": "18:41 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Franklin Templeton Investment Funds - Franklin India Fund",
+        "link": "https://www.bloomberg.com/quote/FRINASA:LX",
+        "summary": "Franklin Templeton Investment Funds - Franklin Templeton India Fund is a SICAV incorporated in Luxembourg. The Fund's objective is to provide capital\u00a0...",
+        "date": "2016-10-31",
+        "time": "23:31 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Pictet - Indian Equities",
+        "link": "https://www.bloomberg.com/quote/PIPINDI:LX",
+        "summary": "Performance charts for Pictet - Indian Equities Fund (PIPINDI) including intraday, historical and comparison charts, technical analysis and trend lines.",
+        "date": "2015-03-21",
+        "time": "14:23 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Franklin Templeton Investment Funds - Franklin India Fund",
+        "link": "https://www.bloomberg.com/quote/FT99:GR",
+        "summary": "Performance charts for Franklin Templeton Investment Funds - Franklin India Fund (FT99) including intraday, historical and comparison charts,\u00a0...",
+        "date": "2019-12-18",
+        "time": "13:59 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Goldman Sachs Emerging Markets Equity Insights Fund",
+        "link": "https://www.bloomberg.com/quote/GERIX:US",
+        "summary": "Performance charts for Goldman Sachs Emerging Markets Equity Insights Fund (GERIX) including intraday, historical and comparison charts, technical analysis\u00a0...",
+        "date": "2015-04-25",
+        "time": "05:04 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "TCS rating - \u2018outperform\u2019: Macquarie eyes 27% share price gain on cloud deals, says \u2018better than...",
+        "link": "https://www.moneycontrol.com/news/business/stocks/tcs-rating-outperform-macquarie-eyes-27-share-price-gain-on-cloud-deals-says-better-than-infy-12824155.html",
+        "summary": "Tata Consultancy Services share price ended flat at Rs 4,511 on Tuesday, 18 September. TCS stock has gained over 18 percent so far this year\u00a0...",
+        "date": "2024-09-18",
+        "time": "12:30 IST",
+        "source": "Moneycontrol",
+        "image": "https://images.moneycontrol.com/static-mcnews/2024/04/410174539.jpg?impolicy=website&width=1600&height=900"
+      },
+      {
+        "title": "INFY 30Sep2025",
+        "link": "https://m.moneycontrol.com/india/fnoquote/infosys/IT",
+        "summary": "Super Combo 4050. Powerful mix of both trader and investor packs with timely expert advice. Technical 1800. Designed especially for traders looking to tap the\u00a0...",
+        "date": "2018-10-11",
+        "time": "06:50 IST",
+        "source": "Moneycontrol",
+        "image": null
+      },
+      {
+        "title": "Infosys | Dividends > Computers - Software > Dividends declared by Infosys - BSE: 500209, NSE: INFY",
+        "link": "https://www.moneycontrol.com/company-facts/infosys/dividends/IT/",
+        "summary": "Infosys view the bonus declared by various companies, bonus ratio, record date, ex-bonus date.",
+        "date": "2024-11-12",
+        "time": "17:23 IST",
+        "source": "Moneycontrol",
+        "image": null
+      }
+    ],
+    "summary": "Infosys Limited, a major IT consulting firm, has seen its stock decline by 15% in 2023 due to concerns over an earnings slowdown, making it the worst performer on the NSE Nifty 50 Index.",
+    "sentiment": {
+      "polarity": "negative",
+      "confidence": 0.85,
+      "reason": "The significant stock decline indicates investor concerns about the company's performance."
+    },
+    "evidence": [
+      "Stock down 15% in 2023.",
+      "Worst performer on NSE Nifty 50 Index.",
+      "Concerns over earnings slowdown."
+    ],
+    "last_fetched": "2025-09-15T09:33:10.764503Z"
+  },
+  "symbol::INFY::IN::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T09:15:47.956866Z"
+  },
+  "symbol::HDFCBANK::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "news": [],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.0,
+      "reason": "no news"
+    },
+    "evidence": [],
+    "last_fetched": "2025-09-15T09:18:12.717388Z"
+  },
+  "symbol::RELIANCE::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "news": [
+      {
+        "title": "India Eases Minimum Equity Offer Size in Boost for Mega-Cap IPOs",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-12/india-eases-minimum-equity-offer-size-in-boost-for-mega-cap-ipos",
+        "summary": "India's securities market regulator made it easier for very large private companies to go public by allowing them to make an initial public\u00a0...",
+        "date": "2025-09-12",
+        "time": "20:53 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/ikTLMp8UMYAA/v1/1200x800.jpg"
+      },
+      {
+        "title": "Indian Market's Upbeat as Regulator Eases IPO, Foreign Investor Rules",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-15/india-market-buzz-dovish-vibes-data-center-boom-sebi-support",
+        "summary": "Faster inflation isn't standing in the way of more rate cuts \u00b7 India's next growth wave may be powered by data infrastructure with the data\u00a0...",
+        "date": "2025-09-15",
+        "time": "08:22 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iQZ7bbRxOmFs/v0/1200x800.png"
+      },
+      {
+        "title": "China\u2019s AI Chip Boom Fuels Cambricon, Alibaba Stock Rallies",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-09/china-s-ai-chip-boom-fuels-rallies-in-cambricon-alibaba-shares",
+        "summary": "Chip manufacturers and cloud stocks are among the major beneficiaries of China's push for homegrown technology.",
+        "date": "2025-09-10",
+        "time": "07:27 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iFTcATbqgAgA/v0/1200x800.jpg"
+      },
+      {
+        "title": "World\u2019s Fastest Deliveries Ignite an Investment Frenzy in India",
+        "link": "https://www.bloomberg.com/features/2025-India-instant-shopping/",
+        "summary": "Startups are jostling with Amazon and Walmart to turn 10-minute commerce into a $100 billion market.",
+        "date": "2025-08-27",
+        "time": "12:30 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iVDSEXG1n68c/v0/640x-1.jpg"
+      },
+      {
+        "title": "What the Pentagon\u2019s Rare Earths Deal Gets Right and Wrong",
+        "link": "https://www.bloomberg.com/news/newsletters/2025-09-10/what-the-pentagon-s-rare-earths-deal-gets-right-and-wrong",
+        "summary": "Employees load a truck with bags of rare earth concentrates at the Mountain Pass mine, operated by MP Materials, in Mountain Pass, California.",
+        "date": "2025-09-10",
+        "time": "23:07 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iV3l82e0sq6Q/v0/-1x-1.webp"
+      },
+      {
+        "title": "Education",
+        "link": "https://www.bloomberg.com/professional/products/bloomberg-terminal/education/",
+        "summary": "Bloomberg for Education offers a suite of ed-tech products and services that immerse learners directly into the financial markets and provide research and\u00a0...",
+        "date": "2024-03-25",
+        "time": "19:54 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bbhub.io/image/v1/convert?type=auto&url=https%3A%2F%2Fassets.bbhub.io%2Fprofessional%2Fsites%2F41%2FTerminal-Education_OG.jpg"
+      },
+      {
+        "title": "Activist Investor Reveals Bargain in Japan\u2019s Utility Shares",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-11/activist-investor-reveals-bargain-in-japan-s-utility-shares",
+        "summary": "Elliott has urged Kansai Electric to sell \u00a5150 billion ($1 billion) a year of non-core assets, and use the proceeds to boost dividends and\u00a0...",
+        "date": "2025-09-11",
+        "time": "10:51 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iarLE_0yqr54/v0/1200x800.jpg"
+      },
+      {
+        "title": "Is Starship the Weak Link in the US Lunar Race With China?",
+        "link": "https://www.bloomberg.com/news/newsletters/2025-09-10/is-spacex-s-starship-the-weak-link-in-us-china-lunar-race",
+        "summary": "SpaceX CEO Elon Musk posted a graphic on X revealing that the current version of Starship is only capable of putting roughly 35 tons of cargo\u00a0...",
+        "date": "2025-09-10",
+        "time": "19:38 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/idQ2SvfsIt4s/v0/-1x-1.webp"
+      },
+      {
+        "title": "Klarna\u2019s $14 Billion Valuation Draws Out FinTech Bargain Hunters",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-08/klarna-s-14-billion-valuation-draws-out-fintech-bargain-hunters",
+        "summary": "Investors are snapping up orders for Klarna Group Plc shares ahead of its much-anticipated pricing debut late Tuesday.",
+        "date": "2025-09-09",
+        "time": "18:54 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/iN19EEk3SIeE/v1/-1x-1.webp"
+      },
+      {
+        "title": "Tungsten Miner Weighs Deal as US Seeks Critical-Metal Supply",
+        "link": "https://www.bloomberg.com/news/articles/2025-09-08/tungsten-miner-weighs-deal-as-us-seeks-supplies-of-weapons-metal",
+        "summary": "Almonty Industries Inc. is considering buying a US tungsten asset to join America's push to reduce its reliance on China for the metal. The\u00a0...",
+        "date": "2025-09-09",
+        "time": "01:43 IST",
+        "source": "Bloomberg.com",
+        "image": "https://assets.bwbx.io/images/users/iqjWHBFdfxIU/i4y_C3kVF8cg/v1/1200x800.jpg"
+      }
+    ],
+    "summary": null,
+    "sentiment": {
+      "polarity": "neutral",
+      "confidence": 0.7,
+      "reason": "The news items do not directly relate to Reliance Industries or its core business operations."
+    },
+    "evidence": [
+      "No news items mention Reliance Industries specifically.",
+      "The news focuses on various sectors like technology, education, and commodities.",
+      "No financial implications for Reliance are indicated in the news."
+    ],
+    "last_fetched": "2025-09-15T09:26:33.508242Z"
+  },
+  "symbol::SBIN::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
+    "news": [
+      {
+        "title": "State Bank of India",
+        "link": "https://www.bloomberg.com/quote/SBIN:IN",
+        "summary": "Stock analysis for State Bank of India (SBIN:Natl India) including stock price, stock chart, company news, key statistics, fundamentals and company profile.",
+        "date": "2014-03-15",
+        "time": "06:52 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "SBIN/F: State Bank of India Stock Price Quote",
+        "link": "https://www.bloomberg.com/quote/SBIN/F:IN",
+        "summary": "Stock analysis for State Bank of India (SBIN/F:IN) including stock price, stock chart, company news, key statistics, fundamentals and company profile.",
+        "date": "2016-10-30",
+        "time": "04:40 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "State Bank of India",
+        "link": "https://www.bloomberg.com/profile/company/SBIN:IN",
+        "summary": "State Bank of India provides a wide range of banking and financial services to corporate, institutional, commercial, agricultural, industrial and individual\u00a0...",
+        "date": "2019-02-28",
+        "time": "12:16 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "SBI Equity Hybrid Fund",
+        "link": "https://www.bloomberg.com/quote/SBIMAGO:IN",
+        "summary": "SBI Equity Hybrid Fund. Following Follow Follow. SBIMAGO:IN. Following Follow Follow. (INR)\u00b7 Market closed. 301.9295. 1.56+0.52%. As of 12:59 AM\u00a0...",
+        "date": "2016-10-31",
+        "time": "21:32 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Sanjay Srivastava, State Bank of India Ltd: Profile and Biography",
+        "link": "https://www.bloomberg.com/profile/person/24317942",
+        "summary": "Sanjay Srivastava is Chief Gen Mgr:CAG at State Bank of India Ltd. See Sanjay Srivastava's compensation, career history, education, & memberships.",
+        "date": "2024-11-25",
+        "time": "06:44 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Jupiter India Fund",
+        "link": "https://www.bloomberg.com/quote/JUPIDIA:LN",
+        "summary": "Performance charts for Jupiter India Fund (JUPIDIA) including intraday, historical and comparison charts, technical analysis and trend lines.",
+        "date": "2015-04-03",
+        "time": "11:06 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "SBI Pension Funds Private Limited - Scheme E - Tier I",
+        "link": "https://www.bloomberg.com/quote/SBIPFE1:IN",
+        "summary": "SBI Pension Funds Private Limited - Scheme E - Tier I. Following Follow Follow. SBIPFE1:IN. Following Follow Follow. (INR)\u00b7 Market closed. 56.8491. 0.19+0.33\u00a0...",
+        "date": "2019-11-29",
+        "time": "06:52 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Tata Indian Opportunities Fund",
+        "link": "https://www.bloomberg.com/quote/TAINOPU:MP",
+        "summary": "Performance charts for Tata Indian Opportunities Fund (TAINOPU) including intraday, historical and comparison charts, technical analysis and trend lines.",
+        "date": "2016-10-31",
+        "time": "19:52 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Ashoka WhiteOak ICAV - Ashoka WhiteOak India Opportunities Fund",
+        "link": "https://www.bloomberg.com/quote/AIOFDUS:ID",
+        "summary": "Performance charts for Ashoka WhiteOak ICAV - Ashoka WhiteOak India Opportunities Fund (AIOFDUS) including intraday, historical and comparison charts,\u00a0...",
+        "date": "2018-12-22",
+        "time": "02:23 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      },
+      {
+        "title": "Dinesh Kumar Khara, State Bank of India Ltd: Profile and Biography",
+        "link": "https://www.bloomberg.com/profile/person/18452138",
+        "summary": "Dinesh Kumar Khara is Former Chairman at State Bank of India Ltd. See Dinesh Kumar Khara's compensation, career history, education, & memberships.",
+        "date": "2019-05-21",
+        "time": "07:16 IST",
+        "source": "Bloomberg.com",
+        "image": null
+      }
+    ],
+    "summary": "The news includes stock analysis and performance details for State Bank of India (SBIN), highlighting its range of banking services and recent stock performance.",
+    "sentiment": {
+      "polarity": "positive",
+      "confidence": 0.8,
+      "reason": "The news reflects positively on SBIN's services and stock performance, indicating stability and growth potential."
+    },
+    "evidence": [
+      "Stock analysis for State Bank of India includes key statistics and company news.",
+      "State Bank of India provides a wide range of banking and financial services.",
+      "Recent stock performance shows a slight increase of 0.52%."
+    ],
+    "last_fetched": "2025-09-15T09:35:01.800491Z"
   }
 }

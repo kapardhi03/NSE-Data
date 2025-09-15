@@ -455,7 +455,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from functools import lru_cache
 
-app = FastAPI(title="Truvith Data Service")
+app = FastAPI(title="NSE Data Service")
 
 # CORS - restrict in prod
 app.add_middleware(
@@ -684,30 +684,110 @@ def ohlc(symbol: str,
     return JSONResponse(content=resp)
 
 # ------------------------ OpenAI -----------------------------------------
-from news_service_v1 import get_symbol_news, get_sector_news
+# --- News endpoints (robust wrapper with logging + unwrapping) ---
+import logging
+from news_service_v1 import _validate_country_code, get_sector_news, get_symbol_news
+from fastapi import Query, Path
+from fastapi.responses import JSONResponse
+
+
+
+
+# logger (ensure defined)
+logger = logging.getLogger("data_service_v2")
+if not logger.handlers:
+    # basic fallback if logging not configured in main file
+    logging.basicConfig(level=logging.INFO)
+
+UNWRAP_SYMBOL_PAYLOAD = False
 
 @app.get("/api/news/sector")
-def api_sector_news(sector: str, model: str = "gpt-4o-mini", max_results: int = 10):
-    """
-    Query params:
-      - sector: string (required) -- one of your allowed sectors
-      - model: optional
-      - max_results: optional (default 10)
-    Returns { <sector>: { news: [...], summary:..., sentiment:... } }
-    """
+def api_sector_news(
+    sector: str = Query(...),
+    model: str = Query("gpt-4o-mini"),
+    max_results: int = Query(10),
+    country: Optional[str] = Query(None),
+    time_published: str = Query("anytime"),
+    lang: str = Query("en"),
+    sources: Optional[str] = Query(None),
+):
     if not sector:
         return JSONResponse(status_code=400, content={"error": "sector is required"})
     try:
-        return get_sector_news(sector=sector, model=model, max_results=max_results, use_cache=False)
+        srcs = sources.split(",") if sources else None
+        country_valid = _validate_country_code(country)
+        result = get_sector_news(
+            sector=sector,
+            model=model,
+            max_results=max_results,
+            use_cache=False,
+            country=country_valid,
+            time_published=time_published,
+            lang=lang,
+            sources=srcs,
+        )
+        # Log what the helper returned (keys / small preview)
+        try:
+            if isinstance(result, dict):
+                logger.info("api_sector_news: result keys=%s", list(result.keys()))
+            else:
+                logger.info("api_sector_news: result type=%s", type(result))
+        except Exception:
+            logger.exception("Failed to log api_sector_news result")
+
+        # Return explicit JSON response
+        return JSONResponse(status_code=200, content=result)
     except Exception as e:
         logger.exception("api_sector_news failed")
         return JSONResponse(status_code=500, content={"error": str(e)})
 
-# (Optional) keep existing symbol endpoint but allow sector param passthrough
 @app.get("/api/news/symbol/{symbol}")
-def api_symbol_news(symbol: str, model: str = "gpt-4o-mini", sector: Optional[str] = None):
+def api_symbol_news(
+    symbol: str = Path(...),
+    model: str = Query("gpt-4o-mini"),
+    max_results: int = Query(10),
+    sector: Optional[str] = Query(None),
+    country: Optional[str] = Query(None),
+    time_published: str = Query("anytime"),
+    lang: str = Query("en"),
+    sources: Optional[str] = Query(None),
+):
     try:
-        return get_symbol_news(symbol=symbol, model=model, use_cache=False, sector=sector)
+        srcs = sources.split(",") if sources else None
+        country_valid = _validate_country_code(country)
+        result = get_symbol_news(
+            symbol=symbol,
+            model=model,
+            use_cache=False,
+            max_results=max_results,
+            sector=sector,
+            country=country_valid,
+            time_published=time_published,
+            lang=lang,
+            sources=srcs,
+        )
+
+        # DEBUG: log the shape of the result so you can see exactly what the server will send
+        try:
+            if isinstance(result, dict):
+                logger.info("api_symbol_news: top-level keys = %s", list(result.keys()))
+                # if result has symbol key, log keys inside
+                if symbol in result and isinstance(result[symbol], dict):
+                    inner = result[symbol]
+                    logger.info("api_symbol_news: inner payload has keys = %s", list(inner.keys()))
+            else:
+                logger.info("api_symbol_news: returned type = %s", type(result))
+        except Exception:
+            logger.exception("Failed to log api_symbol_news result")
+
+        # Optionally unwrap payload so frontend gets the inner content directly
+        if UNWRAP_SYMBOL_PAYLOAD and isinstance(result, dict) and symbol in result:
+            content = result[symbol]
+        else:
+            content = result
+
+        # Always return explicit JSONResponse
+        return JSONResponse(status_code=200, content=content)
     except Exception as e:
         logger.exception("api_symbol_news failed")
         return JSONResponse(status_code=500, content={"error": str(e)})

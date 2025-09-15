@@ -594,7 +594,7 @@ if mode == "Data":
     
     # ============== TAB 5: News ====================
     with tabs[4]:
-        # ---------- Sector News panel (updated tab 4: marker shows sentiment valence, not confidence) ----------
+
         import requests
         import datetime
         from datetime import datetime
@@ -608,37 +608,107 @@ if mode == "Data":
             "Information Technology", "Oil Gas and Consumable Fuels", "Power", "Energy"
         ]
 
-        col_s1, col_s2 = st.columns([3, 1])
+        col_s1, col_s2, col_s3 = st.columns([3,1,2])
         with col_s1:
             chosen_sector = st.selectbox("Choose sector", ALLOWED_SECTORS, index=0)
         with col_s2:
             fetch_sector_news_btn = st.button("🔎 Fetch Sector News")
+        with col_s3:
+            # runtime params for provider
+            # Default is empty (no filter). Only valid codes will be passed to backend.
+            country_choice = st.selectbox("Country", ["", "IN", "US", "GB"], index=0, format_func=lambda x: ("No country filter" if x == "" else x))
+            time_choice = st.selectbox("Time window", ["anytime", "day", "hour"], index=0)
+            lang_choice = st.selectbox("Language", ["en", "hi", "es"], index=0)
 
-        # session cache
+        # Sources priority selector (multi-select)
+        DEFAULT_SOURCES = [
+            "www.bloomberg.com",
+            "moneycontrol.com",
+            "www.investing.com",
+            "www.livemint.com",
+            "www.reuters.com"
+        ]
+        chosen_sources = st.multiselect("Sources (priority order)", DEFAULT_SOURCES, default=DEFAULT_SOURCES)
+
+        # session cache for sector payload
         if "last_sector_news" not in st.session_state:
             st.session_state["last_sector_news"] = {}
         if "last_sector_news_ts" not in st.session_state:
             st.session_state["last_sector_news_ts"] = {}
+
+        # small helper: validate 2/3 letter country codes; returns None if invalid/empty
+        def _normalize_country(c: Optional[str]) -> Optional[str]:
+            if not c:
+                return None
+            s = str(c).strip()
+            if len(s) in (2, 3) and s.isalpha():
+                return s.upper()
+            return None
 
         # Fetch sector news on demand
         if fetch_sector_news_btn or chosen_sector not in st.session_state["last_sector_news"]:
             with st.spinner(f"Fetching news for '{chosen_sector}'..."):
                 api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
                 try:
-                    resp = requests.get(
-                        f"{api_host}/api/news/sector",
-                        params={"sector": chosen_sector, "max_results": 10},
-                        timeout=30
-                    )
+                    country_param = _normalize_country(country_choice)
+                    params = {
+                        "sector": chosen_sector,
+                        "max_results": 10,
+                        "time_published": time_choice,
+                        "lang": lang_choice
+                    }
+                    # only include country if valid
+                    if country_param:
+                        params["country"] = country_param
+                    if chosen_sources:
+                        params["sources"] = ",".join(chosen_sources)
+
+                    resp = requests.get(f"{api_host}/api/news/sector", params=params, timeout=30)
+                    # Defensive: try to parse JSON even on non-200 for debugging
+                    parsed = None
+                    try:
+                        parsed = resp.json()
+                    except Exception:
+                        parsed = None
+
                     if resp.status_code == 200:
-                        json_resp = resp.json()
-                        payload = json_resp.get(chosen_sector) or json_resp
+                        # backend returns either { sector: payload } or payload directly
+                        payload = None
+                        if isinstance(parsed, dict):
+                            payload = parsed.get(chosen_sector) or parsed
+                        else:
+                            payload = parsed
+
+                        # Always store the payload (even if empty) for later inspection
                         st.session_state["last_sector_news"][chosen_sector] = payload
-                        if "last_sector_news_ts" not in st.session_state or not isinstance(st.session_state["last_sector_news_ts"], dict):
-                            st.session_state["last_sector_news_ts"] = {}
                         st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
+
+                        # If payload is empty or contains no 'news' items, surface a helpful message
+                        if not payload:
+                            st.warning("Backend returned an empty payload for this sector. See debug payload below.")
+                            st.json(parsed or {"raw_text": resp.text[:2000]})
+                        else:
+                            # If backend returned an error field, show it
+                            if isinstance(payload, dict) and payload.get("error"):
+                                st.error(f"Backend error: {payload.get('error')}")
+                                st.json(payload)
+                            else:
+                                # If news list empty, show a warning but still render existing UI blocks
+                                news_items = payload.get("news") or payload.get("articles") or []
+                                if not news_items:
+                                    st.warning("No news items returned by backend for this sector. Backend payload shown for debugging.")
+                                    st.json(payload)
+                                # otherwise everything will render below as normal
                     else:
+                        # Non-200: show status & body for debugging
                         st.error(f"Failed to fetch: {resp.status_code}")
+                        if parsed:
+                            st.json(parsed)
+                        else:
+                            st.text(resp.text[:2000])
+                        # store whatever we got
+                        st.session_state["last_sector_news"][chosen_sector] = parsed or {"raw_text": resp.text}
+                        st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
                         st.stop()
                 except Exception as e:
                     st.error(f"Error fetching sector news: {e}")
@@ -655,7 +725,6 @@ if mode == "Data":
             # Sentiment object
             sentiment = sector_payload.get("sentiment", {}) or {}
             pol = sentiment.get("polarity", sentiment.get("Polarity", "neutral"))
-            # model confidence value (0..1) if any
             try:
                 confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
             except Exception:
@@ -671,32 +740,24 @@ if mode == "Data":
                 for ev in evidence:
                     st.write(f"- {ev}")
 
-            # -----------------------------
-            # Compute sentiment valence position (0..1) to plot:
-            # - Prefer explicit numeric 'score' or 'valence' from model
-            # - If in [-1,1], map to [0,1] via (v+1)/2
-            # - If absent, fallback: positive -> confidence, negative -> 1-confidence, neutral -> 0.5
-            # -----------------------------
+            # --- Sentiment plotting (unchanged behaviour) ---
+            # compute plotted valence exactly as before...
             val = None
             for k in ("score", "valence", "sentiment_score"):
                 if k in sentiment:
                     val = sentiment[k]
                     break
-            # coerce to float if possible
             try:
                 val = float(val) if val is not None else None
             except Exception:
                 val = None
 
             if val is not None:
-                # treat signed [-1,1] -> convert to [0,1]
                 if -1.0 <= val <= 1.0:
                     sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
                 else:
-                    # assume already 0..1
                     sentiment_pos = max(0.0, min(1.0, val))
             else:
-                # fallback mapping using polarity + confidence
                 pol_lower = (pol or "neutral").lower()
                 if pol_lower == "positive":
                     sentiment_pos = max(0.0, min(1.0, confidence))
@@ -705,7 +766,6 @@ if mode == "Data":
                 else:
                     sentiment_pos = 0.5
 
-            # ensure safe HTML for hover (strip problematic chars)
             def _safe_html(s: str) -> str:
                 return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
 
@@ -724,17 +784,13 @@ if mode == "Data":
             if ev_text:
                 hovertext += f"<b>Evidence:</b><br>{ev_text}"
 
-            # -----------------------------
-            # Plot: neutral line guide; diamond marker AT sentiment_pos (not confidence)
-            # -----------------------------
-            # Visual tunables (thin & compact)
-            ruler_px = None
+            # Plotting code kept identical to your prior implementation
+            import plotly.graph_objects as go
             ruler_height_px = 120
             line_width_px = 1
             marker_size = 10
             glow_size = int(marker_size * 1.6)
 
-            # color interpolation by plotted position (left=red, right=green)
             def _interp_color(t: float) -> str:
                 def lerp(a, b, u): return int(a + (b - a) * u)
                 r1,g1,b1 = (0xef,0x44,0x44)
@@ -756,11 +812,9 @@ if mode == "Data":
             mcolor = _interp_color(sentiment_pos)
             glow_color = _alpha_rgba(mcolor, 0.22)
 
-            # Build plotly figure
             fig = go.Figure()
             ypos = 0.5
 
-            # neutral base line
             fig.add_shape(
                 type="line",
                 x0=0, x1=1, y0=ypos, y1=ypos,
@@ -768,7 +822,6 @@ if mode == "Data":
                 xref="x", yref="y"
             )
 
-            # small contextual ticks (non-mapping)
             ticks_y = ypos - 0.004
             tick_height = 0.008
             zone_defs = [
@@ -784,7 +837,6 @@ if mode == "Data":
                     xref="x", yref="y"
                 )
 
-            # soft glow behind marker
             fig.add_trace(go.Scatter(
                 x=[sentiment_pos], y=[ypos],
                 mode="markers",
@@ -793,7 +845,6 @@ if mode == "Data":
                 showlegend=False
             ))
 
-            # diamond marker exactly ON the line at sentiment_pos (hover shows reason)
             fig.add_trace(go.Scatter(
                 x=[sentiment_pos], y=[ypos],
                 mode="markers+text",
@@ -804,7 +855,6 @@ if mode == "Data":
                 showlegend=False
             ))
 
-            # annotation above marker (polarity + confidence)
             pol_label = "Positive" if pol == "positive" else "Negative" if pol == "negative" else "Neutral"
             fig.add_annotation(
                 x=sentiment_pos, y=ypos + 0.14,
@@ -823,23 +873,18 @@ if mode == "Data":
             fig.update_yaxes(visible=False)
             fig.update_layout(height=ruler_height_px, margin=dict(l=6, r=6, t=6, b=6), plot_bgcolor="rgba(0,0,0,0)")
 
-            # render
-            if ruler_px:
-                fig.update_layout(width=ruler_px)
-                st.plotly_chart(fig, use_container_width=False)
-            else:
-                st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, use_container_width=True)
 
-            # accessibility badge
+            # Badge + sentiment summary line
             color_label = "🟢 Positive" if pol == "positive" else "🔴 Negative" if pol == "negative" else "🟠 Neutral"
             st.markdown(f"**Sentiment:** {color_label}  — confidence {confidence:.2f}  • plotted valence {sentiment_pos:.2f}")
 
-            # Top news list (images + titles + summary)
+            # Top news list (images + titles + summary) — include article source
             st.markdown("#### Top news")
             news_items = sector_payload.get("news", []) or []
 
             def _find_image(n):
-                for k in ("urlToImage", "image", "image_url", "cover", "thumbnail"):
+                for k in ("urlToImage", "image", "image_url", "cover", "thumbnail", "photo_url"):
                     if n.get(k):
                         return n.get(k)
                 mm = n.get("multimedia") or n.get("media")
@@ -851,6 +896,9 @@ if mode == "Data":
                         return first
                 return None
 
+            # If backend returned no news, show an informative message (payload already shown earlier)
+            if not news_items:
+                st.info("No news articles to display for this sector (backend returned zero items).")
             for n in news_items:
                 title = n.get("title") or n.get("headline") or "Untitled"
                 link = n.get("link") or n.get("url") or ""
@@ -877,6 +925,7 @@ if mode == "Data":
                         st.markdown(f"**{title}**")
                     if summary:
                         st.write(summary)
+                    # show source explicitly
                     st.caption(f"{src} • {date} {time_str}")
                     st.markdown("---")
 
