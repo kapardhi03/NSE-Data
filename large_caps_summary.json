@@ -225,31 +225,6 @@
         }
     },
     {
-        "symbol": "BAJFINANCE",
-        "eps": {
-            "quarterly_latest": 7.56,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 26.77,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.2697429276500537,
-            "components": {
-                "cagr_3y": 0.3211092006638643,
-                "cagr_5y": 0.2506277577270719,
-                "trend_lr": 0.312698826766981,
-                "ttm_profit_growth": 0.17
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.34,
-            "5y": 0.26,
-            "3y": 0.33,
-            "ttm": 0.17,
-            "GrowthRate": 0.3
-        }
-    },
-    {
         "symbol": "HCLTECH",
         "eps": {
             "quarterly_latest": 14.16,
@@ -4442,17 +4417,17 @@
     {
         "symbol": "GODFRYPHLP",
         "eps": {
-            "quarterly_latest": 68.53,
+            "quarterly_latest": 22.84,
             "quarterly_quarter": "Jun 2025",
-            "annual_prev": 206.18,
+            "annual_prev": 68.72,
             "annual_year": "Mar 2025"
         },
         "growth": {
-            "estimate": 0.3060110803171731,
+            "estimate": 0.306018758637414,
             "components": {
-                "cagr_3y": 0.3475933998239784,
-                "cagr_5y": 0.22738126801727976,
-                "trend_lr": 0.2021562872457796,
+                "cagr_3y": 0.3476031447933985,
+                "cagr_5y": 0.2273906208023826,
+                "trend_lr": 0.20215127154236745,
                 "ttm_profit_growth": 0.32
             }
         },

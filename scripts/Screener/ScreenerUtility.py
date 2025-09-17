@@ -413,6 +413,7 @@ class ScreenerUtils:
 
         return list(dict.fromkeys(large)), list(dict.fromkeys(cand))
 
-    # l, c = load_symbol_sets()
-    # export_lstocks_to_json(l, batch_size=10, pause_sec=15)
-    # export_cstocks_to_json(c, batch_size=10, pause_sec=15)
+src = ScreenerUtils()
+l, c = src.load_symbol_sets()
+src.export_lstocks_to_json(l, batch_size=10, pause_sec=15)
+src.export_cstocks_to_json(c, batch_size=10, pause_sec=15)
