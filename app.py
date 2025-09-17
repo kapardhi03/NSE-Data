@@ -1,5 +1,4 @@
 # app.py
-# Streamlit UI — Left-side selector: "Data" and "Charts"
 import io
 import os
 import streamlit as st
@@ -11,7 +10,8 @@ import time
 import logging
 from typing import Sequence, Tuple, Optional
 from scripts.quaterly_analysis import render_quarterly_ui ,compute_quarterly_returns
-
+from dotenv import load_dotenv
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -202,11 +202,10 @@ if 'batch_news_last_refresh' not in st.session_state:
 # -----------------------
 # Header always shown
 # -----------------------
-st.title("NSE — Large Caps & Candidates")
-st.caption("Real-time NSE stock analysis • Optimized for team use")
+# st.title("NSE — Large Caps & Candidates")
+# st.caption("Real-time NSE stock analysis • Optimized for team use")
 
 col1, col2, col3 = st.columns([2,1,1])
-
 
 # -----------------------
 # Mode: Data (original app UI preserved)
@@ -214,7 +213,7 @@ col1, col2, col3 = st.columns([2,1,1])
 if mode == "Data":
 
     # Tabs
-    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "📰 News", "🔄 MAE/MAD"])
+    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "🔄 MAE/MAD", "📰 News"])
 
     # ============== TAB 1: Stocks ==============
     with tabs[0]:
@@ -592,9 +591,224 @@ if mode == "Data":
 
         # ============== TAB 5: News (Compact) ==============
     
-    # ============== TAB 5: News ====================
+    # ========== TAB 5: Most Active Equities/Derivatives (three-column layout) ==========
     with tabs[4]:
+        st.subheader("🔄 Most Active: Equities & Derivatives (side-by-side)")
 
+        # Controls row (global)
+        col_ctrl_left, col_ctrl_mid, col_ctrl_right = st.columns([3, 3, 3])
+        with col_ctrl_left:
+            top_n_equities = st.selectbox("📈 Equities: Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_equities")
+            refresh_equities = st.button("🔄 Refresh Equities", key="refresh_equities")
+        with col_ctrl_mid:
+            top_n_derivatives = st.selectbox("📉 Derivatives: Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_derivatives")
+            refresh_derivatives = st.button("🔄 Refresh Derivatives", key="refresh_derivatives_middle")
+        with col_ctrl_right:
+            top_n_deriv_not_in_eq = st.selectbox("📊 Derivatives (not in equities): Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_deriv_not_in_eq")
+            refresh_deriv_not_in_eq = st.button("🔄 Refresh Derivatives (not in equities)", key="refresh_deriv_not_in_eq")
+
+        # -----------------------
+        # Cached fetchers (local to this file) - add if not already present
+        @st.cache_data(ttl=300, show_spinner=False)
+        def cached_fetch_most_active_equities(top_n: int = 10):
+            try:
+                client = get_nse_client()
+                equities = client.most_active_equity_stocks_by_volume() or []
+                # normalize and slice
+                equities = [s for s in equities if s][:top_n]
+                return equities
+            except Exception as e:
+                logger.error(f"Error fetching most active equities: {e}")
+                return []
+
+        @st.cache_data(ttl=300, show_spinner=False)
+        def cached_fetch_most_active_derivatives(top_n: int = 10):
+            try:
+                client = get_nse_client()
+                derivatives = client.most_active_underlying(sort_by="totalTurnover", descending=True) or []
+                derivatives = [s for s in derivatives if s][:top_n]
+                return derivatives
+            except Exception as e:
+                logger.error(f"Error fetching most active derivatives: {e}")
+                return []
+
+        # Note: Your cached_fetch_derivatives_not_in_equities(top_n) is reused here.
+
+        # -----------------------
+        # Determine whether to fetch / use cache (equities)
+        need_fetch_equities = (
+            refresh_equities
+            or "equities_data" not in st.session_state
+            or st.session_state.get("equities_top_n") != top_n_equities
+        )
+        if need_fetch_equities:
+            if refresh_equities:
+                try:
+                    cached_fetch_most_active_equities.clear()
+                except Exception:
+                    pass
+            with st.spinner("📡 Fetching most active equities..."):
+                equities_symbols = cached_fetch_most_active_equities(top_n=top_n_equities)
+                st.session_state["equities_data"] = equities_symbols
+                st.session_state["equities_top_n"] = top_n_equities
+                st.session_state["last_equities_refresh"] = datetime.now()
+        else:
+            equities_symbols = st.session_state.get("equities_data", [])
+
+        # (derivatives middle)
+        need_fetch_derivatives_mid = (
+            refresh_derivatives
+            or "derivatives_data" not in st.session_state
+            or st.session_state.get("derivatives_top_n") != top_n_derivatives
+        )
+        if need_fetch_derivatives_mid:
+            if refresh_derivatives:
+                try:
+                    cached_fetch_most_active_derivatives.clear()
+                except Exception:
+                    pass
+            with st.spinner("📡 Fetching most active derivatives..."):
+                derivatives_symbols = cached_fetch_most_active_derivatives(top_n=top_n_derivatives)
+                st.session_state["derivatives_data"] = derivatives_symbols
+                st.session_state["derivatives_top_n"] = top_n_derivatives
+                st.session_state["last_derivatives_refresh_mid"] = datetime.now()
+        else:
+            derivatives_symbols = st.session_state.get("derivatives_data", [])
+
+        # (derivatives not in equities - right)
+        need_fetch_deriv_not_in_eq = (
+            refresh_deriv_not_in_eq
+            or "deriv_not_in_eq_data" not in st.session_state
+            or st.session_state.get("deriv_not_in_eq_top_n") != top_n_deriv_not_in_eq
+        )
+        if need_fetch_deriv_not_in_eq:
+            if refresh_deriv_not_in_eq:
+                try:
+                    cached_fetch_derivatives_not_in_equities.clear()
+                except Exception:
+                    pass
+            with st.spinner("📡 Fetching derivatives (not in equities)..."):
+                deriv_not_in_eq_symbols = cached_fetch_derivatives_not_in_equities(top_n=top_n_deriv_not_in_eq)
+                st.session_state["deriv_not_in_eq_data"] = deriv_not_in_eq_symbols
+                st.session_state["deriv_not_in_eq_top_n"] = top_n_deriv_not_in_eq
+                st.session_state["last_deriv_not_in_eq_refresh"] = datetime.now()
+        else:
+            deriv_not_in_eq_symbols = st.session_state.get("deriv_not_in_eq_data", [])
+
+        # -----------------------
+        # Display columns side-by-side
+        col_left, col_mid, col_right = st.columns([1, 1, 1], gap="large")
+
+        # Left - Most active Equities
+        with col_left:
+            st.subheader("📈 MAE")
+            if not equities_symbols:
+                st.warning("No equities data yet. Click 'Refresh Equities'.")
+            else:
+                # st.metric("🔄 Found", len(equities_symbols))
+                # st.metric("🎯 Requested", top_n_equities)
+                if st.session_state.get("last_equities_refresh"):
+                    st.metric("🕒 Last Updated", st.session_state["last_equities_refresh"].strftime("%H:%M:%S"))
+
+                # Equities table
+                df_eq = pd.DataFrame({"Symbol": equities_symbols})
+                df_eq.index = range(1, len(df_eq) + 1)
+                df_eq.index.name = "Rank"
+
+                st.dataframe(
+                    df_eq,
+                    hide_index=False,
+                    height=380,
+                    width=300,
+                    column_config={
+                        "Symbol": st.column_config.TextColumn("Symbol")
+                    }
+                )
+                st.caption("Top equity symbols by traded volume")
+                st.code(", ".join(equities_symbols), language="text")
+
+                # Downloads
+                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                csv_bytes = df_eq.to_csv(index=False).encode("utf-8")
+                txt_bytes = "\n".join(equities_symbols).encode("utf-8")
+                st.download_button("📄 Download Equities CSV", csv_bytes, file_name=f"most_active_equities_{top_n_equities}_{timestamp}.csv", mime="text/csv")
+                # st.download_button("📝 Download Equities TXT", txt_bytes, file_name=f"most_active_equities_{top_n_equities}_{timestamp}.txt", mime="text/plain")
+
+        # Middle - Most active Derivatives
+        with col_mid:
+            st.subheader("📉 MAD")
+            if not derivatives_symbols:
+                st.warning("No derivatives data yet. Click 'Refresh Derivatives'.")
+            else:
+                # st.metric("🔄 Found", len(derivatives_symbols))
+                # st.metric("🎯 Requested", top_n_derivatives)
+                if st.session_state.get("last_derivatives_refresh_mid"):
+                    st.metric("🕒 Last Updated", st.session_state["last_derivatives_refresh_mid"].strftime("%H:%M:%S"))
+
+                # Derivatives table
+                df_der = pd.DataFrame({"Symbol": derivatives_symbols})
+                df_der.index = range(1, len(df_der) + 1)
+                df_der.index.name = "Rank"
+
+                st.dataframe(
+                    df_der,
+                    hide_index=False,
+                    height=380,
+                    width=300,
+                    column_config={
+                        "Symbol": st.column_config.TextColumn("Symbol")
+                    }
+                )
+                st.caption("Most active underlying derivatives (by turnover)")
+                st.code(", ".join(derivatives_symbols), language="text")
+
+                # Downloads
+                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                csv_bytes = df_der.to_csv(index=False).encode("utf-8")
+                txt_bytes = "\n".join(derivatives_symbols).encode("utf-8")
+                st.download_button("📄 Download Derivatives CSV", csv_bytes, file_name=f"most_active_derivatives_{top_n_derivatives}_{timestamp}.csv", mime="text/csv")
+                # st.download_button("📝 Download Derivatives TXT", txt_bytes, file_name=f"most_active_derivatives_{top_n_derivatives}_{timestamp}.txt", mime="text/plain")
+
+        # Right - Most active derivatives NOT in top equities
+        with col_right:
+            st.subheader("📊 D(-)M")
+            if not deriv_not_in_eq_symbols:
+                st.warning("No data yet. Click 'Refresh Derivatives (not in equities)'.")
+            else:
+                # st.metric("🔄 Found", len(deriv_not_in_eq_symbols))
+                # st.metric("🎯 Requested", top_n_deriv_not_in_eq)
+                if st.session_state.get("last_deriv_not_in_eq_refresh"):
+                    st.metric("🕒 Last Updated", st.session_state["last_deriv_not_in_eq_refresh"].strftime("%H:%M:%S"))
+
+                df_der_not_eq = pd.DataFrame({"Symbol": deriv_not_in_eq_symbols})
+                df_der_not_eq.index = range(1, len(df_der_not_eq) + 1)
+                df_der_not_eq.index.name = "Rank"
+
+                st.dataframe(
+                    df_der_not_eq,
+                    hide_index=False,
+                    height=380,
+                    width=300,
+                    column_config={
+                        "Symbol": st.column_config.TextColumn("Symbol")
+                    }
+                )
+
+                st.caption("Derivatives filtered against top equities (top 10 by volume).")
+                st.code(", ".join(deriv_not_in_eq_symbols), language="text")
+
+                # Downloads
+                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                csv_bytes = df_der_not_eq.to_csv(index=False).encode("utf-8")
+                txt_bytes = "\n".join(deriv_not_in_eq_symbols).encode("utf-8")
+                st.download_button("📄 Download Filtered Derivatives CSV", csv_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.csv", mime="text/csv")
+                # st.download_button("📝 Download Filtered Symbols TXT", txt_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.txt", mime="text/plain")
+
+        st.caption("🔄 **Data Source**: NSE Most Active Underlying / Most Active Equity Stocks by Volume")
+        st.markdown("---")
+
+    # ============== TAB 6: News ====================
+    with tabs[5]:
         import requests
         import datetime
         from datetime import datetime
@@ -944,335 +1158,23 @@ if mode == "Data":
         st.markdown("---")
         st.caption("🔒 Internal Tool • 📊 Data from NSE • ⚡ Optimized for Performance")
 
-    # ========== TAB 6: Most Active Equities/Derivatives (three-column layout) ==========
-    with tabs[5]:
-        st.subheader("🔄 Most Active: Equities & Derivatives (side-by-side)")
-
-        # Controls row (global)
-        col_ctrl_left, col_ctrl_mid, col_ctrl_right = st.columns([3, 3, 3])
-        with col_ctrl_left:
-            top_n_equities = st.selectbox("📈 Equities: Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_equities")
-            refresh_equities = st.button("🔄 Refresh Equities", key="refresh_equities")
-        with col_ctrl_mid:
-            top_n_derivatives = st.selectbox("📉 Derivatives: Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_derivatives")
-            refresh_derivatives = st.button("🔄 Refresh Derivatives", key="refresh_derivatives_middle")
-        with col_ctrl_right:
-            top_n_deriv_not_in_eq = st.selectbox("📊 Derivatives (not in equities): Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_deriv_not_in_eq")
-            refresh_deriv_not_in_eq = st.button("🔄 Refresh Derivatives (not in equities)", key="refresh_deriv_not_in_eq")
-
-        # -----------------------
-        # Cached fetchers (local to this file) - add if not already present
-        @st.cache_data(ttl=300, show_spinner=False)
-        def cached_fetch_most_active_equities(top_n: int = 10):
-            try:
-                client = get_nse_client()
-                equities = client.most_active_equity_stocks_by_volume() or []
-                # normalize and slice
-                equities = [s for s in equities if s][:top_n]
-                return equities
-            except Exception as e:
-                logger.error(f"Error fetching most active equities: {e}")
-                return []
-
-        @st.cache_data(ttl=300, show_spinner=False)
-        def cached_fetch_most_active_derivatives(top_n: int = 10):
-            try:
-                client = get_nse_client()
-                derivatives = client.most_active_underlying(sort_by="totalTurnover", descending=True) or []
-                derivatives = [s for s in derivatives if s][:top_n]
-                return derivatives
-            except Exception as e:
-                logger.error(f"Error fetching most active derivatives: {e}")
-                return []
-
-        # Note: Your cached_fetch_derivatives_not_in_equities(top_n) is reused here.
-
-        # -----------------------
-        # Determine whether to fetch / use cache (equities)
-        need_fetch_equities = (
-            refresh_equities
-            or "equities_data" not in st.session_state
-            or st.session_state.get("equities_top_n") != top_n_equities
-        )
-        if need_fetch_equities:
-            if refresh_equities:
-                try:
-                    cached_fetch_most_active_equities.clear()
-                except Exception:
-                    pass
-            with st.spinner("📡 Fetching most active equities..."):
-                equities_symbols = cached_fetch_most_active_equities(top_n=top_n_equities)
-                st.session_state["equities_data"] = equities_symbols
-                st.session_state["equities_top_n"] = top_n_equities
-                st.session_state["last_equities_refresh"] = datetime.now()
-        else:
-            equities_symbols = st.session_state.get("equities_data", [])
-
-        # (derivatives middle)
-        need_fetch_derivatives_mid = (
-            refresh_derivatives
-            or "derivatives_data" not in st.session_state
-            or st.session_state.get("derivatives_top_n") != top_n_derivatives
-        )
-        if need_fetch_derivatives_mid:
-            if refresh_derivatives:
-                try:
-                    cached_fetch_most_active_derivatives.clear()
-                except Exception:
-                    pass
-            with st.spinner("📡 Fetching most active derivatives..."):
-                derivatives_symbols = cached_fetch_most_active_derivatives(top_n=top_n_derivatives)
-                st.session_state["derivatives_data"] = derivatives_symbols
-                st.session_state["derivatives_top_n"] = top_n_derivatives
-                st.session_state["last_derivatives_refresh_mid"] = datetime.now()
-        else:
-            derivatives_symbols = st.session_state.get("derivatives_data", [])
-
-        # (derivatives not in equities - right)
-        need_fetch_deriv_not_in_eq = (
-            refresh_deriv_not_in_eq
-            or "deriv_not_in_eq_data" not in st.session_state
-            or st.session_state.get("deriv_not_in_eq_top_n") != top_n_deriv_not_in_eq
-        )
-        if need_fetch_deriv_not_in_eq:
-            if refresh_deriv_not_in_eq:
-                try:
-                    cached_fetch_derivatives_not_in_equities.clear()
-                except Exception:
-                    pass
-            with st.spinner("📡 Fetching derivatives (not in equities)..."):
-                deriv_not_in_eq_symbols = cached_fetch_derivatives_not_in_equities(top_n=top_n_deriv_not_in_eq)
-                st.session_state["deriv_not_in_eq_data"] = deriv_not_in_eq_symbols
-                st.session_state["deriv_not_in_eq_top_n"] = top_n_deriv_not_in_eq
-                st.session_state["last_deriv_not_in_eq_refresh"] = datetime.now()
-        else:
-            deriv_not_in_eq_symbols = st.session_state.get("deriv_not_in_eq_data", [])
-
-        # -----------------------
-        # Display columns side-by-side
-        col_left, col_mid, col_right = st.columns([1, 1, 1], gap="large")
-
-        # Left - Most active Equities
-        with col_left:
-            st.subheader("📈 MAE")
-            if not equities_symbols:
-                st.warning("No equities data yet. Click 'Refresh Equities'.")
-            else:
-                # st.metric("🔄 Found", len(equities_symbols))
-                # st.metric("🎯 Requested", top_n_equities)
-                if st.session_state.get("last_equities_refresh"):
-                    st.metric("🕒 Last Updated", st.session_state["last_equities_refresh"].strftime("%H:%M:%S"))
-
-                # Equities table
-                df_eq = pd.DataFrame({"Symbol": equities_symbols})
-                df_eq.index = range(1, len(df_eq) + 1)
-                df_eq.index.name = "Rank"
-
-                st.dataframe(
-                    df_eq,
-                    hide_index=False,
-                    height=380,
-                    width=300,
-                    column_config={
-                        "Symbol": st.column_config.TextColumn("Symbol")
-                    }
-                )
-                st.caption("Top equity symbols by traded volume")
-                st.code(", ".join(equities_symbols), language="text")
-
-                # Downloads
-                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
-                csv_bytes = df_eq.to_csv(index=False).encode("utf-8")
-                txt_bytes = "\n".join(equities_symbols).encode("utf-8")
-                st.download_button("📄 Download Equities CSV", csv_bytes, file_name=f"most_active_equities_{top_n_equities}_{timestamp}.csv", mime="text/csv")
-                # st.download_button("📝 Download Equities TXT", txt_bytes, file_name=f"most_active_equities_{top_n_equities}_{timestamp}.txt", mime="text/plain")
-
-        # Middle - Most active Derivatives
-        with col_mid:
-            st.subheader("📉 MAD")
-            if not derivatives_symbols:
-                st.warning("No derivatives data yet. Click 'Refresh Derivatives'.")
-            else:
-                # st.metric("🔄 Found", len(derivatives_symbols))
-                # st.metric("🎯 Requested", top_n_derivatives)
-                if st.session_state.get("last_derivatives_refresh_mid"):
-                    st.metric("🕒 Last Updated", st.session_state["last_derivatives_refresh_mid"].strftime("%H:%M:%S"))
-
-                # Derivatives table
-                df_der = pd.DataFrame({"Symbol": derivatives_symbols})
-                df_der.index = range(1, len(df_der) + 1)
-                df_der.index.name = "Rank"
-
-                st.dataframe(
-                    df_der,
-                    hide_index=False,
-                    height=380,
-                    width=300,
-                    column_config={
-                        "Symbol": st.column_config.TextColumn("Symbol")
-                    }
-                )
-                st.caption("Most active underlying derivatives (by turnover)")
-                st.code(", ".join(derivatives_symbols), language="text")
-
-                # Downloads
-                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
-                csv_bytes = df_der.to_csv(index=False).encode("utf-8")
-                txt_bytes = "\n".join(derivatives_symbols).encode("utf-8")
-                st.download_button("📄 Download Derivatives CSV", csv_bytes, file_name=f"most_active_derivatives_{top_n_derivatives}_{timestamp}.csv", mime="text/csv")
-                # st.download_button("📝 Download Derivatives TXT", txt_bytes, file_name=f"most_active_derivatives_{top_n_derivatives}_{timestamp}.txt", mime="text/plain")
-
-        # Right - Most active derivatives NOT in top equities
-        with col_right:
-            st.subheader("📊 D(-)M")
-            if not deriv_not_in_eq_symbols:
-                st.warning("No data yet. Click 'Refresh Derivatives (not in equities)'.")
-            else:
-                # st.metric("🔄 Found", len(deriv_not_in_eq_symbols))
-                # st.metric("🎯 Requested", top_n_deriv_not_in_eq)
-                if st.session_state.get("last_deriv_not_in_eq_refresh"):
-                    st.metric("🕒 Last Updated", st.session_state["last_deriv_not_in_eq_refresh"].strftime("%H:%M:%S"))
-
-                df_der_not_eq = pd.DataFrame({"Symbol": deriv_not_in_eq_symbols})
-                df_der_not_eq.index = range(1, len(df_der_not_eq) + 1)
-                df_der_not_eq.index.name = "Rank"
-
-                st.dataframe(
-                    df_der_not_eq,
-                    hide_index=False,
-                    height=380,
-                    width=300,
-                    column_config={
-                        "Symbol": st.column_config.TextColumn("Symbol")
-                    }
-                )
-
-                st.caption("Derivatives filtered against top equities (top 10 by volume).")
-                st.code(", ".join(deriv_not_in_eq_symbols), language="text")
-
-                # Downloads
-                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
-                csv_bytes = df_der_not_eq.to_csv(index=False).encode("utf-8")
-                txt_bytes = "\n".join(deriv_not_in_eq_symbols).encode("utf-8")
-                st.download_button("📄 Download Filtered Derivatives CSV", csv_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.csv", mime="text/csv")
-                # st.download_button("📝 Download Filtered Symbols TXT", txt_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.txt", mime="text/plain")
-
-        st.caption("🔄 **Data Source**: NSE Most Active Underlying / Most Active Equity Stocks by Volume")
-        st.markdown("---")
-
-
 # -----------------------
-# Mode: Analytics
+# Mode: Analytics (compact, toggleable view) -- REPLACE THIS BLOCK
 # -----------------------
 elif mode == "Analytics":
+    import os
     import requests
+    import streamlit as st
+    import pandas as pd
+    import plotly.graph_objects as go
+    from datetime import datetime
+    import numpy as np
 
-    st.header("📊 Stock Analytics — Detailed View")
-    api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
+    st.set_page_config(page_title="Stock Analytics", layout="wide")
 
-    # Symbol selector
-    large_syms, _ = cached_load_symbol_sets()
-    symbol = st.selectbox("Choose Symbol", large_syms)
-
-    # Fetch news
-    if st.session_state['batch_news'] and symbol in st.session_state['batch_news']:
-        news_obj = st.session_state['batch_news'][symbol]
-    else:
-        if st.button("🔄 Refresh Symbol News") or f"{symbol}_news" not in st.session_state:
-            resp = requests.get(f"{api_host}/api/news/symbol/{symbol}?model=gpt-4o-mini", timeout=120)
-            st.session_state[f"{symbol}_news"] = resp.json()
-        news_obj = st.session_state[f"{symbol}_news"].get(symbol, {})
-
-    # ================= Custom CSS ==================
-    st.markdown("""
-    <style>
-    .badge { padding:6px 14px; border-radius:999px; font-weight:700; display:inline-block; margin:10px 0; }
-    .badge-positive { background:#16a34a; color:white; }
-    .badge-negative { background:#dc2626; color:white; }
-    .badge-neutral { background:#f97316; color:white; }
-    .news-card {
-        background:rgba(31,41,55,0.8); border-radius:10px; padding:12px;
-        box-shadow:0px 2px 6px rgba(0,0,0,0.4);
-        margin-bottom:12px; height:100%;
-    }
-    .news-title { font-weight:700; color:#e5e7eb; font-size:15px; margin-bottom:6px; }
-    .news-summary { font-size:13px; color:#d1d5db; margin-bottom:8px; }
-    .news-meta { font-size:11px; color:#9ca3af; }
-    </style>
-    """, unsafe_allow_html=True)
-
-    # ================= Sentiment ==================
-    # st.subheader("🧠 Sentiment Analysis")
-
-    # pull objects from the news payload
-    sentiment = news_obj.get("sentiment", {}) or {}
-    polarity = sentiment.get("polarity", sentiment.get("Polarity", "neutral"))
-    confidence = 0.0
-    try:
-        confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
-    except Exception:
-        confidence = 0.0
-    
-    reason = sentiment.get("reason", sentiment.get("Reason", "")) or ""
-    evidence = news_obj.get("evidence", []) or sentiment.get("evidence", []) or []
-    # -----------------------------
-    # Compute plotted valence (0..1) — prefer explicit model score/valence
-    # -----------------------------
-    val = None
-    for k in ("score", "valence", "sentiment_score"):
-        if k in sentiment:
-            val = sentiment[k]
-            break
-    try:
-        val = float(val) if val is not None else None
-    except Exception:
-        val = None
-
-    if val is not None:
-        # if model returned a signed valence (-1..1), map to 0..1
-        if -1.0 <= val <= 1.0:
-            sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
-        else:
-            sentiment_pos = max(0.0, min(1.0, val))
-    else:
-        # fallback: use polarity + confidence
-        pl = (polarity or "neutral").lower()
-        if pl == "positive":
-            sentiment_pos = max(0.0, min(1.0, confidence))
-        elif pl == "negative":
-            sentiment_pos = max(0.0, min(1.0, 1.0 - confidence))
-        else:
-            sentiment_pos = 0.5
-
-    # sanitize small HTML strings for hover
+    # ----------- Helpers -----------
     def _safe_html(s: str) -> str:
         return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
-
-    evidence_list = evidence if isinstance(evidence, (list, tuple)) else []
-    ev_text = ""
-    for ev in evidence_list[:3]:
-        ev_text += f"- {_safe_html(ev)}<br>"
-
-    hovertext = (
-        f"<b>Plotted valence (0..1):</b> {sentiment_pos:.2f}<br>"
-        f"<b>Polarity:</b> {polarity.title()}<br>"
-        f"<b>Confidence:</b> {confidence:.2f}<br>"
-    )
-    if reason:
-        hovertext += f"<b>Reason:</b> {_safe_html(reason)}<br>"
-    if ev_text:
-        hovertext += f"<b>Evidence:</b><br>{ev_text}"
-
-    # -----------------------------
-    # Render single thin line + diamond marker (plots valence, not confidence)
-    # -----------------------------
-    import plotly.graph_objects as go
-
-    # visual tuning (compact)
-    ruler_height_px = 120
-    line_width_px = 1
-    marker_size = 10
-    glow_size = int(marker_size * 1.6)
 
     def _interp_color(t: float) -> str:
         def lerp(a, b, u): return int(a + (b - a) * u)
@@ -1287,461 +1189,493 @@ elif mode == "Analytics":
             r = lerp(r2, r3, u); g = lerp(g2, g3, u); b = lerp(b2, b3, u)
         return f"#{r:02x}{g:02x}{b:02x}"
 
-    def _alpha_rgba(hexcol, alpha=0.25):
+    def _alpha_rgba(hexcol, alpha=0.22):
         hexcol = hexcol.lstrip('#')
         r, g, b = int(hexcol[0:2], 16), int(hexcol[2:4], 16), int(hexcol[4:6], 16)
         return f"rgba({r},{g},{b},{alpha})"
 
-    mcolor = _interp_color(sentiment_pos)
-    glow_color = _alpha_rgba(mcolor, 0.22)
+    # compact sparkline (used in KPIs)
+    def _sparkline(series, height=36):
+        fig = go.Figure()
+        if len(series) > 0:
+            fig.add_trace(go.Scatter(x=list(range(len(series))), y=series, mode='lines', line=dict(width=1)))
+            fig.update_xaxes(visible=False); fig.update_yaxes(visible=False)
+        fig.update_layout(margin=dict(l=0,r=0,t=0,b=0), height=height, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        return fig
 
-    fig = go.Figure()
-    ypos = 0.5
+    # ---------- Minimal CSS for compactness ----------
+    st.markdown("""
+    <style>
+    .compact-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .compact-title{font-size:18px;font-weight:700;margin:0}
+    .compact-sub{font-size:12px;color:#9aa6b2;margin:0}
+    .card { padding:10px;border-radius:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02); }
+    .news-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .news-thumb{width:80px;height:56px;border-radius:6px;background:#0b1220;object-fit:cover}
+    .small-muted{font-size:12px;color:#94a3b8}
+    </style>
+    """, unsafe_allow_html=True)
 
-    # thin neutral guide line
-    fig.add_shape(
-        type="line",
-        x0=0, x1=1, y0=ypos, y1=ypos,
-        line=dict(color="#c7cdd3", width=line_width_px),
-        xref="x", yref="y"
-    )
+    # ---------- Header + controls ----------
+    api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
+    st.markdown('<div class="compact-header"><div><h3 class="compact-title">Stock Analytics</h3><div class="compact-sub">Sentiment · News · Quarterly · Fundamentals</div></div>', unsafe_allow_html=True)
+    # right side of header: symbol selector + refresh + view toggles
+    col_h1, col_h2 = st.columns([3,1], gap="small")
+    with col_h1:
+        large_syms, _ = cached_load_symbol_sets()
+        symbol = st.selectbox("Symbol", large_syms, key="analytics_symbol_compact")
+    with col_h2:
+        refresh = st.button("Refresh", key="analytics_refresh_compact")
+        st.markdown(f"<div class='small-muted' style='text-align:right'>Updated: {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}</div>", unsafe_allow_html=True)
 
-    # small colored ticks under the line for context
-    ticks_y = ypos - 0.004
-    tick_height = 0.008
-    zone_defs = [
-        {"x0": 0.0,  "x1": 0.33, "color": "#ef4444"},
-        {"x0": 0.33, "x1": 0.66, "color": "#f97316"},
-        {"x0": 0.66, "x1": 1.0,  "color": "#16a34a"},
-    ]
-    for z in zone_defs:
-        fig.add_shape(
-            type="rect",
-            x0=z["x0"], x1=z["x1"], y0=ticks_y - tick_height, y1=ticks_y + tick_height,
-            fillcolor=z["color"], line_width=0, opacity=0.9,
-            xref="x", yref="y"
-        )
+    # Remove cached news on refresh
+    if refresh and f"{symbol}_news" in st.session_state:
+        st.session_state.pop(f"{symbol}_news", None)
 
-    # glow behind marker
-    fig.add_trace(go.Scatter(
-        x=[sentiment_pos], y=[ypos],
-        mode="markers",
-        marker=dict(size=glow_size, color=glow_color, opacity=0.9, line=dict(width=0)),
-        hoverinfo="skip",
-        showlegend=False
-    ))
+    # top-level toggles for what to show (default: show sentiment + news)
+    t1, t2, t3, t4 = st.columns(4)
+    show_sent = t1.checkbox("Sentiment", value=True, key="toggle_sentiment")
+    show_news = t2.checkbox("News", value=True, key="toggle_news")
+    show_quarter = t3.checkbox("Quarterly", value=False, key="toggle_quarter")
+    show_fund = t4.checkbox("Fundamentals", value=False, key="toggle_fund")
 
-    # diamond marker (hover shows reason)
-    fig.add_trace(go.Scatter(
-        x=[sentiment_pos], y=[ypos],
-        mode="markers+text",
-        marker=dict(size=marker_size, symbol="diamond", color=mcolor, line=dict(width=0.5, color="rgba(0,0,0,0.18)")),
-        text=[f"{sentiment_pos:.2f}"],
-        textposition="top center",
-        hovertemplate=hovertext,
-        showlegend=False
-    ))
+    # ---------- Load news/sentiment object (cached) ----------
+    news_obj = {}
+    if st.session_state.get('batch_news') and symbol in st.session_state['batch_news']:
+        news_obj = st.session_state['batch_news'][symbol]
+    else:
+        if f"{symbol}_news" not in st.session_state:
+            try:
+                resp = requests.get(f"{api_host}/api/news/symbol/{symbol}?model=gpt-4o-mini", timeout=30)
+                st.session_state[f"{symbol}_news"] = resp.json()
+            except Exception:
+                st.session_state[f"{symbol}_news"] = {}
+        news_obj = st.session_state[f"{symbol}_news"].get(symbol, {})
 
-    # annotation above marker
-    pol_label = "Positive" if polarity == "positive" else "Negative" if polarity == "negative" else "Neutral"
-    fig.add_annotation(
-        x=sentiment_pos, y=ypos + 0.14,
-        text=f"{pol_label} • {confidence:.2f}",
-        showarrow=False,
-        font=dict(size=11, color="#0f172a"),
-        bgcolor="#ffffff",
-        bordercolor="#e6e6e6",
-        borderwidth=1,
-        borderpad=4,
-        opacity=0.95,
-        xanchor="center"
-    )
-
-    fig.update_xaxes(range=[0, 1], showticklabels=True, tickformat=".2f", title_text="Plotted valence (0 = very negative, 1 = very positive)")
-    fig.update_yaxes(visible=False)
-    fig.update_layout(height=ruler_height_px, margin=dict(l=6, r=6, t=6, b=6), plot_bgcolor="rgba(0,0,0,0)")
-
-    st.plotly_chart(fig, use_container_width=True)
-    # badge (keeps your previous visual)
-    # badge_class = "badge-positive" if polarity == "positive" else "badge-negative" if polarity == "negative" else "badge-neutral"
-    # st.markdown(f"<span class='badge {badge_class}'>{polarity.title()} ({confidence:.2f})</span>", unsafe_allow_html=True)
-
-    # --- Aggregated summary (if present) ---
-    summary_text = news_obj.get("summary") or ""
-    if summary_text:
-        st.markdown("#### Summary")
-        st.write(summary_text)
-
-    # --- Reason + Evidence (text) ---
-    
-
-    st.markdown("##### Reason")
-    if reason:
-        st.write(reason)
-    if evidence:
-        for ev in evidence:
-            st.write(f"- {ev}")
-
-    # ================= end Sentiment block ==================
-
-
-    # ================= News ==================
-    st.subheader("📰 Latest News")
-    news_items = news_obj.get("news", [])
-    for i in range(0, len(news_items), 2):
-        row = st.columns(2)
-        for j in range(2):
-            if i + j < len(news_items):
-                n = news_items[i + j]
-                row[j].markdown(f"""
-                <div class="news-card">
-                  <div class="news-title">{n['title']}</div>
-                  <div class="news-summary">{n['summary']}</div>
-                  <a href="{n['link']}" target="_blank" style="color:#38bdf8;font-size:12px">Read more</a><br>
-                  <span class="news-meta">{n['date']} {n['time']}</span>
-                </div>
-                """, unsafe_allow_html=True)
-
-    # ================= Quarterly Performance + Mini KPIs ==================
-    st.subheader("📑 Quarterly Analysis")
-    try:
-        import numpy as np
-        hist_url = f"{api_host}/api/ohlc/{symbol}?start=2020-01-01&end={datetime.now().strftime('%Y-%m-%d')}&interval=1d"
-        resp = requests.get(hist_url, timeout=30)
-        if resp.status_code == 200:
-            payload = resp.json()
-            pdf = pd.DataFrame({
-                "Date": pd.to_datetime(payload["timestamps"]),
-                "Close": payload.get("close", [])
-            })
-            pivot, _ = compute_quarterly_returns(pdf)
-            if not pivot.empty:
-                max_year = pivot.index.max()
-                min_year = max_year - 2
-                pivot_view = pivot.loc[(pivot.index >= min_year) & (pivot.index <= max_year)]
-                st.caption(f"Showing last 3 fiscal years: {min_year} - {max_year}")
-
-                left, right = st.columns([2,3])
-
-                # ---- Left: Quarterly Table ----
-                with left:
-                    styled_df = pivot_view.copy().astype(float)
-                    def style_func(v):
-                        if pd.isna(v): return ''
-                        color = '#15803d' if v > 0 else '#b91c1c'
-                        return f'background:{color};color:white;text-align:center;font-size:13px;'
-                    sty = styled_df.style.format("{:.2f}%").applymap(lambda v: style_func(v))
-                    st.write(sty.to_html(), unsafe_allow_html=True)
-
-                # ---- Right: Mini KPIs (side by side) ----
-                with right:
-                    cols = st.columns(4)
-                    for idx, q in enumerate(['Q1','Q2','Q3','Q4']):
-                        arr = pivot_view[q].dropna().astype(float).values if q in pivot_view.columns else []
-                        avg = float(np.nanmean(arr)) if len(arr) else np.nan
-                        color = "#16a34a" if not pd.isna(avg) and avg > 0 else "#dc2626"
-                        cols[idx].markdown(
-                            f"<div style='background:rgba(255,255,255,0.05);padding:6px;border-radius:6px;text-align:center'>"
-                            f"<div style='font-size:11px;color:#9ca3af'>{q}</div>"
-                            f"<div style='font-size:15px;font-weight:700;color:{color}'>{'%.2f%%'%avg if not pd.isna(avg) else '—'}</div>"
-                            f"</div>",
-                            unsafe_allow_html=True
-                        )
+    # ---------- SENTIMENT (compact) ----------
+    if show_sent:
+        sentiment = news_obj.get("sentiment", {}) or {}
+        polarity = (sentiment.get("polarity") or sentiment.get("Polarity") or "neutral").lower()
+        try:
+            confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
+        except Exception:
+            confidence = 0.0
+        # compute valence fallback logic (preserve original mapping)
+        val = None
+        for k in ("score", "valence", "sentiment_score"):
+            if k in sentiment:
+                val = sentiment[k]; break
+        try:
+            val = float(val) if val is not None else None
+        except Exception:
+            val = None
+        if val is not None:
+            if -1.0 <= val <= 1.0:
+                sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
             else:
-                st.info("No quarterly data available.")
+                sentiment_pos = max(0.0, min(1.0, val))
         else:
-            st.warning("No price data available for quarterly analysis.")
-    except Exception as e:
-        st.error(f"Quarterly analysis failed: {e}")
+            if polarity == 'positive': sentiment_pos = max(0.0, min(1.0, confidence))
+            elif polarity == 'negative': sentiment_pos = max(0.0, min(1.0, 1.0 - confidence))
+            else: sentiment_pos = 0.5
 
-    st.markdown("<div style='height:20px'></div>", unsafe_allow_html=True)
+        mcolor = _interp_color(sentiment_pos)
+        glow = _alpha_rgba(mcolor, 0.18)
 
-    # ================= Fundamentals (minimal) ==================
-    fundamentals = load_fundamentals_cache().get(symbol, {})
-    if fundamentals:
-        st.subheader("Fundamentals")
-        cols = st.columns(min(len(fundamentals), 6))  # max 6 per row
-        for idx, (k, v) in enumerate(fundamentals.items()):
-            cols[idx % 6].markdown(
-                f"<div style='font-size:11px;color:#9ca3af'>{k}</div>"
-                f"<div style='font-size:13px;font-weight:600;color:#e5e7eb'>{v}</div>",
-                unsafe_allow_html=True
-            )
+        left_col, right_col = st.columns([2,3], gap="small")
+        with left_col:
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            st.markdown(f"<div style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>Sentiment</div><div class='small-muted'>Polarity: {polarity.title()}</div></div>", unsafe_allow_html=True)
+            # compact numeric + bar
+            st.markdown(f"""
+                <div style='display:flex;gap:10px;align-items:center;margin-top:8px'>
+                  <div style='min-width:72px;text-align:center;padding:6px;border-radius:8px;background:rgba(255,255,255,0.01)'>
+                    <div style='font-weight:700;color:{mcolor};font-size:16px'>{sentiment_pos:.2f}</div>
+                    <div class='small-muted' style='font-size:11px'>valence</div>
+                  </div>
+                  <div style='flex:1'>
+                    <div style='height:8px;background:rgba(255,255,255,0.04);border-radius:6px;overflow:hidden'>
+                      <div style='width:{sentiment_pos*100}%;height:100%;background:{mcolor};box-shadow:0 4px 14px {glow};'></div>
+                    </div>
+                    <div class='small-muted' style='margin-top:6px'>Confidence: {confidence:.2f}</div>
+                  </div>
+                </div>
+            """, unsafe_allow_html=True)
+
+            reason = sentiment.get('reason', sentiment.get('Reason', '')) or ''
+            evidence = news_obj.get('evidence', []) or sentiment.get('evidence', []) or []
+            if reason:
+                st.markdown("<div style='margin-top:8px'><div class='small-muted'>Reason</div></div>", unsafe_allow_html=True)
+                st.write(reason)
+            if evidence:
+                st.markdown("<div style='margin-top:6px' class='small-muted'>Evidence</div>", unsafe_allow_html=True)
+                for ev in evidence[:3]:
+                    st.markdown(f"- {_safe_html(ev)}")
+            st.markdown('</div>', unsafe_allow_html=True)
+
+        with right_col:
+            # small badge + short summary
+            st.markdown('<div class="card">', unsafe_allow_html=True)
+            summary_text = news_obj.get("summary") or ""
+            if summary_text:
+                st.markdown("<div style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>Summary</div><div class='small-muted'>AI summary</div></div>", unsafe_allow_html=True)
+                # show only first 300 chars, allow expansion
+                short = (summary_text[:320] + '…') if len(summary_text) > 320 else summary_text
+                st.write(short)
+                if len(summary_text) > 320:
+                    if st.button("Show full summary", key=f"show_full_summary_{symbol}"):
+                        st.write(summary_text)
+            else:
+                st.markdown("<div style='font-weight:700'>Summary</div><div class='small-muted'>No summary available</div>", unsafe_allow_html=True)
+            st.markdown('</div>', unsafe_allow_html=True)
+
+    # ---------- NEWS (compact list in an expander) ----------
+    if show_news:
+        news_items = news_obj.get('news', []) or []
+        # Limit the number of items to 4 to reduce scroll
+        visible_count = min(4, len(news_items))
+        with st.expander(f"Latest News ({len(news_items)}) — show {visible_count}", expanded=False):
+            if not news_items:
+                st.info("No news available.")
+            else:
+                for n in news_items[:visible_count]:
+                    thumb = n.get('image') or ''
+                    st.markdown("<div class='news-row'>", unsafe_allow_html=True)
+                    cols = st.columns([1,4])
+                    with cols[0]:
+                        if thumb:
+                            st.image(thumb, width=80)
+                        else:
+                            st.markdown('<div class="news-thumb"></div>', unsafe_allow_html=True)
+                    with cols[1]:
+                        st.markdown(f"<div style='font-weight:700'>{_safe_html(n.get('title',''))}</div>", unsafe_allow_html=True)
+                        st.markdown(f"<div class='small-muted' style='margin-top:6px'>{_safe_html(n.get('summary',''))}</div>", unsafe_allow_html=True)
+                        st.markdown(f"<div style='margin-top:6px'><a href='{n.get('link','#')}' target='_blank'>Read more →</a> <span class='small-muted' style='margin-left:8px'>{n.get('date','')} {n.get('time','')}</span></div>", unsafe_allow_html=True)
+                    st.markdown("</div>", unsafe_allow_html=True)
+
+    # ---------- QUARTERLY (toggled; ----------
+    if show_quarter:
+        with st.expander("Quarterly Analysis", expanded=False):
+            try:
+                # reuse your historical fetch (smaller request than full UI)
+                hist_url = f"{api_host}/api/ohlc/{symbol}?start=2020-01-01&end={datetime.now().strftime('%Y-%m-%d')}&interval=1d"
+                resp = requests.get(hist_url, timeout=30)
+                if resp.status_code == 200:
+                    payload = resp.json()
+                    pdf = pd.DataFrame({
+                        "Date": pd.to_datetime(payload.get("timestamps", [])),
+                        "Close": payload.get("close", [])
+                    })
+                    pivot, _ = compute_quarterly_returns(pdf)
+                    if not pivot.empty:
+                        max_year = pivot.index.max()
+                        min_year = max_year - 2
+                        pivot_view = pivot.loc[(pivot.index >= min_year) & (pivot.index <= max_year)]
+                        # KPI row (compact)
+                        kcols = st.columns(4)
+                        for idx, q in enumerate(['Q1','Q2','Q3','Q4']):
+                            arr = pivot_view[q].dropna().astype(float).values if q in pivot_view.columns else []
+                            avg = float(np.nanmean(arr)) if len(arr) else None
+                            value = f"{avg:.2f}%" if avg is not None else '—'
+                            kcols[idx].markdown(f"<div style='text-align:center'><div style='font-size:12px;color:#94a3b8'>{q}</div><div style='font-weight:800'>{value}</div></div>", unsafe_allow_html=True)
+                            if len(arr):
+                                kcols[idx].plotly_chart(_sparkline(arr, height=36), use_container_width=True)
+                        # compact table
+                        st.markdown(pivot_view.fillna('—').to_html(classes='table', index=True), unsafe_allow_html=True)
+                    else:
+                        st.info("No quarterly data available.")
+                else:
+                    st.warning("Price data unavailable for quarterly analysis.")
+            except Exception as e:
+                st.error(f"Quarterly analysis failed: {e}")
+
+    # ---------- FUNDAMENTALS (toggled) ----------
+    if show_fund:
+        with st.expander("Fundamentals", expanded=False):
+            fundamentals = load_fundamentals_cache().get(symbol, {})
+            if fundamentals:
+                cols = st.columns(min(len(fundamentals), 6))
+                for idx, (k, v) in enumerate(fundamentals.items()):
+                    cols[idx % 6].markdown(
+                        f"<div style='font-size:11px;color:#94a3b8'>{k}</div>"
+                        f"<div style='font-size:13px;font-weight:600;color:#e6eef8'>{v}</div>",
+                        unsafe_allow_html=True
+                    )
+            else:
+                st.info("No fundamentals cached for this symbol.")
+
+    # small spacer
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
 # -----------------------
-# Mode: Charts (dedicated page) -- REPLACE THIS BLOCK
+# Mode: Charts
 # -----------------------
 else:
-    st.header("📈 Charts")
-    st.caption("Select symbol + date-range. Chart and price table will show ONLY the selected date range (server-side filtered).")
-    def get_local_ip():
-        try:
-            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            s.connect(("8.8.8.8", 80))
-            ip = s.getsockname()[0]
-            s.close()
-            return ip
-        except Exception:
-            return "127.0.0.1"
-    # load symbols
-    large_syms, cand_syms = cached_load_symbol_sets()
-    raw_hosts = os.environ.get("MY_API_HOSTS", "")
-    api_hosts = [h.strip() for h in raw_hosts.split(",") if h.strip()]
-    api_host = st.sidebar.selectbox("Select API Host", api_hosts) if api_hosts else "http://localhost:8000"
-    # st.write(api_hosts)
-
+    import os
+    import io
+    import socket
     import requests
     import plotly.graph_objects as go
-    import socket
+    import pandas as pd
+    import streamlit as st
+    from datetime import datetime, timedelta
+    import numpy as np
 
+    st.set_page_config(page_title="Charts", layout="wide", initial_sidebar_state="auto")
 
-    # ensure session_state keys exist BEFORE creating widgets (avoids StreamlitAPIException)
+    # ---------- Helpers ----------
+    def _safe_html(s: str) -> str:
+        return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
+
+    def small_sparkline(series, height=36):
+        fig = go.Figure()
+        if len(series) > 0:
+            fig.add_trace(go.Scatter(x=list(range(len(series))), y=series, mode='lines', line=dict(width=1)))
+            fig.update_yaxes(visible=False, fixedrange=True)
+            fig.update_xaxes(visible=False, fixedrange=True)
+        fig.update_layout(margin=dict(l=0,r=0,t=0,b=0), height=height, paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+        return fig
+
+    # minimal CSS to keep things tidy but compact
+    st.markdown("""
+    <style>
+      .compact-header { display:flex;align-items:center;gap:12px;margin-bottom:6px }
+      .compact-title { font-weight:700; font-size:16px; margin:0; }
+      .small-muted { font-size:12px; color:#9aa6b2; margin:0; }
+      .compact-card { padding:8px; border-radius:8px; background:rgba(255,255,255,0.01); border:1px solid rgba(255,255,255,0.02) }
+      .tiny-cta { padding:6px 10px; border-radius:8px; font-weight:700 }
+      table.dataframe thead th { font-size:12px }
+      table.dataframe tbody td { font-size:12px; padding:6px }
+    </style>
+    """, unsafe_allow_html=True)
+
+    # ---------- Header (compact) ----------
+    st.markdown('<div class="compact-header"><div><h3 class="compact-title">Charts</h3><div class="small-muted">Candlestick (server-filtered) · compact view</div></div></div>', unsafe_allow_html=True)
+
+    # ---------- Load symbols & API host ----------
+    large_syms, cand_syms = cached_load_symbol_sets()
+    # raw_hosts = os.environ.get("MY_API_HOSTS", "")
+    # api_hosts = [h.strip() for h in raw_hosts.split(",") if h.strip()]
+    # # default to the requested local server if no MY_API_HOSTS present and MY_API_HOST not set
+    # api_host_default = os.environ.get("MY_API_HOST", "http://192.168.68.112:8501/")
+    # api_host = st.sidebar.selectbox("API Host", api_hosts) if api_hosts else api_host_default
+    api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
+
+    # ---------- Session defaults: start fixed at 2022-01-01, end = today ----------
     if "chart_start" not in st.session_state:
-        st.session_state["chart_start"] = (datetime.now().date() - timedelta(days=90))
+        st.session_state["chart_start"] = datetime(2022, 1, 1).date()
     if "chart_end" not in st.session_state:
         st.session_state["chart_end"] = datetime.now().date()
     if "chart_dataset" not in st.session_state:
         st.session_state["chart_dataset"] = "Large Caps"
     if "chart_symbol" not in st.session_state:
-        # default safe symbol if available
         st.session_state["chart_symbol"] = (large_syms[0] if large_syms else "")
 
-    # callbacks to update session_state safely
-    def set_quick_30():
-        st.session_state["chart_start"] = datetime.now().date() - timedelta(days=30)
-        st.session_state["chart_end"] = datetime.now().date()
-
-    def set_quick_90():
-        st.session_state["chart_start"] = datetime.now().date() - timedelta(days=90)
-        st.session_state["chart_end"] = datetime.now().date()
-
-    def set_quick_1y():
-        st.session_state["chart_start"] = datetime.now().date() - timedelta(days=365)
-        st.session_state["chart_end"] = datetime.now().date()
-
-    # Controls row
-    st.markdown("### Chart Controls")
-    ctr1, ctr2, ctr3, ctr4 = st.columns([3,3,2,2])
-
-    with ctr1:
+    # ---------- Controls: compact single-row ----------
+    c1, c2, c3, c4 = st.columns([3, 2, 1, 1], gap="small")
+    with c1:
         st.session_state["chart_dataset"] = st.selectbox(
             "Dataset", ["Large Caps", "Candidates"],
             index=0 if st.session_state["chart_dataset"] == "Large Caps" else 1,
-            key="chart_dataset_widget"  # widget has its own key; we mirror into session_state below
+            key="chart_dataset_widget_compact"
         )
-        # Mirror widget to session_state (safe)
-        # (streamlit automatically stores widget value in st.session_state under the widget key;
-        # we read the widget value from st.session_state["chart_dataset_widget"] and set our app key.)
-        st.session_state["chart_dataset"] = st.session_state.get("chart_dataset_widget", st.session_state["chart_dataset"])
+        st.session_state["chart_dataset"] = st.session_state.get("chart_dataset_widget_compact", st.session_state["chart_dataset"])
         symbols = large_syms if st.session_state["chart_dataset"] == "Large Caps" else cand_syms
         if not symbols:
-            st.warning("No symbols available for this dataset.")
+            st.warning("No symbols available.")
             st.stop()
+        st.session_state["chart_symbol"] = st.selectbox("Symbol", options=symbols, index=0, key="chart_symbol_widget_compact")
+        st.session_state["chart_symbol"] = st.session_state.get("chart_symbol_widget_compact", st.session_state["chart_symbol"])
+        load = st.button("Load", key="load_chart_compact")
 
-        # symbol selectbox; key distinct so we can read it
-        st.session_state["chart_symbol"] = st.selectbox("Symbol", options=symbols, index=0, key="chart_symbol_widget")
-        st.session_state["chart_symbol"] = st.session_state.get("chart_symbol_widget", st.session_state["chart_symbol"])
+    with c2:
+        # compact date inputs; default start = 2022-01-01, end = today
+        start_date = st.date_input("", value=st.session_state["chart_start"], key="chart_start_compact", label_visibility="collapsed")
+        end_date = st.date_input("", value=st.session_state["chart_end"], key="chart_end_compact", label_visibility="collapsed")
+        # mirror into canonical keys for backwards compatibility
+        st.session_state["chart_start"] = st.session_state.get("chart_start_compact", st.session_state["chart_start"])
+        st.session_state["chart_end"] = st.session_state.get("chart_end_compact", st.session_state["chart_end"])
 
-    with ctr2:
-        # date widgets bound to session_state keys (they will update session_state automatically)
-        start_date = st.date_input("Start date", value=st.session_state["chart_start"], key="chart_start")
-        end_date = st.date_input("End date", value=st.session_state["chart_end"], key="chart_end")
-        # user can edit these; values are in st.session_state["chart_start"] and ["chart_end"]
-
-    # with ctr3:
-    #     interval = st.selectbox("Interval", ["1d", "1w", "1mo"], index=0, key="chart_interval")
-
-    # with ctr4:
-    #     st.button("Quick 30d", on_click=set_quick_30, key="quick30")
-    #     st.button("Quick 90d", on_click=set_quick_90, key="quick90")
-    #     st.button("Quick 1y", on_click=set_quick_1y, key="quick1y")
-
-    # Action row
-    a1, a2 = st.columns([1,4])
-    with a1:
-        load = st.button("Load Chart", key="load_chart")
-    with a2:
-        refresh_api = st.button("Refresh API Cache", key="refresh_api")  # optional placeholder
-
-    if refresh_api:
-        st.info("API refresh requested (no client cache implemented).")
-
-    # Use the authoritative values from session_state when loading
+    # ---------- Load and render (compact) ----------
     if load:
-        # validate dates (session_state stores date objects)
-        start = st.session_state.get("chart_start")
-        end = st.session_state.get("chart_end")
-        if not isinstance(start, (datetime, )):
-            start = st.session_state["chart_start"]
-        if not isinstance(end, (datetime, )):
-            end = st.session_state["chart_end"]
+        # normalize start/end into datetimes
+        s = st.session_state.get("chart_start")
+        e = st.session_state.get("chart_end")
+        if isinstance(s, datetime):
+            start_dt = s
+        else:
+            start_dt = datetime.combine(s, datetime.min.time())
+        if isinstance(e, datetime):
+            end_dt = e
+        else:
+            end_dt = datetime.combine(e, datetime.min.time())
 
-        if start > end:
+        if start_dt > end_dt:
             st.error("Start date must be on or before End date.")
         else:
+            sym = st.session_state["chart_symbol"]
+            interval = st.session_state.get("chart_interval", "1d")
+            url = f"{api_host}/api/ohlc/{sym}?start={start_dt.strftime('%Y-%m-%d')}&end={end_dt.strftime('%Y-%m-%d')}&interval={interval}"
+
             try:
-                sym = st.session_state["chart_symbol"]
-                interval = st.session_state.get("chart_interval", "1d")
-                # Build API URL using ISO date strings (YYYY-MM-DD)
-                url = f"{api_host}/api/ohlc/{sym}?start={start.strftime('%Y-%m-%d')}&end={end.strftime('%Y-%m-%d')}&interval={interval}"
                 resp = requests.get(url, timeout=30)
-                if resp.status_code != 200:
-                    st.error(f"API error {resp.status_code}: {resp.text}")
-                else:
-                    payload = resp.json()
-                    timestamps = payload.get("timestamps", [])
-                    if not timestamps:
-                        st.warning("No data returned for this date range.")
-                    else:
-                        # Build dataframe from returned payload (server already filtered)
-                        pdf = pd.DataFrame({
-                            "timestamp": pd.to_datetime(payload["timestamps"]),
-                            "open": payload.get("open", []),
-                            "high": payload.get("high", []),
-                            "low": payload.get("low", []),
-                            "close": payload.get("close", []),
-                            "volume": payload.get("volume", [None] * len(timestamps))
-                        }).sort_values("timestamp")
-
-                        # LAYOUT: left = main chart + metrics + table + downloads, right = quarterly analysis (top-right)
-                        left_col, right_col = st.columns([3, 1])
-
-                        # --- LEFT: candlestick + metrics + price table + downloads ---
-                        with left_col:
-                            fig = go.Figure(data=[go.Candlestick(
-                                x=pdf["timestamp"], open=pdf["open"], high=pdf["high"],
-                                low=pdf["low"], close=pdf["close"], name=sym
-                            )])
-                            if pdf["volume"].notna().any():
-                                fig.add_trace(go.Bar(x=pdf["timestamp"], y=pdf["volume"], yaxis="y2", name="Volume", opacity=0.3))
-                                fig.update_layout(yaxis2=dict(overlaying='y', side='right', showgrid=False, position=1))
-                            fig.update_layout(xaxis_rangeslider_visible=False,
-                                            title=f"{sym} — {start.strftime('%Y-%m-%d')} to {end.strftime('%Y-%m-%d')}",
-                                            height=600)
-                            st.plotly_chart(fig, use_container_width=True)
-
-                            # summary metrics
-                            first_price = pdf.iloc[0]["open"]
-                            last_price = pdf.iloc[-1]["close"]
-                            high_price = float(pdf["high"].max())
-                            low_price = float(pdf["low"].min())
-                            avg_vol = int(pdf["volume"].dropna().mean()) if pdf["volume"].dropna().shape[0] else None
-
-                            s1, s2, s3, s4 = st.columns(4)
-                            s1.metric("Start Price", f"{first_price:.2f}")
-                            s2.metric("End Price", f"{last_price:.2f}")
-                            s3.metric("High", f"{high_price:.2f}")
-                            s4.metric("Low", f"{low_price:.2f}")
-                            if avg_vol is not None:
-                                st.caption(f"Avg Volume (range): {avg_vol:,}")
-
-                            # Price table (timestamps formatted)
-                            st.markdown("### Price table — selected date range")
-                            display_pdf = pdf.copy()
-                            # Drop tz info for display/export safety
-                            try:
-                                if pd.api.types.is_datetime64tz_dtype(display_pdf["timestamp"].dtype):
-                                    display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
-                                else:
-                                    display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_localize(None)
-                            except Exception:
-                                display_pdf["timestamp"] = display_pdf["timestamp"].astype(str)
-
-                            display_pdf["timestamp"] = display_pdf["timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
-                            st.dataframe(display_pdf, use_container_width=True, height=300)
-
-                            # prepare CSV and Excel (Excel needs tz-naive datetimes)
-                            csv_bytes = pdf.to_csv(index=False).encode("utf-8")
-
-                            export_pdf = pdf.copy()
-                            try:
-                                if pd.api.types.is_datetime64tz_dtype(export_pdf["timestamp"].dtype):
-                                    export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
-                                else:
-                                    export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_localize(None)
-                            except Exception:
-                                export_pdf["timestamp"] = export_pdf["timestamp"].astype(str)
-
-                            excel_buf = io.BytesIO()
-                            with pd.ExcelWriter(excel_buf, engine="openpyxl", datetime_format="yyyy-mm-dd HH:MM:SS") as writer:
-                                export_pdf.to_excel(writer, index=False, sheet_name="prices")
-                            excel_bytes = excel_buf.getvalue()
-
-                            dl1, dl2 = st.columns([1,1])
-                            with dl1:
-                                st.download_button("Download CSV (selected range)", data=csv_bytes,
-                                                file_name=f"{sym}_{start.strftime('%Y%m%d')}_{end.strftime('%Y%m%d')}.csv",
-                                                mime="text/csv")
-                            with dl2:
-                                st.download_button("Download Excel (selected range)", data=excel_bytes,
-                                                file_name=f"{sym}_{start.strftime('%Y%m%d')}_{end.strftime('%Y%m%d')}.xlsx",
-                                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-
-                        # --- RIGHT: Quarterly analysis (top-right space) ---
-                        with right_col:
-                            # Ensure we have at least 2 years of history for quarterly analysis.
-                            # We request a bit more (2 years + 3 months buffer) to ensure full quarters are covered.
-                            try:
-                                from dateutil.relativedelta import relativedelta
-                            except Exception:
-                                # dateutil may not be in requirements; fallback to 2 years via timedelta days
-                                relativedelta = None
-
-                            # Compute history start date for quarter panel
-                            try:
-                                end_dt = pd.to_datetime(end)
-                                if relativedelta:
-                                    hist_start_dt = (end_dt - relativedelta(years=2, months=3))  # 2y + 3mo buffer
-                                else:
-                                    hist_start_dt = end_dt - pd.Timedelta(days=int(365 * 2.25))
-                                hist_start_str = hist_start_dt.strftime("%Y-%m-%d")
-                            except Exception:
-                                # fallback: use selected start
-                                hist_start_str = start.strftime("%Y-%m-%d")
-
-                            # If the already fetched pdf spans enough history, reuse it, otherwise fetch extra history for quarterly panel
-                            need_extra_fetch = True
-                            try:
-                                pdf_min_ts = pd.to_datetime(pdf["timestamp"].min())
-                                if pdf_min_ts <= pd.to_datetime(hist_start_str):
-                                    need_extra_fetch = False
-                            except Exception:
-                                need_extra_fetch = True
-
-                            if need_extra_fetch:
-                                hist_url = f"{api_host}/api/ohlc/{sym}?start={hist_start_str}&end={end.strftime('%Y-%m-%d')}&interval=1d"
-                                try:
-                                    hist_resp = requests.get(hist_url, timeout=30)
-                                    if hist_resp.status_code == 200:
-                                        hist_payload = hist_resp.json()
-                                        h_timestamps = hist_payload.get("timestamps", [])
-                                        if h_timestamps:
-                                            hist_pdf = pd.DataFrame({
-                                                "timestamp": pd.to_datetime(hist_payload["timestamps"]),
-                                                "open": hist_payload.get("open", []),
-                                                "high": hist_payload.get("high", []),
-                                                "low": hist_payload.get("low", []),
-                                                "close": hist_payload.get("close", []),
-                                                "volume": hist_payload.get("volume", [None] * len(h_timestamps))
-                                            }).sort_values("timestamp").reset_index(drop=True)
-                                            price_df_for_quarterly = hist_pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
-                                        else:
-                                            # fallback to using pdf (selected range) if history fetch fails
-                                            price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
-                                    else:
-                                        price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
-                                except Exception:
-                                    price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
-                            else:
-                                price_df_for_quarterly = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'}).reset_index(drop=True)
-
-                            # Call the render function and render into right_col explicitly
-                            try:
-                                render_quarterly_ui(sym, price_df_for_quarterly, container=right_col)
-                            except Exception as e:
-                                right_col.error(f"Quarterly analysis failed: {e}")
-
             except requests.exceptions.Timeout:
                 st.error("Request timed out. Try again.")
+                resp = None
             except Exception as e:
-                st.error(f"Failed to load chart: {e}")
+                st.error(f"Failed to call API: {e}")
+                resp = None
+
+            if resp is None:
+                pass
+            elif resp.status_code != 200:
+                st.error(f"API error {resp.status_code}: {resp.text}")
+            else:
+                payload = resp.json()
+                timestamps = payload.get("timestamps", [])
+                if not timestamps:
+                    st.warning("No data for this date range.")
+                else:
+                    pdf = pd.DataFrame({
+                        "timestamp": pd.to_datetime(payload["timestamps"]),
+                        "open": payload.get("open", []),
+                        "high": payload.get("high", []),
+                        "low": payload.get("low", []),
+                        "close": payload.get("close", []),
+                        "volume": payload.get("volume", [None] * len(timestamps))
+                    }).sort_values("timestamp").reset_index(drop=True)
+
+                    # compact candlestick
+                    fig = go.Figure()
+                    fig.add_trace(go.Candlestick(
+                        x=pdf["timestamp"], open=pdf["open"], high=pdf["high"],
+                        low=pdf["low"], close=pdf["close"], name=sym,
+                        increasing=dict(line=dict(color="#16a34a")),
+                        decreasing=dict(line=dict(color="#ef4444"))
+                    ))
+                    # compact volume overlay if present
+                    if pdf["volume"].notna().any():
+                        fig.add_trace(go.Bar(x=pdf["timestamp"], y=pdf["volume"], yaxis="y2", name="Volume", opacity=0.25))
+                        fig.update_layout(yaxis2=dict(overlaying='y', side='right', showgrid=False, position=1))
+                    # reduced height to save vertical space
+                    fig.update_layout(xaxis_rangeslider_visible=False,
+                                      title=f"{sym} • {start_dt.strftime('%Y-%m-%d')}",
+                                      height=400, margin=dict(t=30,b=10,l=10,r=10),
+                                      paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
+                    st.plotly_chart(fig, use_container_width=True)
+
+                    # compact KPI row (single line)
+                    first_price = pdf.iloc[0]["open"]
+                    last_price = pdf.iloc[-1]["close"]
+                    high_price = float(pdf["high"].max())
+                    low_price = float(pdf["low"].min())
+                    pct_change = (last_price - first_price) / first_price * 100 if first_price != 0 else 0.0
+                    avg_vol = int(pdf["volume"].dropna().mean()) if pdf["volume"].dropna().shape[0] else None
+
+                    k1, k2, k3, k4 = st.columns([1,1,1,1], gap="small")
+                    k1.metric("End", f"{last_price:.2f}", delta=f"{pct_change:.2f}%")
+                    k2.metric("High", f"{high_price:.2f}")
+                    k3.metric("Low", f"{low_price:.2f}")
+                    k4.metric("Avg Vol", f"{avg_vol:,}" if avg_vol is not None else "—")
+
+                    # Price table inside an expander to keep page short
+                    with st.expander("Price table (selected range)", expanded=False):
+                        display_pdf = pdf.copy()
+                        try:
+                            if pd.api.types.is_datetime64tz_dtype(display_pdf["timestamp"].dtype):
+                                display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
+                            else:
+                                display_pdf["timestamp"] = display_pdf["timestamp"].dt.tz_localize(None)
+                        except Exception:
+                            display_pdf["timestamp"] = display_pdf["timestamp"].astype(str)
+                        display_pdf["timestamp"] = pd.to_datetime(display_pdf["timestamp"])
+                        display_pdf["timestamp"] = display_pdf["timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
+                        # show smaller table height to reduce scrolling
+                        st.dataframe(display_pdf, use_container_width=True, height=220)
+
+                        # compact downloads
+                        csv_bytes = pdf.to_csv(index=False).encode("utf-8")
+                        export_pdf = pdf.copy()
+                        try:
+                            if pd.api.types.is_datetime64tz_dtype(export_pdf["timestamp"].dtype):
+                                export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_convert("UTC").dt.tz_localize(None)
+                            else:
+                                export_pdf["timestamp"] = export_pdf["timestamp"].dt.tz_localize(None)
+                        except Exception:
+                            export_pdf["timestamp"] = export_pdf["timestamp"].astype(str)
+                        excel_buf = io.BytesIO()
+                        with pd.ExcelWriter(excel_buf, engine="openpyxl", datetime_format="yyyy-mm-dd HH:MM:SS") as writer:
+                            export_pdf.to_excel(writer, index=False, sheet_name="prices")
+                        excel_bytes = excel_buf.getvalue()
+
+                        dl1, dl2 = st.columns([1,1], gap="small")
+                        with dl1:
+                            st.download_button("CSV", data=csv_bytes,
+                                               file_name=f"{sym}_{start_dt.strftime('%Y%m%d')}.csv",
+                                               mime="text/csv", key="dl_csv_compact")
+                        with dl2:
+                            st.download_button("Excel", data=excel_bytes,
+                                               file_name=f"{sym}_{start_dt.strftime('%Y%m%d')}.xlsx",
+                                               mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", key="dl_xlsx_compact")
+
+                    # Quarterly analysis inside collapsed area to avoid extra scroll
+                    with st.expander("Quarterly Analysis ", expanded=False):
+                        # request extra historical data if needed for quarterly
+                        try:
+                            from dateutil.relativedelta import relativedelta
+                            hist_start_dt = start_dt - relativedelta(years=2, months=3)
+                        except Exception:
+                            hist_start_dt = start_dt - timedelta(days=int(365 * 2.25))
+                        hist_start_str = hist_start_dt.strftime("%Y-%m-%d")
+                        # decide if we need extra fetch
+                        need_extra_fetch = True
+                        try:
+                            pdf_min_ts = pd.to_datetime(pdf["timestamp"].min())
+                            if pdf_min_ts <= pd.to_datetime(hist_start_str):
+                                need_extra_fetch = False
+                        except Exception:
+                            need_extra_fetch = True
+
+                        if need_extra_fetch:
+                            hist_url = f"{api_host}/api/ohlc/{sym}?start={hist_start_str}&end={end_dt.strftime('%Y-%m-%d')}&interval=1d"
+                            try:
+                                hist_resp = requests.get(hist_url, timeout=30)
+                                if hist_resp.status_code == 200:
+                                    hist_payload = hist_resp.json()
+                                    h_timestamps = hist_payload.get("timestamps", [])
+                                    if h_timestamps:
+                                        hist_pdf = pd.DataFrame({
+                                            "timestamp": pd.to_datetime(hist_payload["timestamps"]),
+                                            "close": hist_payload.get("close", [])
+                                        }).sort_values("timestamp").reset_index(drop=True)
+                                        quarter_input_df = hist_pdf.rename(columns={'timestamp': 'Date', 'close': 'Close'})
+                                    else:
+                                        quarter_input_df = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'})
+                                else:
+                                    quarter_input_df = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'})
+                            except Exception:
+                                quarter_input_df = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'})
+                        else:
+                            quarter_input_df = pdf[['timestamp', 'close']].rename(columns={'timestamp': 'Date', 'close': 'Close'})
+
+                        # attempt to use render_quarterly_ui, fallback to quick tiles
+                        try:
+                            render_quarterly_ui(sym, quarter_input_df, container=None)
+                        except Exception:
+                            try:
+                                pivot, _ = compute_quarterly_returns(quarter_input_df.rename(columns={'Date':'Date','Close':'Close'}))
+                                if not pivot.empty:
+                                    quarters = ['Q1','Q2','Q3','Q4']
+                                    qcols = st.columns(4, gap="small")
+                                    for i, q in enumerate(quarters):
+                                        arr = pivot[q].dropna().astype(float).values if q in pivot.columns else []
+                                        avg = float(np.nanmean(arr)) if len(arr) else None
+                                        qcols[i].markdown(f"**{q}**")
+                                        qcols[i].markdown(f"{(f'{avg:.2f}%') if avg is not None else '—'}")
+                                        if len(arr):
+                                            fig_sp = small_sparkline(arr, height=36)
+                                            qcols[i].plotly_chart(fig_sp, use_container_width=True)
+                                else:
+                                    st.info("Not enough data for quarterly analysis.")
+                            except Exception as e:
+                                st.error(f"Quarterly analysis failed: {e}")
