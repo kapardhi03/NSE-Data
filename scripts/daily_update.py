@@ -30,7 +30,7 @@ from tqdm import tqdm
 
 # ---------- CONFIG ----------
 MARKET_CAPS_JSON = "market_caps_large.json"
-CANDIDATES_JSON = "market_caps_candidates.json"   # optional
+CANDIDATES_JSON = "market_caps_candidates.json"
 OUT_DIR = Path("data/by_symbol")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 BATCH_SLEEP = 0.2        # seconds between requests
