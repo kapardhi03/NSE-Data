@@ -28,6 +28,7 @@ import pandas as pd
 import yfinance as yf
 from tqdm import tqdm
 
+
 # ---------- CONFIG ----------
 MARKET_CAPS_JSON = "market_caps_large.json"
 CANDIDATES_JSON = "market_caps_candidates.json"
@@ -312,8 +313,18 @@ def main():
         logger.exception(f"Screener exports failed: {e}")
     
 # ---------------------------------------------------------------------------------------
-
-   
+        # --- compute POCs for all symbols (non-destructive; writes to data/poc_by_symbol + cache)
+    try:
+        from poc_service import update_pocs_for_symbols
+        from Screener.ScreenerUtility import ScreenerUtils
+        screener = ScreenerUtils()
+        l, _ = screener.load_symbol_sets()
+        if l:
+            update_pocs_for_symbols(symbols=l, lookback_sessions=3, force_refresh=False)
+        else:
+            update_pocs_for_symbols(symbols=syms, lookback_sessions=3, force_refresh=False)
+    except Exception:
+        logger.exception("POC update failed")
 # ---------------------------------------------------------------------------------------
 
 if __name__ == "__main__":

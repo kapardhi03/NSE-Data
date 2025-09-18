@@ -874,18 +874,18 @@
         "image": "https://img.etimg.com/thumb/msid-123840911,width-1200,height-630,imgsize-88221,overlay-etmarkets/articleshow.jpg"
       }
     ],
-    "summary": "Indian equity markets experienced fluctuations with gains and losses influenced by upcoming US Federal Reserve decisions and trade developments. Key stocks like Apollo Tyres and Dr. Reddy's made headlines, while the Nifty 50 and Sensex showed slight declines.",
+    "summary": "Indian equity markets experienced fluctuations with gains and losses influenced by optimism surrounding the US Federal Reserve's decisions and trade developments. Key stocks like Apollo Tyres and Dr. Reddy's made headlines, while the Nifty 50 and Sensex showed slight declines.",
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.7,
-      "reason": "The news reflects mixed market movements with both positive developments and slight declines, indicating uncertainty."
+      "reason": "The news reflects mixed market movements with both gains and losses, indicating uncertainty ahead of significant economic decisions."
     },
     "evidence": [
-      "Sensex fell by 118.96 points or 0.15%, and Nifty 50 dropped by 44.80 points or 0.18%.",
-      "Indian markets showed gains earlier, influenced by positive US jobs data.",
-      "Investors are optimistic about the US Federal Reserve's upcoming decisions."
+      "Indian markets saw gains, with Apollo Tyres becoming the Indian cricket team's jersey sponsor.",
+      "Sensex depreciated by 118.96 points or 0.15% to settle at 81,785.74.",
+      "Indian equity markets extended their rally for the seventh day, fueled by hopes of easing trade tensions."
     ],
-    "last_fetched": "2025-09-18T04:25:56.304538Z"
+    "last_fetched": "2025-09-18T18:30:22.745647Z"
   },
   "sector::Financial Services::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "sector": "Financial Services",
@@ -1071,7 +1071,7 @@
       "reason": "no news"
     },
     "evidence": [],
-    "last_fetched": "2025-09-18T04:13:51.976100Z"
+    "last_fetched": "2025-09-18T09:10:30.024420Z"
   },
   "symbol::RELIANCE::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "news": [
