@@ -874,18 +874,18 @@
         "image": "https://media.zenfs.com/en/reuters-finance.com/e93274f96500c77066b6d08f08bf1291"
       }
     ],
-    "summary": "Indian stock markets experienced slight declines ahead of the US Federal Reserve's meeting, with the Sensex down 0.15% and Nifty 50 down 0.18%. Analysts are optimistic about market stabilization, influenced by US policy and trade discussions.",
+    "summary": "Indian stock markets experienced slight declines ahead of the US Federal Reserve meeting, with the Sensex down 0.15% and Nifty 50 down 0.18%. Analysts are optimistic about market stabilization, influenced by US policy and trade discussions.",
     "sentiment": {
       "polarity": "neutral",
       "confidence": 0.7,
-      "reason": "The market movements are minor and analysts express cautious optimism, indicating a balanced outlook."
+      "reason": "The market movements are slight and analysts express cautious optimism, indicating a balanced outlook."
     },
     "evidence": [
-      "Sensex dropped by 118.96 points or 0.15%.",
-      "Nifty 50 decreased by 44.80 points or 0.18%.",
+      "Sensex decreased by 118.96 points or 0.15%.",
+      "Nifty 50 dropped by 44.80 points or 0.18%.",
       "Analysts predict market stabilization amid US Fed policy discussions."
     ],
-    "last_fetched": "2025-09-17T05:20:12.335157Z"
+    "last_fetched": "2025-09-17T09:33:51.722298Z"
   },
   "sector::Financial Services::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "sector": "Financial Services",
