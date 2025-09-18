@@ -13,6 +13,8 @@ import logging
 import polars as pl
 
 from NseUtility import NseUtils
+from scripts.poc_service import get_cached_poc, evaluate_alerts_for_symbol
+
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -417,8 +419,114 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 print(f"[ERROR] worker for {sym} raised: {e}")
                 rows.append({"Symbol": sym, "Name": sym})
 
+        # ----------------- POC enrichment (in-place, no extra fetch) -----------------
+    # NOTE: Uses cached POCs computed by scripts/poc_service (data/poc_cache.json).
+    # It does NOT call any external data source here. It uses the CMP already computed above.
+    LOOKBACK_SESSIONS = 5  # change if you want more/less POC columns
+    DIFF_THRESHOLD = 0.5   # POC closeness threshold (<=)
+    CMP_PROX_THRESHOLD = 0.5  # CMP proximity threshold for CMP-near-POC
+
+    # Add POC columns to each row dict
+    for row in rows:
+        # default values
+        for i in range(LOOKBACK_SESSIONS):
+            row[f"POC_{i+1}"] = None
+        row["POC_Diffs"] = []
+        row["POC_Alert_Severity"] = "NONE"
+        row["CMP_to_nearest_POC"] = None
+
+        sym = row.get("Symbol") or row.get("symbol") or None
+        if not sym:
+            continue
+
+        # read cached pocs (fast JSON read; must be produced by nightly scripts/poc_service)
+        try:
+            cache_entry = get_cached_poc(sym)
+        except Exception:
+            cache_entry = None
+
+        # Build pocs list from most-recent sessions first
+        pocs = []
+        if cache_entry and isinstance(cache_entry.get("sessions"), list):
+            sessions = cache_entry["sessions"]
+
+            # sort sessions by a best-effort date key (newest first)
+            try:
+                def _sess_key(s):
+                    d = s.get("date") or s.get("computed_at") or s.get("ts") or s.get("timestamp")
+                    if d is None:
+                        return pd.NaT
+                    # numeric epoch (likely millis)
+                    if isinstance(d, (int, float)):
+                        try:
+                            # if large number, treat as ms
+                            if abs(d) > 1e12:
+                                return pd.to_datetime(int(d), unit="ms", errors="coerce")
+                            # else seconds
+                            return pd.to_datetime(int(d), unit="s", errors="coerce")
+                        except Exception:
+                            return pd.to_datetime(d, errors="coerce")
+                    # string-like
+                    try:
+                        return pd.to_datetime(d, errors="coerce")
+                    except Exception:
+                        return pd.NaT
+
+                sessions_sorted = sorted(sessions, key=_sess_key, reverse=True)
+            except Exception:
+                # fallback: assume stored oldest->newest and reverse
+                sessions_sorted = list(reversed(sessions))
+
+            # take most recent N sessions and extract pocs
+            for s in sessions_sorted[:LOOKBACK_SESSIONS]:
+                try:
+                    val = s.get("poc")
+                    if val is None:
+                        continue
+                    pocs.append(float(val))
+                except Exception:
+                    continue
+
+        # populate POC_ columns (most recent first)
+        for i in range(LOOKBACK_SESSIONS):
+            row[f"POC_{i+1}"] = pocs[i] if i < len(pocs) else None
+
+        # compute consecutive diffs
+        poc_diffs = []
+        for i in range(1, len(pocs)):
+            try:
+                diff_val = abs(pocs[i - 1] - pocs[i])
+                poc_diffs.append(round(diff_val, 2))
+            except Exception:
+                pass
+        row["POC_Diffs"] = poc_diffs if poc_diffs else []
+
+        # evaluate alerts using service helper (uses diff and cmp proximity)
+        cmp_val = None
+        try:
+            cmp_val = row.get("CMP")
+            if cmp_val is not None:
+                cmp_val = float(cmp_val)
+        except Exception:
+            cmp_val = None
+
+        try:
+            alerts = evaluate_alerts_for_symbol(sym, cmp=cmp_val, diff_threshold=DIFF_THRESHOLD, cmp_proximity_threshold=CMP_PROX_THRESHOLD)
+            sev = alerts.get("severity")
+            row["POC_Alert_Severity"] = sev if sev is not None else "NONE"
+            # cmp distance may be None
+            row["CMP_to_nearest_POC"] = alerts.get("cmp_min_dist")
+        except Exception:
+            # fail safe: leave defaults
+            pass
+
+    # persist fundamentals cache as before
     save_fundamentals_cache({row["Symbol"]: row for row in rows if "Symbol" in row})
+
+    # return enriched DataFrame (same schema plus extra POC columns)
     return pd.DataFrame(rows)
+
+
 
 # ------------------ Graham's Equation ------------------
 def get_grahams_value(eps: float, gr, Y: float = 7.03, as_int: bool = False):
@@ -888,6 +996,10 @@ def get_top_derivatives_not_in_equities(top_n: int = Query(10, description="Numb
     except Exception as e:
         logger.exception("api_get_top_derivatives_not_in_equities failed")
         return JSONResponse(status_code=500, content={"error": str(e)})
+
+
+
+# --------------------- POC -----------------------
 
 # -------------------- Testing ---------------------
 # import pprint

@@ -339,7 +339,7 @@ if mode == "Data":
         with fcol2:
             chosen_slab = st.selectbox("PE Slab Filter", slab_options, index=0)
         with fcol3:
-            sort_options = ["Symbol", "Grahams", "Market Cap", "PE", "Change%", "CValuation%"]
+            sort_options = ["None", "Symbol", "POC_Alert_Severity", "CMP_to_nearest_POC", "POC_1", "Grahams", "Market Cap", "PE", "Change%", "CValuation%"]
             sort_by = st.selectbox("📊 Sort By", sort_options, index=0)
 
         # Apply filters
@@ -379,12 +379,21 @@ if mode == "Data":
         )
 
         # Column selection for display
+        # display_cols = [
+        #     "Symbol", "MarketCap", "CMP", "eps","EPS_TTM", "Growth", "Graham's Value",
+        #     "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "CValuation%",
+        #     "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
+        #     "Sector", "Status"
+        # ]
         display_cols = [
-            "Symbol", "MarketCap", "CMP", "eps","EPS_TTM", "Growth", "Graham's Value",
+            "Symbol", "MarketCap", "CMP", "CMP_to_nearest_POC", "POC_1", "POC_2", "POC_3",
+            "POC_Diffs", "POC_Alert_Severity",
+            "eps","EPS_TTM", "Growth", "Graham's Value",
             "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "CValuation%",
             "Public Holding %", "Promotor Holding %", "Promotor Pledge %",
             "Sector", "Status"
         ]
+
 
         view = view.reindex(columns=[c for c in display_cols if c in view.columns])
 
