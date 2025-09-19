@@ -268,7 +268,10 @@ def evaluate_alerts_for_symbol(symbol: str,
     for i in range(1, len(pocs)):
         diffs.append(abs(pocs[i - 1] - pocs[i]))
     out["poc_diffs"] = diffs
-    if any(d <= diff_threshold for d in diffs):
+    print("-*-"*25)
+    print(f"Diffs: {diffs}")
+    print("-*-"*25)
+    if diffs[1] <= diff_threshold:
         out["poc_closeness"] = True
 
     if cmp is not None and pocs:

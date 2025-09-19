@@ -784,6 +784,33 @@
     "sector": "Top Indian Market News",
     "news": [
       {
+        "title": "Fintech feels RMG burn; Urban Company\u2019s D-Street debut",
+        "link": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/fintech-feels-rmg-burn-urban-companys-d-street-debut/articleshow/123960293.cms",
+        "summary": "Happy Thursday! The new gaming legislation is expected to hurt the business of payment aggregators. This and more in today\u2019s ETtech Morning Dispatch.",
+        "date": "2025-09-18",
+        "time": "07:14 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123960293,width-1070,height-580,imgsize-188742,overlay-ettech/editionshow.jpg"
+      },
+      {
+        "title": "Stock Market Highlights 18 Sept 2025: Sensex, Nifty close higher for third day running after Fed\u2019s 25-bps rate cut",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-18th-september-2025/article70060819.ece",
+        "summary": "Sensex, Nifty, Share Prices : Stock markets closed higher for the third consecutive day on Thursday, with the benchmark Sensex gaining 320 points to end above the 83,000 level after the US Federal Reserve cut its key interest rate by 25 basis points, and sign\u2026",
+        "date": "2025-09-18",
+        "time": "06:53 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/yy6hy3/article70060834.ece/alternates/LANDSCAPE_1200/IMG_PO10_Busi_growth_2_1_8HEO8NBH.jpg"
+      },
+      {
+        "title": "Pre-market action: Here's the trade setup for today's session",
+        "link": "https://economictimes.indiatimes.com/markets/stocks/news/pre-market-action-heres-the-trade-setup-for-todays-session/articleshow/123951442.cms",
+        "summary": "Indian equities closed higher on Wednesday, fueled by optimism surrounding India-US trade negotiations and anticipation of a US Federal Reserve rate cut. The market is expected to continue its upward trend, supported by progress in trade talks, potential glob\u2026",
+        "date": "2025-09-18",
+        "time": "06:11 IST",
+        "source": "The Times of India",
+        "image": "https://img.etimg.com/thumb/msid-123951429,width-1200,height-630,imgsize-77238,overlay-etmarkets/articleshow.jpg"
+      },
+      {
         "title": "Stocks in news: Apollo Tyres, Akzo Nobel, Dr Reddy's, Mahindra Lifespace, Coal India",
         "link": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-in-news-apollo-tyres-akzo-nobel-dr-reddys-mahindra-lifespace-coal-india/articleshow/123933003.cms",
         "summary": "Indian markets saw gains, with Apollo Tyres becoming the Indian cricket team's jersey sponsor. JSW Paints will acquire a stake in Akzo Nobel India, while Dr. Reddy's launched a new molecule for gastrointestinal issues. Mahindra Lifespace is set to redevelop h\u2026",
@@ -845,47 +872,20 @@
         "time": "14:23 IST",
         "source": "ETF Daily News",
         "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/ishares-msci-india-etf-logo-1200x675.png?v=20211119102137&w=240&h=240&zc=2"
-      },
-      {
-        "title": "NewEdge Advisors LLC Cuts Stock Position in iShares MSCI India ETF $INDA",
-        "link": "https://www.etfdailynews.com/2025/09/13/newedge-advisors-llc-cuts-stock-position-in-ishares-msci-india-etf-inda/",
-        "summary": "NewEdge Advisors LLC lessened its holdings in iShares MSCI India ETF (BATS:INDA \u2013 Free Report) by 4.3% during the first quarter, according to the company in its most recent filing with the Securities and Exchange Commission. The firm owned 27,444 shares of th\u2026",
-        "date": "2025-09-13",
-        "time": "13:28 IST",
-        "source": "ETF Daily News",
-        "image": "https://www.americanbankingnews.com/wp-content/timthumb/timthumb.php?src=https://www.marketbeat.com/logos/ishares-msci-india-etf-logo-1200x675.png?v=20211119102137&w=240&h=240&zc=2"
-      },
-      {
-        "title": "Sensex jumps over 150 pts, Nifty tops 25,000 amid an 8-day rally; IT stocks gain on Fed rate cut bets",
-        "link": "https://economictimes.indiatimes.com/markets/stocks/news/sensex-jumps-over-150-pts-nifty-tops-25000-amid-an-8-day-rally-it-stocks-gain-on-fed-rate-cut-bets/articleshow/123842607.cms",
-        "summary": "Indian stocks began Friday on a positive note, with the Nifty 50 marking its eighth consecutive session of gains. This surge mirrored global market trends, spurred by encouraging U.S. jobs data that softened concerns about higher inflation. Renewed hopes for \u2026",
-        "date": "2025-09-12",
-        "time": "09:26 IST",
-        "source": "The Times of India",
-        "image": "https://img.etimg.com/thumb/msid-123842617,width-1200,height-630,imgsize-16172,overlay-etmarkets/articleshow.jpg"
-      },
-      {
-        "title": "Pre-market action: Here's the trade setup for today's session",
-        "link": "https://economictimes.indiatimes.com/markets/stocks/news/pre-market-action-heres-the-trade-setup-for-todays-session/articleshow/123840907.cms",
-        "summary": "Indian equity markets extended their rally for the seventh day, fueled by hopes of easing trade tensions between India and the US, alongside expectations of a US Federal Reserve rate cut. Analysts anticipate continued market gains, supported by GST reforms an\u2026",
-        "date": "2025-09-12",
-        "time": "06:47 IST",
-        "source": "The Times of India",
-        "image": "https://img.etimg.com/thumb/msid-123840911,width-1200,height-630,imgsize-88221,overlay-etmarkets/articleshow.jpg"
       }
     ],
-    "summary": "Indian equity markets experienced fluctuations with gains and losses influenced by optimism surrounding the US Federal Reserve's decisions and trade developments. Key stocks like Apollo Tyres and Dr. Reddy's made headlines, while the Nifty 50 and Sensex showed slight declines.",
+    "summary": "Indian equity markets closed higher, buoyed by optimism from US Federal Reserve's rate cut and positive trade negotiations. Key stocks like Apollo Tyres and Dr. Reddy's made headlines, while payment aggregators may face challenges due to new gaming legislation.",
     "sentiment": {
-      "polarity": "neutral",
-      "confidence": 0.7,
-      "reason": "The news reflects mixed market movements with both gains and losses, indicating uncertainty ahead of significant economic decisions."
+      "polarity": "positive",
+      "confidence": 0.8,
+      "reason": "The overall market trend is upward with significant gains and positive investor sentiment."
     },
     "evidence": [
-      "Indian markets saw gains, with Apollo Tyres becoming the Indian cricket team's jersey sponsor.",
-      "Sensex depreciated by 118.96 points or 0.15% to settle at 81,785.74.",
-      "Indian equity markets extended their rally for the seventh day, fueled by hopes of easing trade tensions."
+      "Sensex gained 320 points, closing above 83,000 after the Fed rate cut.",
+      "Optimism surrounding India-US trade negotiations is driving market growth.",
+      "Apollo Tyres and Dr. Reddy's made notable advancements in their sectors."
     ],
-    "last_fetched": "2025-09-18T18:30:22.745647Z"
+    "last_fetched": "2025-09-19T06:01:51.485416Z"
   },
   "sector::Financial Services::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "sector": "Financial Services",
@@ -1071,7 +1071,7 @@
       "reason": "no news"
     },
     "evidence": [],
-    "last_fetched": "2025-09-18T09:10:30.024420Z"
+    "last_fetched": "2025-09-19T07:34:42.285657Z"
   },
   "symbol::RELIANCE::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "news": [

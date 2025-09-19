@@ -366,6 +366,13 @@ if mode == "Data":
             view["Margin"] = view["CMP"] - view["Graham's Value"]
             view = view[view["Margin"] < 0]
             view = view.sort_values(["Margin"], ascending=[ascending], na_position="last")
+        elif sort_by == "POC_Alert_Severity":
+            severity_order = ["LOW", "MEDIUM", "HIGH"]
+            view["POC_Alert_Severity"] = pd.Categorical(
+                view["POC_Alert_Severity"], categories=severity_order, ordered=True
+            )
+            view = view.sort_values("POC_Alert_Severity", ascending=ascending, na_position="last")
+
         else:
             view = view.sort_values(["Symbol"], ascending=[ascending], na_position="last")
 
@@ -398,13 +405,112 @@ if mode == "Data":
         view = view.reindex(columns=[c for c in display_cols if c in view.columns])
 
         # Display results
-        st.subheader(f"📈 Stock Data {f'— {chosen_sector}' if chosen_sector != 'All Sectors' else ''}")
+
+        # --- CSS for badges & blinking ---
+        st.markdown("""
+        <style>
+        .poc-wrapper { display:flex; gap:12px; align-items:center; margin-bottom:8px; }
+        .poc-badge { padding:8px 12px; border-radius:8px; font-weight:700; color:#0b1220; min-width:120px; text-align:center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); cursor:pointer; user-select:none; }
+        .poc-high { background:#ffdddd; border:1px solid #ff4d4f; color:#7a0b0b; }
+        .poc-medium { background:#fff4e6; border:1px solid #ff8a00; color:#663c00; }
+        .poc-low { background:#e6ffed; border:1px solid #16a34a; color:#064e2a; }
+
+        /* blinking animation */
+        @keyframes blink {
+        0% { box-shadow: 0 0 0px rgba(0,0,0,0); transform: scale(1.00); }
+        50% { box-shadow: 0 0 12px rgba(255,77,79,0.32); transform: scale(1.02); }
+        100% { box-shadow: 0 0 0px rgba(0,0,0,0); transform: scale(1.00); }
+        }
+        .blink-high { animation: blink 1.0s infinite; }
+
+        @keyframes blink-orange {
+        0% { box-shadow: 0 0 0px rgba(0,0,0,0); transform: scale(1.00); }
+        50% { box-shadow: 0 0 12px rgba(255,138,0,0.28); transform: scale(1.015); }
+        100% { box-shadow: 0 0 0px rgba(0,0,0,0); transform: scale(1.00); }
+        }
+        .blink-medium { animation: blink-orange 1.2s infinite; }
+
+        /* steady green */
+        .steady-low { box-shadow: 0 4px 8px rgba(22,163,74,0.12); transition: transform .12s ease; }
+
+        /* visual 'selected' state */
+        .poc-selected { outline: 3px solid rgba(99,102,241,0.12); transform: translateY(-2px); }
+
+        /* small helper text */
+        .poc-help { font-size:12px; color:#6b7280; margin-left:8px; align-self:center; }
+
+        /* ensure DataFrame table doesn't overflow layout */
+        .st_dataframe { width:100% !important; }
+        </style>
+        """, unsafe_allow_html=True)
+
+        # --- Compute counts ---
+        try:
+            poc_counts = view.get("POC_Alert_Severity", pd.Series(dtype=str)).fillna("LOW").astype(str)
+            high_count = int((poc_counts.str.upper() == "HIGH").sum())
+            med_count = int((poc_counts.str.upper() == "MEDIUM").sum())
+            low_count = int((poc_counts.str.upper() == "LOW").sum())
+        except Exception:
+            high_count = med_count = low_count = 0
+
+        # --- Render three inline toggles (checkbox + styled badge) ---
+        # We place a tiny checkbox next to each badge; the badge reflects the checkbox state visually.
+        col_h, col_m, col_l, col_info = st.columns([1,1,1,4], gap="small")
+
+        with col_h:
+            high_sel = st.checkbox("", key="poc_high_sel", value=False, help=f"Show only HIGH ({high_count})")
+            # badge uses extra class when selected
+            selected_cls = "poc-selected" if high_sel else ""
+            blink_cls = "blink-high" if high_count > 0 else ""
+            st.markdown(f'<div class="poc-badge poc-high {blink_cls} {selected_cls}">HIGH • {high_count}</div>', unsafe_allow_html=True)
+
+        with col_m:
+            med_sel = st.checkbox("", key="poc_med_sel", value=False, help=f"Show only MEDIUM ({med_count})")
+            selected_cls = "poc-selected" if med_sel else ""
+            blink_cls = "blink-medium" if med_count > 0 else ""
+            st.markdown(f'<div class="poc-badge poc-medium {blink_cls} {selected_cls}">MEDIUM • {med_count}</div>', unsafe_allow_html=True)
+
+        with col_l:
+            low_sel = st.checkbox("", key="poc_low_sel", value=False, help=f"Show only LOW ({low_count})")
+            selected_cls = "poc-selected" if low_sel else ""
+            st.markdown(f'<div class="poc-badge poc-low steady-low {selected_cls}">LOW • {low_count}</div>', unsafe_allow_html=True)
+
+        # with col_info:
+            # st.markdown('<div class="poc-help">POC Alert Severity — click the small checkbox next to a badge to filter the table by that severity. Toggle multiple to show multiple severities.</div>', unsafe_allow_html=True)
+
+        # --- Determine filter based on toggles ---
+        selected = []
+        if high_sel:
+            selected.append("HIGH")
+        if med_sel:
+            selected.append("MEDIUM")
+        if low_sel:
+            selected.append("LOW")
+
+        # Use the original 'view' DataFrame and filter only if any toggle selected
+        if selected:
+            filtered_view = view[view.get("POC_Alert_Severity", "").astype(str).str.upper().isin(selected)].copy()
+        else:
+            filtered_view = view.copy()
+
+        # Recompute/display columns & Status exactly as before
+        filtered_view = filtered_view.reindex(columns=[c for c in display_cols if c in filtered_view.columns])
+        filtered_view["Status"] = filtered_view.apply(
+            lambda row: "Yes" if pd.notnull(row.get("Graham's Value")) 
+                            and pd.notnull(row.get("CMP")) 
+                            and row["Graham's Value"] >= row["CMP"] 
+                        else "No",
+            axis=1
+        )
+
+        # Display the normal dataframe (same style/behavior you had before)
         st.dataframe(
-            view, 
-            use_container_width=True, 
+            filtered_view,
+            use_container_width=True,
             hide_index=True,
             height=400
         )
+
 
         # Download section
         st.subheader("📥 Download Data")
@@ -605,7 +711,7 @@ if mode == "Data":
         st.subheader("🔄 Most Active: Equities & Derivatives (side-by-side)")
 
         # Controls row (global)
-        col_ctrl_left, col_ctrl_mid, col_ctrl_right = st.columns([3, 3, 3])
+        col_ctrl_left, col_ctrl_mid, col_ctrl_right, col_ctrl_poc = st.columns([1, 1, 1, 1])
         with col_ctrl_left:
             top_n_equities = st.selectbox("📈 Equities: Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_equities")
             refresh_equities = st.button("🔄 Refresh Equities", key="refresh_equities")
@@ -615,15 +721,21 @@ if mode == "Data":
         with col_ctrl_right:
             top_n_deriv_not_in_eq = st.selectbox("📊 Derivatives (not in equities): Number to show", [5, 10, 15, 20, 25], index=1, key="top_n_deriv_not_in_eq")
             refresh_deriv_not_in_eq = st.button("🔄 Refresh Derivatives (not in equities)", key="refresh_deriv_not_in_eq")
+        # with col_ctrl_poc:
+            
+        #     try:
+        #         st.session_state["poc_df"] = pd.read_csv(uploaded_poc)
+        #         st.success(f"Loaded POC CSV ({len(st.session_state['poc_df'])} rows).")
+        #     except Exception as e:
+        #         st.error(f"Failed to load POC CSV: {e}")
 
         # -----------------------
-        # Cached fetchers (local to this file) - add if not already present
+        # Cached fetchers (local to this file) - unchanged
         @st.cache_data(ttl=300, show_spinner=False)
         def cached_fetch_most_active_equities(top_n: int = 10):
             try:
                 client = get_nse_client()
                 equities = client.most_active_equity_stocks_by_volume() or []
-                # normalize and slice
                 equities = [s for s in equities if s][:top_n]
                 return equities
             except Exception as e:
@@ -641,7 +753,7 @@ if mode == "Data":
                 logger.error(f"Error fetching most active derivatives: {e}")
                 return []
 
-        # Note: Your cached_fetch_derivatives_not_in_equities(top_n) is reused here.
+        # Note: cached_fetch_derivatives_not_in_equities(top_n) must exist elsewhere as before.
 
         # -----------------------
         # Determine whether to fetch / use cache (equities)
@@ -705,8 +817,8 @@ if mode == "Data":
             deriv_not_in_eq_symbols = st.session_state.get("deriv_not_in_eq_data", [])
 
         # -----------------------
-        # Display columns side-by-side
-        col_left, col_mid, col_right = st.columns([1, 1, 1], gap="large")
+        # Display columns side-by-side (4 columns)
+        col_left, col_mid, col_right, col_poc = st.columns([1.1, 1, 1, 1], gap="large")
 
         # Left - Most active Equities
         with col_left:
@@ -714,34 +826,23 @@ if mode == "Data":
             if not equities_symbols:
                 st.warning("No equities data yet. Click 'Refresh Equities'.")
             else:
-                # st.metric("🔄 Found", len(equities_symbols))
-                # st.metric("🎯 Requested", top_n_equities)
                 if st.session_state.get("last_equities_refresh"):
                     st.metric("🕒 Last Updated", st.session_state["last_equities_refresh"].strftime("%H:%M:%S"))
 
-                # Equities table
                 df_eq = pd.DataFrame({"Symbol": equities_symbols})
                 df_eq.index = range(1, len(df_eq) + 1)
                 df_eq.index.name = "Rank"
 
-                st.dataframe(
-                    df_eq,
-                    hide_index=False,
-                    height=380,
-                    width=300,
-                    column_config={
-                        "Symbol": st.column_config.TextColumn("Symbol")
-                    }
-                )
+                st.dataframe(df_eq, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
                 st.caption("Top equity symbols by traded volume")
                 st.code(", ".join(equities_symbols), language="text")
 
-                # Downloads
-                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                try:
+                    timestamp = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
+                except Exception:
+                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
                 csv_bytes = df_eq.to_csv(index=False).encode("utf-8")
-                txt_bytes = "\n".join(equities_symbols).encode("utf-8")
                 st.download_button("📄 Download Equities CSV", csv_bytes, file_name=f"most_active_equities_{top_n_equities}_{timestamp}.csv", mime="text/csv")
-                # st.download_button("📝 Download Equities TXT", txt_bytes, file_name=f"most_active_equities_{top_n_equities}_{timestamp}.txt", mime="text/plain")
 
         # Middle - Most active Derivatives
         with col_mid:
@@ -749,34 +850,23 @@ if mode == "Data":
             if not derivatives_symbols:
                 st.warning("No derivatives data yet. Click 'Refresh Derivatives'.")
             else:
-                # st.metric("🔄 Found", len(derivatives_symbols))
-                # st.metric("🎯 Requested", top_n_derivatives)
                 if st.session_state.get("last_derivatives_refresh_mid"):
                     st.metric("🕒 Last Updated", st.session_state["last_derivatives_refresh_mid"].strftime("%H:%M:%S"))
 
-                # Derivatives table
                 df_der = pd.DataFrame({"Symbol": derivatives_symbols})
                 df_der.index = range(1, len(df_der) + 1)
                 df_der.index.name = "Rank"
 
-                st.dataframe(
-                    df_der,
-                    hide_index=False,
-                    height=380,
-                    width=300,
-                    column_config={
-                        "Symbol": st.column_config.TextColumn("Symbol")
-                    }
-                )
+                st.dataframe(df_der, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
                 st.caption("Most active underlying derivatives (by turnover)")
                 st.code(", ".join(derivatives_symbols), language="text")
 
-                # Downloads
-                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                try:
+                    timestamp = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
+                except Exception:
+                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
                 csv_bytes = df_der.to_csv(index=False).encode("utf-8")
-                txt_bytes = "\n".join(derivatives_symbols).encode("utf-8")
                 st.download_button("📄 Download Derivatives CSV", csv_bytes, file_name=f"most_active_derivatives_{top_n_derivatives}_{timestamp}.csv", mime="text/csv")
-                # st.download_button("📝 Download Derivatives TXT", txt_bytes, file_name=f"most_active_derivatives_{top_n_derivatives}_{timestamp}.txt", mime="text/plain")
 
         # Right - Most active derivatives NOT in top equities
         with col_right:
@@ -784,8 +874,6 @@ if mode == "Data":
             if not deriv_not_in_eq_symbols:
                 st.warning("No data yet. Click 'Refresh Derivatives (not in equities)'.")
             else:
-                # st.metric("🔄 Found", len(deriv_not_in_eq_symbols))
-                # st.metric("🎯 Requested", top_n_deriv_not_in_eq)
                 if st.session_state.get("last_deriv_not_in_eq_refresh"):
                     st.metric("🕒 Last Updated", st.session_state["last_deriv_not_in_eq_refresh"].strftime("%H:%M:%S"))
 
@@ -793,28 +881,130 @@ if mode == "Data":
                 df_der_not_eq.index = range(1, len(df_der_not_eq) + 1)
                 df_der_not_eq.index.name = "Rank"
 
-                st.dataframe(
-                    df_der_not_eq,
-                    hide_index=False,
-                    height=380,
-                    width=300,
-                    column_config={
-                        "Symbol": st.column_config.TextColumn("Symbol")
-                    }
-                )
-
+                st.dataframe(df_der_not_eq, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
                 st.caption("Derivatives filtered against top equities (top 10 by volume).")
                 st.code(", ".join(deriv_not_in_eq_symbols), language="text")
 
-                # Downloads
-                timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                try:
+                    timestamp = datetime.now(IST).strftime("%Y%m%d_%H%M%S")
+                except Exception:
+                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
                 csv_bytes = df_der_not_eq.to_csv(index=False).encode("utf-8")
-                txt_bytes = "\n".join(deriv_not_in_eq_symbols).encode("utf-8")
                 st.download_button("📄 Download Filtered Derivatives CSV", csv_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.csv", mime="text/csv")
-                # st.download_button("📝 Download Filtered Symbols TXT", txt_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.txt", mime="text/plain")
 
         st.caption("🔄 **Data Source**: NSE Most Active Underlying / Most Active Equity Stocks by Volume")
         st.markdown("---")
+
+        # ---------- Fourth column: D(-)M ^ POC (THIS IS IN-COLUMN) ----------
+        with col_poc:
+            st.subheader("📌 D(-)M ^ POC")
+            if st.session_state.get("last_deriv_not_in_eq_refresh"):
+                    st.metric("🕒 Last Updated", st.session_state["last_deriv_not_in_eq_refresh"].strftime("%H:%M:%S"))
+
+            # helper to find poc df
+            def _find_poc_df():
+                candidates = ["poc_df", "df_poc", "alerts_df", "df", "pocAlerts", "alerts"]
+                for k in candidates:
+                    if k in st.session_state and isinstance(st.session_state[k], pd.DataFrame):
+                        return st.session_state[k]
+                for k in candidates:
+                    val = globals().get(k)
+                    if isinstance(val, pd.DataFrame):
+                        return val
+                return None
+
+            poc_df = _find_poc_df()
+
+            # quick metric for how many deriv-not-in-eq exist
+            # total_deriv_not_in_eq = len(deriv_not_in_eq_symbols) if deriv_not_in_eq_symbols else 0
+            # st.metric("Deriv (not in eq)", total_deriv_not_in_eq)
+
+            if poc_df is None:
+                st.info("POC alerts dataframe not found in `st.session_state` or global scope — cannot show filtered POC table.")
+                st.caption("Tip: upload a CSV above or set `st.session_state['poc_df']` from your data pipeline.")
+            else:
+                # detect symbol & severity columns heuristically
+                lower_cols = {c.lower(): c for c in poc_df.columns}
+                sym_candidates = ("symbol", "ticker", "underlying", "code")
+                sev_candidates = ("poc_alert_severity", "pocseverity", "severity", "alert_severity", "poc_alert")
+
+                sym_col = next((lower_cols[c] for c in sym_candidates if c in lower_cols), None)
+                sev_col = next((lower_cols[c] for c in sev_candidates if c in lower_cols), None)
+
+                # fuzzy fallback
+                if sym_col is None:
+                    for c in poc_df.columns:
+                        if any(k in c.lower() for k in ("sym", "tick", "code", "under")):
+                            sym_col = c
+                            break
+                if sev_col is None:
+                    for c in poc_df.columns:
+                        if any(k in c.lower() for k in ("poc", "sev", "alert")):
+                            sev_col = c
+                            break
+
+                if not sym_col or not sev_col:
+                    st.warning("Couldn't detect symbol/severity columns in POC df. Available columns: " + ", ".join(poc_df.columns))
+                else:
+                    # matching set (uppercase) and prepare working df
+                    deriv_set = {s.upper() for s in deriv_not_in_eq_symbols} if deriv_not_in_eq_symbols else set()
+                    poc_work = poc_df.copy()
+                    poc_work["_symbol_upper_for_match"] = poc_work[sym_col].astype(str).str.upper()
+
+                    import numpy as np
+                    def _is_high_severity(val):
+                        if pd.isna(val):
+                            return False
+                        if isinstance(val, (int, float, np.integer, np.floating)):
+                            return val >= 2  # adjust threshold if your system encodes differently
+                        sval = str(val).strip().lower()
+                        return any(x in sval for x in ("high", "h", "3", "critical"))
+
+                    try:
+                        poc_work["_is_high"] = poc_work[sev_col].apply(_is_high_severity)
+                    except Exception:
+                        poc_work["_is_high"] = poc_work[sev_col].astype(str).str.lower().str.contains("high|critical")
+
+                    filtered = poc_work[poc_work["_symbol_upper_for_match"].isin(deriv_set) & poc_work["_is_high"]].copy()
+
+                    # compact display (expander inside column)
+                    # with st.expander(f"Show {len(filtered)} filtered item(s)" if not filtered.empty else "No matching high-severity items"):
+                    if filtered.empty:
+                        st.info("No 'Derivatives (not in equities)' symbols were found with High POC severity.")
+                    else:
+                        # choose columns to display (symbol, severity, plus up to 4 extras)
+                        display_cols = [sym_col, sev_col] + [
+                            c for c in poc_work.columns
+                            if c not in (sym_col, sev_col, "_symbol_upper_for_match", "_is_high")
+                        ]
+                        display_cols = ["Symbol", "CMP"]
+
+                        df_show = filtered[display_cols].reset_index(drop=True)
+
+                        # set 1-based Rank index to match other tables
+                        df_show.index = range(1, len(df_show) + 1)
+                        df_show.index.name = "Rank"
+
+                        # show table with same compact height and style
+                        st.dataframe(df_show, hide_index=False, height=260, width=300)
+                        st.code(", ".join(df_show[sym_col].astype(str).tolist()), language="text")
+
+                        # timestamp fallback and download
+                        try:
+                            timestamp = datetime.now(IST).strftime('%Y%m%d_%H%M%S')
+                        except Exception:
+                            timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+                        csv_bytes = df_show.to_csv(index=False).encode("utf-8")
+                        st.download_button(
+                            "📄 Download Filtered High-POC CSV",
+                            csv_bytes,
+                            file_name=f"deriv_not_in_equities_high_poc_{len(df_show)}_{timestamp}.csv",
+                            mime="text/csv",
+                        )
+
+            # small spacer
+            st.markdown(" ")
+
 
     # ============== TAB 6: News ====================
     with tabs[5]:
@@ -824,344 +1014,344 @@ if mode == "Data":
         import plotly.graph_objects as go
         import pandas as pd
 
-        st.markdown("### 📰 News")
-        ALLOWED_SECTORS = [
-            "Top Indian Market News",
-            "Financial Services", "Banking", "Automobile", "Fast Moving Consumer Goods", "Pharma",
-            "Information Technology", "Oil Gas and Consumable Fuels", "Power", "Energy"
-        ]
+        # st.markdown("### 📰 News")
+        # ALLOWED_SECTORS = [
+        #     "Top Indian Market News",
+        #     "Financial Services", "Banking", "Automobile", "Fast Moving Consumer Goods", "Pharma",
+        #     "Information Technology", "Oil Gas and Consumable Fuels", "Power", "Energy"
+        # ]
 
-        col_s1, col_s2, col_s3 = st.columns([3,1,2])
-        with col_s1:
-            chosen_sector = st.selectbox("Choose sector", ALLOWED_SECTORS, index=0)
-        with col_s2:
-            fetch_sector_news_btn = st.button("🔎 Fetch Sector News")
-        with col_s3:
-            # runtime params for provider
-            # Default is empty (no filter). Only valid codes will be passed to backend.
-            country_choice = st.selectbox("Country", ["", "IN", "US", "GB"], index=0, format_func=lambda x: ("No country filter" if x == "" else x))
-            time_choice = st.selectbox("Time window", ["anytime", "day", "hour"], index=0)
-            lang_choice = st.selectbox("Language", ["en", "hi", "es"], index=0)
+        # col_s1, col_s2, col_s3 = st.columns([3,1,2])
+        # with col_s1:
+        #     chosen_sector = st.selectbox("Choose sector", ALLOWED_SECTORS, index=0)
+        # with col_s2:
+        #     fetch_sector_news_btn = st.button("🔎 Fetch Sector News")
+        # with col_s3:
+        #     # runtime params for provider
+        #     # Default is empty (no filter). Only valid codes will be passed to backend.
+        #     country_choice = st.selectbox("Country", ["", "IN", "US", "GB"], index=0, format_func=lambda x: ("No country filter" if x == "" else x))
+        #     time_choice = st.selectbox("Time window", ["anytime", "day", "hour"], index=0)
+        #     lang_choice = st.selectbox("Language", ["en", "hi", "es"], index=0)
 
-        # Sources priority selector (multi-select)
-        DEFAULT_SOURCES = [
-            "www.bloomberg.com",
-            "moneycontrol.com",
-            "www.investing.com",
-            "www.livemint.com",
-            "www.reuters.com"
-        ]
-        chosen_sources = st.multiselect("Sources (priority order)", DEFAULT_SOURCES, default=DEFAULT_SOURCES)
+        # # Sources priority selector (multi-select)
+        # DEFAULT_SOURCES = [
+        #     "www.bloomberg.com",
+        #     "moneycontrol.com",
+        #     "www.investing.com",
+        #     "www.livemint.com",
+        #     "www.reuters.com"
+        # ]
+        # chosen_sources = st.multiselect("Sources (priority order)", DEFAULT_SOURCES, default=DEFAULT_SOURCES)
 
-        # session cache for sector payload
-        if "last_sector_news" not in st.session_state:
-            st.session_state["last_sector_news"] = {}
-        if "last_sector_news_ts" not in st.session_state:
-            st.session_state["last_sector_news_ts"] = {}
+        # # session cache for sector payload
+        # if "last_sector_news" not in st.session_state:
+        #     st.session_state["last_sector_news"] = {}
+        # if "last_sector_news_ts" not in st.session_state:
+        #     st.session_state["last_sector_news_ts"] = {}
 
-        # small helper: validate 2/3 letter country codes; returns None if invalid/empty
-        def _normalize_country(c: Optional[str]) -> Optional[str]:
-            if not c:
-                return None
-            s = str(c).strip()
-            if len(s) in (2, 3) and s.isalpha():
-                return s.upper()
-            return None
+        # # small helper: validate 2/3 letter country codes; returns None if invalid/empty
+        # def _normalize_country(c: Optional[str]) -> Optional[str]:
+        #     if not c:
+        #         return None
+        #     s = str(c).strip()
+        #     if len(s) in (2, 3) and s.isalpha():
+        #         return s.upper()
+        #     return None
 
-        # Fetch sector news on demand
-        if fetch_sector_news_btn or chosen_sector not in st.session_state["last_sector_news"]:
-            with st.spinner(f"Fetching news for '{chosen_sector}'..."):
-                api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
-                try:
-                    country_param = _normalize_country(country_choice)
-                    params = {
-                        "sector": chosen_sector,
-                        "max_results": 10,
-                        "time_published": time_choice,
-                        "lang": lang_choice
-                    }
-                    # only include country if valid
-                    if country_param:
-                        params["country"] = country_param
-                    if chosen_sources:
-                        params["sources"] = ",".join(chosen_sources)
+        # # Fetch sector news on demand
+        # if fetch_sector_news_btn or chosen_sector not in st.session_state["last_sector_news"]:
+        #     with st.spinner(f"Fetching news for '{chosen_sector}'..."):
+        #         api_host = os.environ.get("MY_API_HOST", "http://localhost:8000")
+        #         try:
+        #             country_param = _normalize_country(country_choice)
+        #             params = {
+        #                 "sector": chosen_sector,
+        #                 "max_results": 10,
+        #                 "time_published": time_choice,
+        #                 "lang": lang_choice
+        #             }
+        #             # only include country if valid
+        #             if country_param:
+        #                 params["country"] = country_param
+        #             if chosen_sources:
+        #                 params["sources"] = ",".join(chosen_sources)
 
-                    resp = requests.get(f"{api_host}/api/news/sector", params=params, timeout=30)
-                    # Defensive: try to parse JSON even on non-200 for debugging
-                    parsed = None
-                    try:
-                        parsed = resp.json()
-                    except Exception:
-                        parsed = None
+        #             resp = requests.get(f"{api_host}/api/news/sector", params=params, timeout=30)
+        #             # Defensive: try to parse JSON even on non-200 for debugging
+        #             parsed = None
+        #             try:
+        #                 parsed = resp.json()
+        #             except Exception:
+        #                 parsed = None
 
-                    if resp.status_code == 200:
-                        # backend returns either { sector: payload } or payload directly
-                        payload = None
-                        if isinstance(parsed, dict):
-                            payload = parsed.get(chosen_sector) or parsed
-                        else:
-                            payload = parsed
+        #             if resp.status_code == 200:
+        #                 # backend returns either { sector: payload } or payload directly
+        #                 payload = None
+        #                 if isinstance(parsed, dict):
+        #                     payload = parsed.get(chosen_sector) or parsed
+        #                 else:
+        #                     payload = parsed
 
-                        # Always store the payload (even if empty) for later inspection
-                        st.session_state["last_sector_news"][chosen_sector] = payload
-                        st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
+        #                 # Always store the payload (even if empty) for later inspection
+        #                 st.session_state["last_sector_news"][chosen_sector] = payload
+        #                 st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
 
-                        # If payload is empty or contains no 'news' items, surface a helpful message
-                        if not payload:
-                            st.warning("Backend returned an empty payload for this sector. See debug payload below.")
-                            st.json(parsed or {"raw_text": resp.text[:2000]})
-                        else:
-                            # If backend returned an error field, show it
-                            if isinstance(payload, dict) and payload.get("error"):
-                                st.error(f"Backend error: {payload.get('error')}")
-                                st.json(payload)
-                            else:
-                                # If news list empty, show a warning but still render existing UI blocks
-                                news_items = payload.get("news") or payload.get("articles") or []
-                                if not news_items:
-                                    st.warning("No news items returned by backend for this sector. Backend payload shown for debugging.")
-                                    st.json(payload)
-                                # otherwise everything will render below as normal
-                    else:
-                        # Non-200: show status & body for debugging
-                        st.error(f"Failed to fetch: {resp.status_code}")
-                        if parsed:
-                            st.json(parsed)
-                        else:
-                            st.text(resp.text[:2000])
-                        # store whatever we got
-                        st.session_state["last_sector_news"][chosen_sector] = parsed or {"raw_text": resp.text}
-                        st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
-                        st.stop()
-                except Exception as e:
-                    st.error(f"Error fetching sector news: {e}")
-                    st.stop()
+        #                 # If payload is empty or contains no 'news' items, surface a helpful message
+        #                 if not payload:
+        #                     st.warning("Backend returned an empty payload for this sector. See debug payload below.")
+        #                     st.json(parsed or {"raw_text": resp.text[:2000]})
+        #                 else:
+        #                     # If backend returned an error field, show it
+        #                     if isinstance(payload, dict) and payload.get("error"):
+        #                         st.error(f"Backend error: {payload.get('error')}")
+        #                         st.json(payload)
+        #                     else:
+        #                         # If news list empty, show a warning but still render existing UI blocks
+        #                         news_items = payload.get("news") or payload.get("articles") or []
+        #                         if not news_items:
+        #                             st.warning("No news items returned by backend for this sector. Backend payload shown for debugging.")
+        #                             st.json(payload)
+        #                         # otherwise everything will render below as normal
+        #             else:
+        #                 # Non-200: show status & body for debugging
+        #                 st.error(f"Failed to fetch: {resp.status_code}")
+        #                 if parsed:
+        #                     st.json(parsed)
+        #                 else:
+        #                     st.text(resp.text[:2000])
+        #                 # store whatever we got
+        #                 st.session_state["last_sector_news"][chosen_sector] = parsed or {"raw_text": resp.text}
+        #                 st.session_state["last_sector_news_ts"][chosen_sector] = datetime.now(IST)
+        #                 st.stop()
+        #         except Exception as e:
+        #             st.error(f"Error fetching sector news: {e}")
+        #             st.stop()
 
-        sector_payload = st.session_state["last_sector_news"].get(chosen_sector)
-        if not sector_payload:
-            st.info("No sector news available yet. Click 'Fetch Sector News'.")
-        else:
-            # Aggregated summary
-            st.markdown("#### Summary")
-            st.write(sector_payload.get("summary") or "No summary available.")
+        # sector_payload = st.session_state["last_sector_news"].get(chosen_sector)
+        # if not sector_payload:
+        #     st.info("No sector news available yet. Click 'Fetch Sector News'.")
+        # else:
+        #     # Aggregated summary
+        #     st.markdown("#### Summary")
+        #     st.write(sector_payload.get("summary") or "No summary available.")
 
-            # Sentiment object
-            sentiment = sector_payload.get("sentiment", {}) or {}
-            pol = sentiment.get("polarity", sentiment.get("Polarity", "neutral"))
-            try:
-                confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
-            except Exception:
-                confidence = 0.0
-            reason = sentiment.get("reason", sentiment.get("Reason", "")) or ""
-            evidence = sector_payload.get("evidence", []) or sector_payload.get("evidences", []) or []
+        #     # Sentiment object
+        #     sentiment = sector_payload.get("sentiment", {}) or {}
+        #     pol = sentiment.get("polarity", sentiment.get("Polarity", "neutral"))
+        #     try:
+        #         confidence = float(sentiment.get("confidence", sentiment.get("Confidence", 0.0) or 0.0))
+        #     except Exception:
+        #         confidence = 0.0
+        #     reason = sentiment.get("reason", sentiment.get("Reason", "")) or ""
+        #     evidence = sector_payload.get("evidence", []) or sector_payload.get("evidences", []) or []
 
-            # Show reason + evidence
-            st.markdown("##### Reason")
-            if reason:
-                st.write(reason)
-            if evidence:
-                for ev in evidence:
-                    st.write(f"- {ev}")
+        #     # Show reason + evidence
+        #     st.markdown("##### Reason")
+        #     if reason:
+        #         st.write(reason)
+        #     if evidence:
+        #         for ev in evidence:
+        #             st.write(f"- {ev}")
 
-            # --- Sentiment plotting (unchanged behaviour) ---
-            # compute plotted valence exactly as before...
-            val = None
-            for k in ("score", "valence", "sentiment_score"):
-                if k in sentiment:
-                    val = sentiment[k]
-                    break
-            try:
-                val = float(val) if val is not None else None
-            except Exception:
-                val = None
+        #     # --- Sentiment plotting (unchanged behaviour) ---
+        #     # compute plotted valence exactly as before...
+        #     val = None
+        #     for k in ("score", "valence", "sentiment_score"):
+        #         if k in sentiment:
+        #             val = sentiment[k]
+        #             break
+        #     try:
+        #         val = float(val) if val is not None else None
+        #     except Exception:
+        #         val = None
 
-            if val is not None:
-                if -1.0 <= val <= 1.0:
-                    sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
-                else:
-                    sentiment_pos = max(0.0, min(1.0, val))
-            else:
-                pol_lower = (pol or "neutral").lower()
-                if pol_lower == "positive":
-                    sentiment_pos = max(0.0, min(1.0, confidence))
-                elif pol_lower == "negative":
-                    sentiment_pos = max(0.0, min(1.0, 1.0 - confidence))
-                else:
-                    sentiment_pos = 0.5
+        #     if val is not None:
+        #         if -1.0 <= val <= 1.0:
+        #             sentiment_pos = max(0.0, min(1.0, (val + 1.0) / 2.0))
+        #         else:
+        #             sentiment_pos = max(0.0, min(1.0, val))
+        #     else:
+        #         pol_lower = (pol or "neutral").lower()
+        #         if pol_lower == "positive":
+        #             sentiment_pos = max(0.0, min(1.0, confidence))
+        #         elif pol_lower == "negative":
+        #             sentiment_pos = max(0.0, min(1.0, 1.0 - confidence))
+        #         else:
+        #             sentiment_pos = 0.5
 
-            def _safe_html(s: str) -> str:
-                return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
+        #     def _safe_html(s: str) -> str:
+        #         return (str(s) or "").replace("<", "").replace(">", "").replace("\n", "<br>").strip()
 
-            evidence_list = evidence if isinstance(evidence, (list, tuple)) else []
-            ev_text = ""
-            for ev in evidence_list[:3]:
-                ev_text += f"- {_safe_html(ev)}<br>"
+        #     evidence_list = evidence if isinstance(evidence, (list, tuple)) else []
+        #     ev_text = ""
+        #     for ev in evidence_list[:3]:
+        #         ev_text += f"- {_safe_html(ev)}<br>"
 
-            hovertext = (
-                f"<b>Plotted valence (0..1):</b> {sentiment_pos:.2f}<br>"
-                f"<b>Polarity:</b> {pol.title()}<br>"
-                f"<b>Confidence:</b> {confidence:.2f}<br>"
-            )
-            if reason:
-                hovertext += f"<b>Reason:</b> {_safe_html(reason)}<br>"
-            if ev_text:
-                hovertext += f"<b>Evidence:</b><br>{ev_text}"
+        #     hovertext = (
+        #         f"<b>Plotted valence (0..1):</b> {sentiment_pos:.2f}<br>"
+        #         f"<b>Polarity:</b> {pol.title()}<br>"
+        #         f"<b>Confidence:</b> {confidence:.2f}<br>"
+        #     )
+        #     if reason:
+        #         hovertext += f"<b>Reason:</b> {_safe_html(reason)}<br>"
+        #     if ev_text:
+        #         hovertext += f"<b>Evidence:</b><br>{ev_text}"
 
-            # Plotting code kept identical to your prior implementation
-            import plotly.graph_objects as go
-            ruler_height_px = 120
-            line_width_px = 1
-            marker_size = 10
-            glow_size = int(marker_size * 1.6)
+        #     # Plotting code kept identical to your prior implementation
+        #     import plotly.graph_objects as go
+        #     ruler_height_px = 120
+        #     line_width_px = 1
+        #     marker_size = 10
+        #     glow_size = int(marker_size * 1.6)
 
-            def _interp_color(t: float) -> str:
-                def lerp(a, b, u): return int(a + (b - a) * u)
-                r1,g1,b1 = (0xef,0x44,0x44)
-                r2,g2,b2 = (0xf9,0x73,0x16)
-                r3,g3,b3 = (0x16,0xa3,0x4a)
-                if t <= 0.5:
-                    u = t / 0.5
-                    r = lerp(r1, r2, u); g = lerp(g1, g2, u); b = lerp(b1, b2, u)
-                else:
-                    u = (t - 0.5) / 0.5
-                    r = lerp(r2, r3, u); g = lerp(g2, g3, u); b = lerp(b2, b3, u)
-                return f"#{r:02x}{g:02x}{b:02x}"
+        #     def _interp_color(t: float) -> str:
+        #         def lerp(a, b, u): return int(a + (b - a) * u)
+        #         r1,g1,b1 = (0xef,0x44,0x44)
+        #         r2,g2,b2 = (0xf9,0x73,0x16)
+        #         r3,g3,b3 = (0x16,0xa3,0x4a)
+        #         if t <= 0.5:
+        #             u = t / 0.5
+        #             r = lerp(r1, r2, u); g = lerp(g1, g2, u); b = lerp(b1, b2, u)
+        #         else:
+        #             u = (t - 0.5) / 0.5
+        #             r = lerp(r2, r3, u); g = lerp(g2, g3, u); b = lerp(b2, b3, u)
+        #         return f"#{r:02x}{g:02x}{b:02x}"
 
-            def _alpha_rgba(hexcol, alpha=0.25):
-                hexcol = hexcol.lstrip('#')
-                r, g, b = int(hexcol[0:2], 16), int(hexcol[2:4], 16), int(hexcol[4:6], 16)
-                return f"rgba({r},{g},{b},{alpha})"
+        #     def _alpha_rgba(hexcol, alpha=0.25):
+        #         hexcol = hexcol.lstrip('#')
+        #         r, g, b = int(hexcol[0:2], 16), int(hexcol[2:4], 16), int(hexcol[4:6], 16)
+        #         return f"rgba({r},{g},{b},{alpha})"
 
-            mcolor = _interp_color(sentiment_pos)
-            glow_color = _alpha_rgba(mcolor, 0.22)
+        #     mcolor = _interp_color(sentiment_pos)
+        #     glow_color = _alpha_rgba(mcolor, 0.22)
 
-            fig = go.Figure()
-            ypos = 0.5
+        #     fig = go.Figure()
+        #     ypos = 0.5
 
-            fig.add_shape(
-                type="line",
-                x0=0, x1=1, y0=ypos, y1=ypos,
-                line=dict(color="#c7cdd3", width=line_width_px),
-                xref="x", yref="y"
-            )
+        #     fig.add_shape(
+        #         type="line",
+        #         x0=0, x1=1, y0=ypos, y1=ypos,
+        #         line=dict(color="#c7cdd3", width=line_width_px),
+        #         xref="x", yref="y"
+        #     )
 
-            ticks_y = ypos - 0.004
-            tick_height = 0.008
-            zone_defs = [
-                {"x0": 0.0,  "x1": 0.33, "color": "#ef4444"},
-                {"x0": 0.33, "x1": 0.66, "color": "#f97316"},
-                {"x0": 0.66, "x1": 1.0,  "color": "#16a34a"},
-            ]
-            for z in zone_defs:
-                fig.add_shape(
-                    type="rect",
-                    x0=z["x0"], x1=z["x1"], y0=ticks_y - tick_height, y1=ticks_y + tick_height,
-                    fillcolor=z["color"], line_width=0, opacity=0.92,
-                    xref="x", yref="y"
-                )
+        #     ticks_y = ypos - 0.004
+        #     tick_height = 0.008
+        #     zone_defs = [
+        #         {"x0": 0.0,  "x1": 0.33, "color": "#ef4444"},
+        #         {"x0": 0.33, "x1": 0.66, "color": "#f97316"},
+        #         {"x0": 0.66, "x1": 1.0,  "color": "#16a34a"},
+        #     ]
+        #     for z in zone_defs:
+        #         fig.add_shape(
+        #             type="rect",
+        #             x0=z["x0"], x1=z["x1"], y0=ticks_y - tick_height, y1=ticks_y + tick_height,
+        #             fillcolor=z["color"], line_width=0, opacity=0.92,
+        #             xref="x", yref="y"
+        #         )
 
-            fig.add_trace(go.Scatter(
-                x=[sentiment_pos], y=[ypos],
-                mode="markers",
-                marker=dict(size=glow_size, color=_alpha_rgba(mcolor, 0.20), opacity=0.95, line=dict(width=0)),
-                hoverinfo="skip",
-                showlegend=False
-            ))
+        #     fig.add_trace(go.Scatter(
+        #         x=[sentiment_pos], y=[ypos],
+        #         mode="markers",
+        #         marker=dict(size=glow_size, color=_alpha_rgba(mcolor, 0.20), opacity=0.95, line=dict(width=0)),
+        #         hoverinfo="skip",
+        #         showlegend=False
+        #     ))
 
-            fig.add_trace(go.Scatter(
-                x=[sentiment_pos], y=[ypos],
-                mode="markers+text",
-                marker=dict(size=marker_size, symbol="diamond", color=mcolor, line=dict(width=0.5, color="rgba(0,0,0,0.18)")),
-                text=[f"{sentiment_pos:.2f}"],
-                textposition="top center",
-                hovertemplate=hovertext,
-                showlegend=False
-            ))
+        #     fig.add_trace(go.Scatter(
+        #         x=[sentiment_pos], y=[ypos],
+        #         mode="markers+text",
+        #         marker=dict(size=marker_size, symbol="diamond", color=mcolor, line=dict(width=0.5, color="rgba(0,0,0,0.18)")),
+        #         text=[f"{sentiment_pos:.2f}"],
+        #         textposition="top center",
+        #         hovertemplate=hovertext,
+        #         showlegend=False
+        #     ))
 
-            pol_label = "Positive" if pol == "positive" else "Negative" if pol == "negative" else "Neutral"
-            fig.add_annotation(
-                x=sentiment_pos, y=ypos + 0.14,
-                text=f"{pol_label} • {sentiment_pos:.2f}",
-                showarrow=False,
-                font=dict(size=11, color="#0f172a"),
-                bgcolor="#ffffff",
-                bordercolor="#e6e6e6",
-                borderwidth=1,
-                borderpad=4,
-                opacity=0.95,
-                xanchor="center"
-            )
+        #     pol_label = "Positive" if pol == "positive" else "Negative" if pol == "negative" else "Neutral"
+        #     fig.add_annotation(
+        #         x=sentiment_pos, y=ypos + 0.14,
+        #         text=f"{pol_label} • {sentiment_pos:.2f}",
+        #         showarrow=False,
+        #         font=dict(size=11, color="#0f172a"),
+        #         bgcolor="#ffffff",
+        #         bordercolor="#e6e6e6",
+        #         borderwidth=1,
+        #         borderpad=4,
+        #         opacity=0.95,
+        #         xanchor="center"
+        #     )
 
-            fig.update_xaxes(range=[0, 1], showticklabels=True, tickformat=".2f", title_text="Plotted valence (0 = very negative, 1 = very positive)")
-            fig.update_yaxes(visible=False)
-            fig.update_layout(height=ruler_height_px, margin=dict(l=6, r=6, t=6, b=6), plot_bgcolor="rgba(0,0,0,0)")
+        #     fig.update_xaxes(range=[0, 1], showticklabels=True, tickformat=".2f", title_text="Plotted valence (0 = very negative, 1 = very positive)")
+        #     fig.update_yaxes(visible=False)
+        #     fig.update_layout(height=ruler_height_px, margin=dict(l=6, r=6, t=6, b=6), plot_bgcolor="rgba(0,0,0,0)")
 
-            st.plotly_chart(fig, use_container_width=True)
+        #     st.plotly_chart(fig, use_container_width=True)
 
-            # Badge + sentiment summary line
-            color_label = "🟢 Positive" if pol == "positive" else "🔴 Negative" if pol == "negative" else "🟠 Neutral"
-            st.markdown(f"**Sentiment:** {color_label}  — confidence {confidence:.2f}  • plotted valence {sentiment_pos:.2f}")
+        #     # Badge + sentiment summary line
+        #     color_label = "🟢 Positive" if pol == "positive" else "🔴 Negative" if pol == "negative" else "🟠 Neutral"
+        #     st.markdown(f"**Sentiment:** {color_label}  — confidence {confidence:.2f}  • plotted valence {sentiment_pos:.2f}")
 
-            # Top news list (images + titles + summary) — include article source
-            st.markdown("#### Top news")
-            news_items = sector_payload.get("news", []) or []
+        #     # Top news list (images + titles + summary) — include article source
+        #     st.markdown("#### Top news")
+        #     news_items = sector_payload.get("news", []) or []
 
-            def _find_image(n):
-                for k in ("urlToImage", "image", "image_url", "cover", "thumbnail", "photo_url"):
-                    if n.get(k):
-                        return n.get(k)
-                mm = n.get("multimedia") or n.get("media")
-                if isinstance(mm, list) and mm:
-                    first = mm[0]
-                    if isinstance(first, dict):
-                        return first.get("url") or first.get("uri")
-                    if isinstance(first, str):
-                        return first
-                return None
+        #     def _find_image(n):
+        #         for k in ("urlToImage", "image", "image_url", "cover", "thumbnail", "photo_url"):
+        #             if n.get(k):
+        #                 return n.get(k)
+        #         mm = n.get("multimedia") or n.get("media")
+        #         if isinstance(mm, list) and mm:
+        #             first = mm[0]
+        #             if isinstance(first, dict):
+        #                 return first.get("url") or first.get("uri")
+        #             if isinstance(first, str):
+        #                 return first
+        #         return None
 
-            # If backend returned no news, show an informative message (payload already shown earlier)
-            if not news_items:
-                st.info("No news articles to display for this sector (backend returned zero items).")
-            for n in news_items:
-                title = n.get("title") or n.get("headline") or "Untitled"
-                link = n.get("link") or n.get("url") or ""
-                summary = n.get("summary") or n.get("description") or n.get("content") or ""
-                src = n.get("source") or n.get("source_name") or ""
-                date = n.get("date") or n.get("publishedAt") or ""
-                time_str = n.get("time") or ""
-                img = _find_image(n)
+        #     # If backend returned no news, show an informative message (payload already shown earlier)
+        #     if not news_items:
+        #         st.info("No news articles to display for this sector (backend returned zero items).")
+        #     for n in news_items:
+        #         title = n.get("title") or n.get("headline") or "Untitled"
+        #         link = n.get("link") or n.get("url") or ""
+        #         summary = n.get("summary") or n.get("description") or n.get("content") or ""
+        #         src = n.get("source") or n.get("source_name") or ""
+        #         date = n.get("date") or n.get("publishedAt") or ""
+        #         time_str = n.get("time") or ""
+        #         img = _find_image(n)
 
-                col_img, col_text = st.columns([1, 5])
-                with col_img:
-                    if img:
-                        try:
-                            st.image(img, use_container_width=True)
-                        except Exception:
-                            st.write("")
-                    else:
-                        st.write("")
+        #         col_img, col_text = st.columns([1, 5])
+        #         with col_img:
+        #             if img:
+        #                 try:
+        #                     st.image(img, use_container_width=True)
+        #                 except Exception:
+        #                     st.write("")
+        #             else:
+        #                 st.write("")
 
-                with col_text:
-                    if link:
-                        st.markdown(f"**[{title}]({link})**")
-                    else:
-                        st.markdown(f"**{title}**")
-                    if summary:
-                        st.write(summary)
-                    # show source explicitly
-                    st.caption(f"{src} • {date} {time_str}")
-                    st.markdown("---")
+        #         with col_text:
+        #             if link:
+        #                 st.markdown(f"**[{title}]({link})**")
+        #             else:
+        #                 st.markdown(f"**{title}**")
+        #             if summary:
+        #                 st.write(summary)
+        #             # show source explicitly
+        #             st.caption(f"{src} • {date} {time_str}")
+        #             st.markdown("---")
 
-            # Download CSV
-            df_news = pd.DataFrame(news_items)
-            if not df_news.empty:
-                csv_bytes = df_news.to_csv(index=False).encode("utf-8")
-                st.download_button(
-                    "Download Sector News CSV",
-                    data=csv_bytes,
-                    file_name=f"sector_news_{chosen_sector.replace(' ', '_')}_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
-                    mime="text/csv"
-                )
+        #     # Download CSV
+        #     df_news = pd.DataFrame(news_items)
+        #     if not df_news.empty:
+        #         csv_bytes = df_news.to_csv(index=False).encode("utf-8")
+        #         st.download_button(
+        #             "Download Sector News CSV",
+        #             data=csv_bytes,
+        #             file_name=f"sector_news_{chosen_sector.replace(' ', '_')}_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+        #             mime="text/csv"
+                # )
 
         # Footer
         st.markdown("---")
@@ -1230,9 +1420,11 @@ elif mode == "Analytics":
     st.markdown('<div class="compact-header"><div><h3 class="compact-title">Stock Analytics</h3><div class="compact-sub">Sentiment · News · Quarterly · Fundamentals</div></div>', unsafe_allow_html=True)
     # right side of header: symbol selector + refresh + view toggles
     col_h1, col_h2 = st.columns([3,1], gap="small")
+    
     with col_h1:
         large_syms, _ = cached_load_symbol_sets()
         symbol = st.selectbox("Symbol", large_syms, key="analytics_symbol_compact")
+    
     with col_h2:
         refresh = st.button("Refresh", key="analytics_refresh_compact")
         st.markdown(f"<div class='small-muted' style='text-align:right'>Updated: {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}</div>", unsafe_allow_html=True)
@@ -1252,6 +1444,7 @@ elif mode == "Analytics":
     news_obj = {}
     if st.session_state.get('batch_news') and symbol in st.session_state['batch_news']:
         news_obj = st.session_state['batch_news'][symbol]
+    
     else:
         if f"{symbol}_news" not in st.session_state:
             try:

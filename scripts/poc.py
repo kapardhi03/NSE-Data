@@ -8,11 +8,12 @@ import time
 
 # Selected tickers
 # TICKERS = ['RELIANCE.NS', 'INFY.NS', 'HDFCBANK.NS', '^NSEI', '^NSEBANK']
-PRICE_BINS = 15
-SESSIONS = 3
+TICKERS = ["RELIANCE.NS"]
+PRICE_BINS = 50
+SESSIONS = 4
 INTERVAL = "1m"  # 1m, 5m, 15m
 
-def get_intraday_data(ticker, period="3d", interval=INTERVAL, max_retries: int = 3, retry_sleep: float = 1.0):
+def get_intraday_data(ticker, period="4d", interval=INTERVAL, max_retries: int = 3, retry_sleep: float = 1.0):
     """
     Robust intraday fetch:
       - retries on transient failures
@@ -82,26 +83,26 @@ def compute_session_poc(df_session, price_bins=PRICE_BINS):
     return poc_price
 
 
-# def main():
-#     # print("Available tickers:", [t.replace(".NS","") if ".NS" in t else t for t in TICKERS])
-#     # ticker_input = input("Enter ticker symbol: ").strip().upper()
-#     # ticker_map = {t.replace(".NS","").upper(): t for t in TICKERS}
+def main():
+    # print("Available tickers:", [t.replace(".NS","") if ".NS" in t else t for t in TICKERS])
+    # ticker_input = input("Enter ticker symbol: ").strip().upper()
+    # ticker_map = {t.replace(".NS","").upper(): t for t in TICKERS}
 
-#     # ticker = ticker_map[ticker_input]
+    # ticker = ticker_map[ticker_input]
     
-#     for ticker in TICKERS:
-#         print(f"\nFetching data for {ticker}...")
-#         df = get_intraday_data(ticker, interval=INTERVAL)
-#         session_dates = get_last_n_session_dates(df, n_sessions=SESSIONS)
+    for ticker in TICKERS:
+        print(f"\nFetching data for {ticker}...")
+        df = get_intraday_data(ticker, interval=INTERVAL)
+        session_dates = get_last_n_session_dates(df, n_sessions=SESSIONS)
 
-#         # print(f"Last {SESSIONS} sessions: {session_dates}\n")
-#         for date in session_dates:
-#             df_sess = df[df.index.date == date]
-#             if df_sess.empty:
-#                 print(f"Session {date}: No data")
-#                 continue
-#             poc = compute_session_poc(df_sess)
-#             print(f"Session {date}: POC = {poc:.2f}")
-#         print("-*-"*10)
-# if __name__ == "__main__":
-#     main()
+        # print(f"Last {SESSIONS} sessions: {session_dates}\n")
+        for date in session_dates:
+            df_sess = df[df.index.date == date]
+            if df_sess.empty:
+                print(f"Session {date}: No data")
+                continue
+            poc = compute_session_poc(df_sess)
+            print(f"Session {date}: POC = {poc:.2f}")
+        print("-*-"*10)
+if __name__ == "__main__":
+    main()

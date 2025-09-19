@@ -422,7 +422,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
         # ----------------- POC enrichment (in-place, no extra fetch) -----------------
     # NOTE: Uses cached POCs computed by scripts/poc_service (data/poc_cache.json).
     # It does NOT call any external data source here. It uses the CMP already computed above.
-    LOOKBACK_SESSIONS = 5  # change if you want more/less POC columns
+    LOOKBACK_SESSIONS = 4  # change if you want more/less POC columns
     DIFF_THRESHOLD = 0.5   # POC closeness threshold (<=)
     CMP_PROX_THRESHOLD = 0.5  # CMP proximity threshold for CMP-near-POC
 
@@ -492,14 +492,15 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             row[f"POC_{i+1}"] = pocs[i] if i < len(pocs) else None
 
         # compute consecutive diffs
-        poc_diffs = []
-        for i in range(1, len(pocs)):
+        if len(pocs) >= 2:
             try:
-                diff_val = abs(pocs[i - 1] - pocs[i])
-                poc_diffs.append(round(diff_val, 2))
+                last_diff = round(abs(pocs[0] - pocs[1]), 2)  # most recent - previous
+                row["POC_Diffs"] = [last_diff]
             except Exception:
-                pass
-        row["POC_Diffs"] = poc_diffs if poc_diffs else []
+                row["POC_Diffs"] = []
+        else:
+            row["POC_Diffs"] = []
+
 
         # evaluate alerts using service helper (uses diff and cmp proximity)
         cmp_val = None
