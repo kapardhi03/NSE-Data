@@ -10,10 +10,10 @@ import time
 # TICKERS = ['RELIANCE.NS', 'INFY.NS', 'HDFCBANK.NS', '^NSEI', '^NSEBANK']
 TICKERS = ["RELIANCE.NS"]
 PRICE_BINS = 50
-SESSIONS = 4
+SESSIONS = 2
 INTERVAL = "1m"  # 1m, 5m, 15m
 
-def get_intraday_data(ticker, period="4d", interval=INTERVAL, max_retries: int = 3, retry_sleep: float = 1.0):
+def get_intraday_data(ticker, period="1d", interval=INTERVAL, max_retries: int = 3, retry_sleep: float = 1.0):
     """
     Robust intraday fetch:
       - retries on transient failures

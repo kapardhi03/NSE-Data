@@ -10,6 +10,7 @@ import time
 import logging
 from typing import Sequence, Tuple, Optional
 from scripts.quaterly_analysis import render_quarterly_ui ,compute_quarterly_returns
+from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -30,6 +31,24 @@ from data_service_v2 import (
 )
 
 IST = ZoneInfo("Asia/Kolkata")
+
+# ================ POC ======================
+import json
+from pathlib import Path
+
+SEVERITY_CACHE_PATH = Path("cache/poc_cache.json")
+
+def load_severity_snapshot():
+    """Read HIGH/MEDIUM/LOW severity symbols from cache/poc_cache.json"""
+    if SEVERITY_CACHE_PATH.exists():
+        try:
+            with open(SEVERITY_CACHE_PATH, "r") as f:
+                return json.load(f)
+        except Exception:
+            return {"HIGH": {}, "MEDIUM": {}, "LOW": {}}
+    return {"HIGH": {}, "MEDIUM": {}, "LOW": {}}
+
+# ======================================
 
 # Page config
 st.set_page_config(
@@ -197,6 +216,8 @@ if 'batch_news' not in st.session_state:
     st.session_state['batch_news'] = None
 if 'batch_news_last_refresh' not in st.session_state:
     st.session_state['batch_news_last_refresh'] = None
+if "severity_snapshot" not in st.session_state:
+    st.session_state["severity_snapshot"] = load_severity_snapshot()
 
 
 # -----------------------
@@ -818,6 +839,25 @@ if mode == "Data":
 
         # -----------------------
         # Display columns side-by-side (4 columns)
+            
+        sev = st.session_state["severity_snapshot"]
+
+        def highlight_symbol(val):
+            if val in sev.get("HIGH", {}):
+                return "background-color: #008080; animation: blinkGreen 1s infinite;"
+            return ""
+
+        # inject blinkGreen CSS
+        st.markdown("""
+        <style>
+        @keyframes blinkGreen {
+        0% { background-color: ##008080; }
+        50% { background-color: ##008080; }
+        100% { background-color: ##008080; }
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
         col_left, col_mid, col_right, col_poc = st.columns([1.1, 1, 1, 1], gap="large")
 
         # Left - Most active Equities
@@ -832,8 +872,9 @@ if mode == "Data":
                 df_eq = pd.DataFrame({"Symbol": equities_symbols})
                 df_eq.index = range(1, len(df_eq) + 1)
                 df_eq.index.name = "Rank"
-
-                st.dataframe(df_eq, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
+                df_eq_styled = df_eq.style.map(lambda v: highlight_symbol(v), subset=["Symbol"])
+                st.dataframe(df_eq_styled, hide_index=False, height=260, width=300)
+                # st.dataframe(df_eq, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
                 st.caption("Top equity symbols by traded volume")
                 st.code(", ".join(equities_symbols), language="text")
 
@@ -856,8 +897,9 @@ if mode == "Data":
                 df_der = pd.DataFrame({"Symbol": derivatives_symbols})
                 df_der.index = range(1, len(df_der) + 1)
                 df_der.index.name = "Rank"
-
-                st.dataframe(df_der, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
+                df_der_styled = df_der.style.map(lambda v: highlight_symbol(v), subset=["Symbol"])
+                st.dataframe(df_der_styled, hide_index=False, height=260, width=300)
+                # st.dataframe(df_der, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
                 st.caption("Most active underlying derivatives (by turnover)")
                 st.code(", ".join(derivatives_symbols), language="text")
 
@@ -880,8 +922,10 @@ if mode == "Data":
                 df_der_not_eq = pd.DataFrame({"Symbol": deriv_not_in_eq_symbols})
                 df_der_not_eq.index = range(1, len(df_der_not_eq) + 1)
                 df_der_not_eq.index.name = "Rank"
+                df_der_not_eq_styled = df_der_not_eq.style.map(lambda v: highlight_symbol(v), subset=["Symbol"])
+                st.dataframe(df_der_not_eq_styled, hide_index=False, height=260, width=300)
 
-                st.dataframe(df_der_not_eq, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
+                # st.dataframe(df_der_not_eq, hide_index=False, height=260, width=300, column_config={"Symbol": st.column_config.TextColumn("Symbol")})
                 st.caption("Derivatives filtered against top equities (top 10 by volume).")
                 st.code(", ".join(deriv_not_in_eq_symbols), language="text")
 
@@ -984,9 +1028,11 @@ if mode == "Data":
                         # set 1-based Rank index to match other tables
                         df_show.index = range(1, len(df_show) + 1)
                         df_show.index.name = "Rank"
+                        df_show_styled = df_show.style.map(lambda v: highlight_symbol(v), subset=["Symbol"])
+                        st.dataframe(df_show_styled, hide_index=False, height=260, width=300)
 
                         # show table with same compact height and style
-                        st.dataframe(df_show, hide_index=False, height=260, width=300)
+                        # st.dataframe(df_show, hide_index=False, height=260, width=300)
                         st.code(", ".join(df_show[sym_col].astype(str).tolist()), language="text")
 
                         # timestamp fallback and download

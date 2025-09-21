@@ -13,7 +13,7 @@ import logging
 import polars as pl
 
 from NseUtility import NseUtils
-from scripts.poc_service import get_cached_poc, evaluate_alerts_for_symbol
+from scripts.poc_service import get_cached_poc, evaluate_alerts_for_symbol, compute_intraday_poc, get_cached_poc
 
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -420,12 +420,12 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 rows.append({"Symbol": sym, "Name": sym})
 
         # ----------------- POC enrichment (in-place, no extra fetch) -----------------
+    
     # NOTE: Uses cached POCs computed by scripts/poc_service (data/poc_cache.json).
     # It does NOT call any external data source here. It uses the CMP already computed above.
     LOOKBACK_SESSIONS = 4  # change if you want more/less POC columns
     DIFF_THRESHOLD = 0.5   # POC closeness threshold (<=)
     CMP_PROX_THRESHOLD = 0.5  # CMP proximity threshold for CMP-near-POC
-
     # Add POC columns to each row dict
     for row in rows:
         # default values

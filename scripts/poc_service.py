@@ -28,9 +28,10 @@ POC_DIR = Path("data/poc_by_symbol")
 POC_DIR.mkdir(parents=True, exist_ok=True)
 CACHE_PATH = Path("data/poc_cache.json")
 CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+SEVERITY_CACHE_PATH = Path("cache/poc_cache.json")
 
 # How many sessions (POC points) to compute by default
-DEFAULT_LOOKBACK_SESSIONS = 3
+DEFAULT_LOOKBACK_SESSIONS = 1
 
 # Try to import user's poc logic (poc.py at project root)
 try:
@@ -288,6 +289,71 @@ def evaluate_alerts_for_symbol(symbol: str,
     elif out["pocs"]:
         out["severity"] = "LOW"
     return out
+
+
+# ----------------- severity snapshot builder -----------------
+def build_poc_severity_snapshot(symbols: Optional[List[str]] = None) -> Dict[str, Dict[str, float]]:
+    """
+    Build a compact severity snapshot:
+    {
+      "HIGH": {"SYM1": poc_val, ...},
+      "MEDIUM": {...},
+      "LOW": {...}
+    }
+    This file is read by the Streamlit app to highlight symbols.
+    """
+    cache = load_poc_cache()
+    if symbols is None:
+        symbols = list(cache.keys())
+
+    snapshot: Dict[str, Dict[str, float]] = {"HIGH": {}, "MEDIUM": {}, "LOW": {}}
+
+    for sym in symbols:
+        entry = cache.get(sym)
+        if not entry:
+            continue
+        sessions = entry.get("sessions", [])
+        poc_val = sessions[0].get("poc") if sessions else None
+
+        sev_info = evaluate_alerts_for_symbol(sym)
+        severity = sev_info.get("severity", "NONE")
+        if severity in snapshot and poc_val is not None:
+            snapshot[severity][sym] = poc_val
+
+    # Overwrite data/poc_cache.json with the severity snapshot
+    try:
+        with open(SEVERITY_CACHE_PATH, "w") as fh:
+            json.dump(snapshot, fh, indent=2)
+    except Exception:
+        LOG.exception("Failed to write severity snapshot")
+
+    return snapshot
+
+
+# ----------------- Intraday POC -----------------
+def compute_intraday_poc(symbol: str) -> Optional[float]:
+    """
+    Compute current session's (so-far) POC for symbol.
+    Does NOT save to cache.
+    """
+    if not HAS_POC_MODULE or not callable(get_intraday_data) or not callable(compute_session_poc):
+        return None
+
+    try:
+        df_intraday = get_intraday_data(_ticker_for_yahoo(symbol))
+        if df_intraday is None or df_intraday.empty:
+            return None
+
+        # today's date
+        today = datetime.now().date()
+        df_today = df_intraday[df_intraday.index.date == today]
+        if df_today.empty:
+            return None
+
+        return float(compute_session_poc(df_today))
+    except Exception as e:
+        LOG.warning("Intraday POC failed for %s: %s", symbol, e)
+        return None
 
 
 # optional small test runner

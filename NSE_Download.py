@@ -109,7 +109,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # print(nse.get_corporate_action().head())  # To download corp actions in the last one month
 # print(nse.get_corporate_action('01-01-2025','31-01-2025').head())  # To download for specific period
 # print(nse.get_corporate_action('01-01-2025','31-01-2025', "Bonus"))  # To download Bonus data only
-# print(nse.get_corporate_action('01-01-2025','31-01-2025', "Dividend"))  # To download Dividend data only
+# print(nse.get_corporate_action('17-09-2025','31-10-2025', "Dividend"))  # To download Dividend data only
 # print(nse.get_corporate_action('01-01-2025','31-01-2025', "Split"))  # To download Split data only
 # print(nse.get_corporate_action('01-01-2025','31-03-2025', "Buy Back"))  # To download Buy Back data only
 #---------------------------- Corporate Announcements  ------------------#
@@ -152,7 +152,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # large_caps = set(market_caps_large)
 
 # # Fetch
-# div_df = nse.get_dividends("05-09-2025", "29-11-2025")
+# div_df = nse.get_dividends("17-09-2025", "29-11-2025")
 # agm_df = nse.get_agms("05-09-2025", "29-11-2025") 
 
 # dividend_syms = set()
