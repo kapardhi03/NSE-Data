@@ -12,7 +12,7 @@ fastapi
 uvicorn
 polars
 python-dateutil
-
+pyarrow
 # Performance optimizations
 streamlit-autorefresh
 
