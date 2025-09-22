@@ -1052,17 +1052,17 @@
     {
         "symbol": "ADANIPOWER",
         "eps": {
-            "quarterly_latest": 8.78,
+            "quarterly_latest": 1.76,
             "quarterly_quarter": "Jun 2025",
-            "annual_prev": 33.55,
+            "annual_prev": 6.71,
             "annual_year": "Mar 2025"
         },
         "growth": {
-            "estimate": 0.39462785326715083,
+            "estimate": 0.3942665400726308,
             "components": {
-                "cagr_3y": 0.3813000905566699,
+                "cagr_3y": 0.38057746416762983,
                 "cagr_5y": 0.8265926932960528,
-                "trend_lr": 0.9986793081896583,
+                "trend_lr": 0.9980492971463242,
                 "ttm_profit_growth": -0.22
             }
         },
