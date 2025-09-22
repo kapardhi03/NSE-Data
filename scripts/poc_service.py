@@ -346,7 +346,7 @@ def update_pocs_for_symbols(symbols: Optional[List[str]] = None,
     return {"updated": updated, "errors": errors}
 
 
-def evaluate_alerts_for_symbol(symbol: str):
+def get_alerts_for_symbol(symbol: str):
     """
     Evaluate alerts for a given symbol based on severity cache.
 
@@ -365,13 +365,48 @@ def evaluate_alerts_for_symbol(symbol: str):
     except Exception as e:
         return {"error": f"Could not load cache: {e}"}
     if cache.get("HIGH").get(symbol):
-        return "HIGH"
+        return {"severity": "HIGH"}
     elif cache.get("MEDIUM").get(symbol):
-        return "MEDIUM"
+        return {"severity": "MEDIUM"}
     elif cache.get("LOW").get(symbol):
-        return "LOW"
+        return {"severity": "LOW"}
     else:
-        return None
+        return {}
+
+from pathlib import Path
+import pandas as pd
+
+POC_CACHE_DIR = Path("data/poc_by_symbol")
+
+def evaluate_alerts_for_symbol(sym: str):
+    try:
+        file_path = POC_CACHE_DIR / f"{sym}.parquet"
+        df = pd.read_parquet(file_path)
+
+        # Sort by date to ensure order
+        df = df.sort_values("date")
+
+        if len(df) < 2:
+            return {"symbol": sym, "priority": "INSUFFICIENT DATA"}
+
+        # Take last two POCs
+        last_two = df.tail(2)["poc"].values
+        diff = abs(last_two[1] - last_two[0])
+
+        # Assign priority
+        if diff <= 0.5:
+            priority = "HIGH"
+        elif 0.6 <= diff < 1:
+            priority = "MEDIUM"
+        else:
+            priority = "LOW"
+
+        return {"symbol": sym, "last_pocs": last_two.tolist(), "diff": diff, "severity": priority}
+
+    except Exception as e:
+        return {"error": f"Could not process {sym}: {e}"}
+
+    
 
 def build_poc_severity_snapshot(symbols: Optional[List[str]] = None) -> Dict[str, Dict[str, float]]:
     """
@@ -397,6 +432,7 @@ def build_poc_severity_snapshot(symbols: Optional[List[str]] = None) -> Dict[str
         poc_val = sessions[0].get("poc") if sessions else None
 
         sev_info = evaluate_alerts_for_symbol(sym)
+        print(sev_info)
         severity = sev_info.get("severity", "NONE")
         if severity in snapshot and poc_val is not None:
             snapshot[severity][sym] = poc_val
