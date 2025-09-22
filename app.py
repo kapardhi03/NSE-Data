@@ -36,7 +36,7 @@ IST = ZoneInfo("Asia/Kolkata")
 import json
 from pathlib import Path
 
-SEVERITY_CACHE_PATH = Path("cache/poc_cache.json")
+SEVERITY_CACHE_PATH = Path("cache/poc_severity_cache.json")
 
 def load_severity_snapshot():
     """Read HIGH/MEDIUM/LOW severity symbols from cache/poc_cache.json"""
@@ -414,7 +414,7 @@ if mode == "Data":
         #     "Sector", "Status"
         # ]
         display_cols = [
-            "Symbol", "MarketCap", "CMP", "CMP_to_nearest_POC", "POC_1", "POC_2", "POC_3",
+            "Symbol", "MarketCap", "CMP","POC_1", "POC_2", "POC_3",
             "POC_Diffs", "POC_Alert_Severity",
             "eps","EPS_TTM", "Growth", "Graham's Value",
             "PE", "PE Slab", "52WH", "52WL", "VWAP", "TradeVolume", "Change%", "CValuation%",
@@ -840,20 +840,26 @@ if mode == "Data":
         # -----------------------
         # Display columns side-by-side (4 columns)
             
-        sev = st.session_state["severity_snapshot"]
+        sev = st.session_state.get("severity_snapshot", {"HIGH": {}, "MEDIUM": {}, "LOW": {}})
+        _high_set = {str(k).upper().strip() for k in sev.get("HIGH", {}).keys()}
 
         def highlight_symbol(val):
-            if val in sev.get("HIGH", {}):
+            try:
+                sval = str(val).upper().strip()
+            except Exception:
+                return ""
+            if sval in _high_set:
                 return "background-color: #008080; animation: blinkGreen 1s infinite;"
             return ""
+
 
         # inject blinkGreen CSS
         st.markdown("""
         <style>
         @keyframes blinkGreen {
-        0% { background-color: ##008080; }
-        50% { background-color: ##008080; }
-        100% { background-color: ##008080; }
+        0% { background-color: #008080; }
+        50% { background-color: #008080; }
+        100% { background-color: #008080; }
         }
         </style>
         """, unsafe_allow_html=True)
@@ -936,10 +942,9 @@ if mode == "Data":
                 csv_bytes = df_der_not_eq.to_csv(index=False).encode("utf-8")
                 st.download_button("📄 Download Filtered Derivatives CSV", csv_bytes, file_name=f"derivatives_not_in_equities_{top_n_deriv_not_in_eq}_{timestamp}.csv", mime="text/csv")
 
-        st.caption("🔄 **Data Source**: NSE Most Active Underlying / Most Active Equity Stocks by Volume")
-        st.markdown("---")
-
-        # ---------- Fourth column: D(-)M ^ POC (THIS IS IN-COLUMN) ----------
+            # small spacer
+            st.markdown(" ")
+        
         with col_poc:
             st.subheader("📌 D(-)M ^ POC")
             if st.session_state.get("last_deriv_not_in_eq_refresh"):
@@ -958,10 +963,6 @@ if mode == "Data":
                 return None
 
             poc_df = _find_poc_df()
-
-            # quick metric for how many deriv-not-in-eq exist
-            # total_deriv_not_in_eq = len(deriv_not_in_eq_symbols) if deriv_not_in_eq_symbols else 0
-            # st.metric("Deriv (not in eq)", total_deriv_not_in_eq)
 
             if poc_df is None:
                 st.info("POC alerts dataframe not found in `st.session_state` or global scope — cannot show filtered POC table.")
@@ -1021,18 +1022,16 @@ if mode == "Data":
                             c for c in poc_work.columns
                             if c not in (sym_col, sev_col, "_symbol_upper_for_match", "_is_high")
                         ]
-                        display_cols = ["Symbol", "CMP"]
+                        display_cols = ["Symbol"]
 
                         df_show = filtered[display_cols].reset_index(drop=True)
 
                         # set 1-based Rank index to match other tables
                         df_show.index = range(1, len(df_show) + 1)
                         df_show.index.name = "Rank"
-                        df_show_styled = df_show.style.map(lambda v: highlight_symbol(v), subset=["Symbol"])
-                        st.dataframe(df_show_styled, hide_index=False, height=260, width=300)
 
                         # show table with same compact height and style
-                        # st.dataframe(df_show, hide_index=False, height=260, width=300)
+                        st.dataframe(df_show, hide_index=False, height=260, width=300)
                         st.code(", ".join(df_show[sym_col].astype(str).tolist()), language="text")
 
                         # timestamp fallback and download
@@ -1047,9 +1046,6 @@ if mode == "Data":
                             file_name=f"deriv_not_in_equities_high_poc_{len(df_show)}_{timestamp}.csv",
                             mime="text/csv",
                         )
-
-            # small spacer
-            st.markdown(" ")
 
 
     # ============== TAB 6: News ====================

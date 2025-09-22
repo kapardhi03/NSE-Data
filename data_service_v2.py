@@ -419,11 +419,11 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 print(f"[ERROR] worker for {sym} raised: {e}")
                 rows.append({"Symbol": sym, "Name": sym})
 
-        # ----------------- POC enrichment (in-place, no extra fetch) -----------------
+    # ----------------- POC enrichment (in-place, no extra fetch) -----------------
     
     # NOTE: Uses cached POCs computed by scripts/poc_service (data/poc_cache.json).
     # It does NOT call any external data source here. It uses the CMP already computed above.
-    LOOKBACK_SESSIONS = 4  # change if you want more/less POC columns
+    LOOKBACK_SESSIONS = 3  # change if you want more/less POC columns
     DIFF_THRESHOLD = 0.5   # POC closeness threshold (<=)
     CMP_PROX_THRESHOLD = 0.5  # CMP proximity threshold for CMP-near-POC
     # Add POC columns to each row dict
@@ -512,11 +512,10 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             cmp_val = None
 
         try:
-            alerts = evaluate_alerts_for_symbol(sym, cmp=cmp_val, diff_threshold=DIFF_THRESHOLD, cmp_proximity_threshold=CMP_PROX_THRESHOLD)
-            sev = alerts.get("severity")
+            sev = evaluate_alerts_for_symbol(sym)
             row["POC_Alert_Severity"] = sev if sev is not None else "NONE"
             # cmp distance may be None
-            row["CMP_to_nearest_POC"] = alerts.get("cmp_min_dist")
+            # row["CMP_to_nearest_POC"] = 
         except Exception:
             # fail safe: leave defaults
             pass
