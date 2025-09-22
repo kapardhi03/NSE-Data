@@ -365,13 +365,13 @@ def get_alerts_for_symbol(symbol: str):
     except Exception as e:
         return {"error": f"Could not load cache: {e}"}
     if cache.get("HIGH").get(symbol):
-        return {"severity": "HIGH"}
+        return  "HIGH"
     elif cache.get("MEDIUM").get(symbol):
-        return {"severity": "MEDIUM"}
+        return  "MEDIUM"
     elif cache.get("LOW").get(symbol):
-        return {"severity": "LOW"}
+        return  "LOW"
     else:
-        return {}
+        return None
 
 from pathlib import Path
 import pandas as pd
