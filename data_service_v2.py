@@ -13,7 +13,7 @@ import logging
 import polars as pl
 
 from NseUtility import NseUtils
-from scripts.poc_service import get_cached_poc, evaluate_alerts_for_symbol, compute_intraday_poc, get_cached_poc
+from scripts.poc_service import get_cached_poc, get_alerts_for_symbol, compute_intraday_poc, get_cached_poc
 
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -512,7 +512,7 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             cmp_val = None
 
         try:
-            sev = evaluate_alerts_for_symbol(sym)
+            sev = get_alerts_for_symbol(sym)
             row["POC_Alert_Severity"] = sev if sev is not None else "NONE"
             # cmp distance may be None
             # row["CMP_to_nearest_POC"] = 
