@@ -24,11 +24,10 @@ LOG = logging.getLogger("poc_service")
 LOG.addHandler(logging.NullHandler())
 
 # output locations (non-destructive)
-POC_DIR = Path("data/poc_by_symbol")
-POC_DIR.mkdir(parents=True, exist_ok=True)
-CACHE_PATH = Path("data/poc_cache.json")
-CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-SEVERITY_CACHE_PATH = Path("cache/poc_cache.json")
+POC_CACHE_DIR = Path("data/poc_by_symbol")
+POC_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+SEVERITY_CACHE_PATH = Path("cache/poc_severity_cache.json")
 
 # How many sessions (POC points) to compute by default
 DEFAULT_LOOKBACK_SESSIONS = 1
@@ -49,27 +48,149 @@ except Exception:
     LOG.info("poc.py not importable or missing functions; POC updater will skip computation.")
 
 # ----------------- cache helpers -----------------
-def _now_iso() -> str:
-    return datetime.now(tz=timezone.utc).isoformat()
-
+def _iso_date(val) -> str:
+    """Return ISO date string for a date-like value."""
+    if pd.isna(val):
+        return ""
+    if isinstance(val, str):
+        try:
+            # try parse common string formats
+            return pd.to_datetime(val).isoformat()
+        except Exception:
+            return val
+    if isinstance(val, (pd.Timestamp, datetime)):
+        return pd.to_datetime(val).isoformat()
+    # numeric epoch?
+    try:
+        return pd.to_datetime(val, unit="s").isoformat()
+    except Exception:
+        return str(val)
 
 def load_poc_cache() -> Dict[str, Any]:
-    if not CACHE_PATH.exists():
-        return {}
-    try:
-        with open(CACHE_PATH, "r") as fh:
-            return json.load(fh)
-    except Exception:
-        LOG.exception("Failed to read POC cache; returning empty")
+    """
+    Loads POC data from parquet files in CACHE_DIR and returns a dict:
+      { "SYMBOL": { "updated_at": "<iso>", "sessions": [ {"date": "<iso>", "poc": <num>, "note": "<str>"}, ... ] }, ... }
+
+    If no parquet files or on error, returns {}.
+    """
+    if not POC_CACHE_DIR.exists() or not POC_CACHE_DIR.is_dir():
+        LOG.debug("POC cache dir %s does not exist; returning empty", POC_CACHE_DIR)
         return {}
 
+    # find parquet files
+    files = list(POC_CACHE_DIR.glob("*.parquet"))
+    if not files:
+        LOG.debug("No parquet files found in %s; returning empty", POC_CACHE_DIR)
+        return {}
 
-def save_poc_cache(cache: Dict[str, Any]) -> None:
     try:
-        with open(CACHE_PATH, "w") as fh:
-            json.dump(cache, fh, indent=2, default=str)
+        # read all parquet files and concat
+        dfs = []
+        for f in files:
+            try:
+                df = pd.read_parquet(f)  # engine auto-detect; requires pyarrow or fastparquet
+                if not df.empty:
+                    dfs.append(df)
+            except Exception:
+                LOG.exception("Failed to read parquet file %s; skipping", f)
+        if not dfs:
+            return {}
+        df = pd.concat(dfs, ignore_index=True)
     except Exception:
-        LOG.exception("Failed to write POC cache")
+        LOG.exception("Failed to read/concat parquet files; returning empty")
+        return {}
+
+    # normalize column names to lower-case for flexible matching
+    df.columns = [c.lower() for c in df.columns]
+
+    # candidate names
+    # symbol col must exist
+    if "symbol" not in df.columns:
+        LOG.error("No 'symbol' column found in POC parquet files; columns: %s", list(df.columns))
+        return {}
+
+    # find date, poc, note columns (be tolerant of slight variations)
+    date_col = None
+    for cand in ("date", "dt", "session_date", "timestamp"):
+        if cand in df.columns:
+            date_col = cand
+            break
+
+    poc_col = None
+    for cand in ("poc", "point_of_control", "value", "poc_value"):
+        if cand in df.columns:
+            poc_col = cand
+            break
+
+    note_col = None
+    for cand in ("note", "notes", "comment"):
+        if cand in df.columns:
+            note_col = cand
+            break
+
+    # if no poc column, try to infer numeric column (best-effort)
+    if poc_col is None:
+        numeric_cols = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
+        # remove common non-poc numeric columns if any
+        if numeric_cols:
+            poc_col = numeric_cols[0]
+            LOG.debug("No explicit poc column found; using numeric column '%s' as poc", poc_col)
+        else:
+            LOG.error("No poc/numeric column found in data; returning empty")
+            return {}
+
+    # prepare rows: ensure proper types
+    # If date_col missing, produce sessions without date or use file's mtime (last resort)
+    if date_col is None:
+        LOG.warning("No date-like column found; sessions will have empty 'date' fields")
+
+    # select and sanitize columns
+    selected = df[["symbol"] + ([date_col] if date_col else []) + [poc_col] + ([note_col] if note_col else [])].copy()
+
+    # normalize date column to pandas datetime if present
+    if date_col:
+        selected[date_col] = pd.to_datetime(selected[date_col], errors="coerce")
+
+    # group by symbol and build dict
+    result: Dict[str, Any] = {}
+    # convert symbol to upper for consistency
+    selected["symbol"] = selected["symbol"].astype(str).str.upper()
+
+    for symbol, group in selected.groupby("symbol"):
+        sessions: List[Dict[str, Any]] = []
+        # sort by date if available else keep insertion order
+        if date_col:
+            group = group.sort_values(by=date_col, ascending=False)
+        else:
+            group = group.reset_index(drop=True)
+
+        for _, row in group.iterrows():
+            sess_date_raw = row[date_col] if date_col else None
+            session = {
+                "date": _iso_date(sess_date_raw) if date_col else "",
+                "poc": (None if pd.isna(row[poc_col]) else float(row[poc_col])),
+                "note": (str(row[note_col]) if note_col and not pd.isna(row[note_col]) else "")
+            }
+            sessions.append(session)
+
+        # updated_at = ISO of the most recent session's date if available, else empty string
+        updated_at = sessions[0]["date"] if sessions and sessions[0].get("date") else ""
+        result[symbol] = {
+            "updated_at": updated_at,
+            "sessions": sessions
+        }
+
+    return result
+
+
+def get_cached_poc(symbol: str) -> Optional[Dict[str, Any]]:
+    """
+    Return the cache entry (dict) for symbol or None.
+    Symbol matching is case-insensitive (converted to upper).
+    """
+    cache = load_poc_cache()
+    return cache.get(symbol.upper())
+
 
 
 # ----------------- core compute -----------------
@@ -139,7 +260,7 @@ def _write_poc_parquet(sym: str, sessions: List[Dict[str, Any]]) -> None:
     Persist sessions to data/poc_by_symbol/<sym>.parquet as rows:
     symbol, date, poc, note, computed_at
     """
-    path = POC_DIR / f"{sym}.parquet"
+    path = POC_CACHE_DIR / f"{sym}.parquet"
     rows = []
     for s in sessions:
         rows.append({
@@ -147,7 +268,7 @@ def _write_poc_parquet(sym: str, sessions: List[Dict[str, Any]]) -> None:
             "date": s.get("date"),
             "poc": s.get("poc"),
             "note": s.get("note"),
-            "computed_at": _now_iso()
+            "computed_at": _iso_date()
         })
     try:
         df = pd.DataFrame(rows)
@@ -206,128 +327,44 @@ def update_pocs_for_symbols(symbols: Optional[List[str]] = None,
             _write_poc_parquet(sym, sessions)
 
             # update quick cache
-            cache[sym] = {"updated_at": _now_iso(), "sessions": sessions}
+            cache[sym] = {"updated_at": _iso_date(), "sessions": sessions}
             updated.append(sym)
         except Exception as e:
             LOG.exception("Error computing POC for %s: %s", s, e)
             errors.append(sym)
 
-    save_poc_cache(cache)
+    # save_poc_cache(cache)
     LOG.info("POC update finished; updated=%d errors=%d", len(updated), len(errors))
     return {"updated": updated, "errors": errors}
 
 
-def get_cached_poc(symbol: str) -> Optional[Dict[str, Any]]:
+def evaluate_alerts_for_symbol(symbol: str):
     """
-    Return the cache entry (dict) for symbol or None.
-    Cache format: { "symbol": { "updated_at": "...", "sessions": [ {date,poc,note}, ... ] } }
+    Evaluate alerts for a given symbol based on severity cache.
+
+    Args:
+        symbol (str): Stock symbol to check.
+        cmp (Optional[float]): Current market price. If given, thresholds are checked.
+        diff_threshold (float): Percentage threshold for deviation check.
+        cmp_proximity_threshold (float): Percentage threshold for closeness check.
+
+    Returns:
+        Dict[str, Any]: Alert information if symbol found, else empty dict.
     """
-    cache = load_poc_cache()
-    return cache.get(symbol)
-
-
-def evaluate_alerts_for_symbol(symbol: str,
-                               cmp: Optional[float] = None,
-                               diff_threshold: float = 0.5,
-                               cmp_proximity_threshold: float = 0.5) -> Dict[str, Any]:
-    """
-    Evaluate the two alert conditions for a symbol:
-      - poc_closeness: any consecutive POC pair diff <= diff_threshold
-      - cmp_near_poc: if cmp provided and abs(cmp - any_poc) <= cmp_proximity_threshold
-
-    Returns a dict with fields:
-      {
-        "symbol": str,
-        "pocs": [float,...],
-        "poc_diffs": [float,...],
-        "poc_closeness": bool,
-        "cmp": float|None,
-        "cmp_min_dist": float|None,
-        "cmp_near_poc": bool,
-        "severity": "HIGH"|"MEDIUM"|"LOW"|"NONE"
-      }
-    """
-    entry = get_cached_poc(symbol)
-    out: Dict[str, Any] = {
-        "symbol": symbol,
-        "pocs": [],
-        "poc_diffs": [],
-        "poc_closeness": False,
-        "cmp": None,
-        "cmp_min_dist": None,
-        "cmp_near_poc": False,
-        "severity": "NONE"
-    }
-    if not entry:
-        return out
-
-    sessions = entry.get("sessions", [])[:10]
-    pocs = [float(s["poc"]) for s in sessions if "poc" in s]
-    out["pocs"] = pocs
-
-    diffs = []
-    for i in range(1, len(pocs)):
-        diffs.append(abs(pocs[i - 1] - pocs[i]))
-    out["poc_diffs"] = diffs
-    print("-*-"*25)
-    print(f"Diffs: {diffs}")
-    print("-*-"*25)
-    if diffs[1] <= diff_threshold:
-        out["poc_closeness"] = True
-
-    if cmp is not None and pocs:
-        min_dist = min(abs(float(cmp) - p) for p in pocs)
-        out["cmp_min_dist"] = float(min_dist)
-        if min_dist <= cmp_proximity_threshold:
-            out["cmp_near_poc"] = True
-
-    # Severity rules
-    if out["poc_closeness"]:
-        out["severity"] = "HIGH"
-    elif out["cmp_near_poc"]:
-        out["severity"] = "MEDIUM"
-    elif out["pocs"]:
-        out["severity"] = "LOW"
-    return out
-
-
-# ----------------- severity snapshot builder -----------------
-def build_poc_severity_snapshot(symbols: Optional[List[str]] = None) -> Dict[str, Dict[str, float]]:
-    """
-    Build a compact severity snapshot:
-    {
-      "HIGH": {"SYM1": poc_val, ...},
-      "MEDIUM": {...},
-      "LOW": {...}
-    }
-    This file is read by the Streamlit app to highlight symbols.
-    """
-    cache = load_poc_cache()
-    if symbols is None:
-        symbols = list(cache.keys())
-
-    snapshot: Dict[str, Dict[str, float]] = {"HIGH": {}, "MEDIUM": {}, "LOW": {}}
-
-    for sym in symbols:
-        entry = cache.get(sym)
-        if not entry:
-            continue
-        sessions = entry.get("sessions", [])
-        poc_val = sessions[0].get("poc") if sessions else None
-
-        sev_info = evaluate_alerts_for_symbol(sym)
-        severity = sev_info.get("severity", "NONE")
-        if severity in snapshot and poc_val is not None:
-            snapshot[severity][sym] = poc_val
-
-    # Overwrite data/poc_cache.json with the severity snapshot
     try:
-        with open(SEVERITY_CACHE_PATH, "w") as fh:
-            json.dump(snapshot, fh, indent=2)
-    except Exception:
-        LOG.exception("Failed to write severity snapshot")
+        with open(SEVERITY_CACHE_PATH, 'r') as sp:
+            cache = json.load(sp)
+    except Exception as e:
+        return {"error": f"Could not load cache: {e}"}
+    if cache.get("HIGH").get(symbol):
+        return "HIGH"
+    elif cache.get("MEDIUM").get(symbol):
+        return "MEDIUM"
+    elif cache.get("LOW").get(symbol):
+        return "LOW"
+    else:
+        return None
 
-    return snapshot
 
 
 # ----------------- Intraday POC -----------------
