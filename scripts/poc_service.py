@@ -30,7 +30,7 @@ POC_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 SEVERITY_CACHE_PATH = Path("cache/poc_severity_cache.json")
 
 # How many sessions (POC points) to compute by default
-DEFAULT_LOOKBACK_SESSIONS = 1
+DEFAULT_LOOKBACK_SESSIONS = 3
 
 # Try to import user's poc logic (poc.py at project root)
 try:
@@ -48,8 +48,17 @@ except Exception:
     LOG.info("poc.py not importable or missing functions; POC updater will skip computation.")
 
 # ----------------- cache helpers -----------------
-def _iso_date(val) -> str:
-    """Return ISO date string for a date-like value."""
+def _iso_date(val=None) -> str:
+    """
+    Return ISO date string for a date-like value.
+    If `val` is None, return current UTC datetime ISO string.
+    """
+    if val is None:
+        # use UTC now for computed_at/updated_at when no value passed
+        try:
+            return datetime.now(timezone.utc).isoformat()
+        except Exception:
+            return datetime.utcnow().isoformat()
     if pd.isna(val):
         return ""
     if isinstance(val, str):
@@ -192,7 +201,6 @@ def get_cached_poc(symbol: str) -> Optional[Dict[str, Any]]:
     return cache.get(symbol.upper())
 
 
-
 # ----------------- core compute -----------------
 def _ticker_for_yahoo(sym: str) -> str:
     # If symbol already contains a dot (e.g. ^ indexes or exchange suffix), use as-is;
@@ -219,7 +227,7 @@ def _compute_pocs_for_symbol(sym: str, lookback_sessions: int = DEFAULT_LOOKBACK
 
     try:
         # fetch intraday (user code controls interval/period)
-        df_intraday = get_intraday_data(ticker)
+        df_intraday = get_intraday_data(ticker, period="3d")
     except Exception as e:
         LOG.exception("Failed to fetch intraday for %s (%s): %s", sym, ticker, e)
         return []
@@ -278,7 +286,6 @@ def _write_poc_parquet(sym: str, sessions: List[Dict[str, Any]]) -> None:
     except Exception:
         LOG.exception("Failed writing POC parquet for %s", sym)
 
-
 # ----------------- public API -----------------
 def update_pocs_for_symbols(symbols: Optional[List[str]] = None,
                             lookback_sessions: int = DEFAULT_LOOKBACK_SESSIONS,
@@ -329,6 +336,7 @@ def update_pocs_for_symbols(symbols: Optional[List[str]] = None,
             # update quick cache
             cache[sym] = {"updated_at": _iso_date(), "sessions": sessions}
             updated.append(sym)
+            LOG.info("POC update finished for %s", s)
         except Exception as e:
             LOG.exception("Error computing POC for %s: %s", s, e)
             errors.append(sym)
@@ -365,6 +373,42 @@ def evaluate_alerts_for_symbol(symbol: str):
     else:
         return None
 
+def build_poc_severity_snapshot(symbols: Optional[List[str]] = None) -> Dict[str, Dict[str, float]]:
+    """
+    Build a compact severity snapshot:
+    {
+      "HIGH": {"SYM1": poc_val, ...},
+      "MEDIUM": {...},
+      "LOW": {...}
+    }
+    This file is read by the Streamlit app to highlight symbols.
+    """
+    cache = load_poc_cache()
+    if symbols is None:
+        symbols = list(cache.keys())
+
+    snapshot: Dict[str, Dict[str, float]] = {"HIGH": {}, "MEDIUM": {}, "LOW": {}}
+
+    for sym in symbols:
+        entry = cache.get(sym)
+        if not entry:
+            continue
+        sessions = entry.get("sessions", [])
+        poc_val = sessions[0].get("poc") if sessions else None
+
+        sev_info = evaluate_alerts_for_symbol(sym)
+        severity = sev_info.get("severity", "NONE")
+        if severity in snapshot and poc_val is not None:
+            snapshot[severity][sym] = poc_val
+
+    # Overwrite data/poc_cache.json with the severity snapshot
+    try:
+        with open(SEVERITY_CACHE_PATH, "w") as fh:
+            json.dump(snapshot, fh, indent=2)
+    except Exception:
+        LOG.exception("Failed to write severity snapshot")
+
+    return snapshot
 
 
 # ----------------- Intraday POC -----------------
@@ -377,7 +421,7 @@ def compute_intraday_poc(symbol: str) -> Optional[float]:
         return None
 
     try:
-        df_intraday = get_intraday_data(_ticker_for_yahoo(symbol))
+        df_intraday = get_intraday_data(_ticker_for_yahoo(symbol), period="1d")
         if df_intraday is None or df_intraday.empty:
             return None
 
