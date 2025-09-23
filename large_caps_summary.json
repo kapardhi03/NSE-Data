@@ -1292,17 +1292,17 @@
     {
         "symbol": "PIDILITIND",
         "eps": {
-            "quarterly_latest": 13.22,
+            "quarterly_latest": 6.61,
             "quarterly_quarter": "Jun 2025",
-            "annual_prev": 40.82,
+            "annual_prev": 20.41,
             "annual_year": "Mar 2025"
         },
         "growth": {
-            "estimate": 0.1724123310109572,
+            "estimate": 0.17238142725967706,
             "components": {
                 "cagr_3y": 0.19768383514075305,
-                "cagr_5y": 0.13190137813526892,
-                "trend_lr": 0.12478484401212397,
+                "cagr_5y": 0.13179836563100178,
+                "trend_lr": 0.12471055740488102,
                 "ttm_profit_growth": 0.17
             }
         },
