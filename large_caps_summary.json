@@ -725,31 +725,6 @@
         }
     },
     {
-        "symbol": "TATAMOTORS",
-        "eps": {
-            "quarterly_latest": 10.66,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 75.6,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.13862017386033976,
-            "components": {
-                "cagr_3y": 0.3441494487567456,
-                "cagr_5y": 0.13515149827322315,
-                "trend_lr": 0.018214121387099214,
-                "ttm_profit_growth": -0.37
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.07,
-            "5y": 0.37,
-            "3y": 0.65,
-            "ttm": -0.37,
-            "GrowthRate": 0.22
-        }
-    },
-    {
         "symbol": "ADANIENT",
         "eps": {
             "quarterly_latest": 6.36,
@@ -972,31 +947,6 @@
             "3y": 0.27,
             "ttm": -0.12,
             "GrowthRate": 0.13
-        }
-    },
-    {
-        "symbol": "TATASTEEL",
-        "eps": {
-            "quarterly_latest": 1.66,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 2.74,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.17576067652074306,
-            "components": {
-                "cagr_3y": -0.24073727980950255,
-                "cagr_5y": -0.21290227858168576,
-                "trend_lr": 0.021241257137115,
-                "ttm_profit_growth": 1.8
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.11,
-            "5y": 0.77,
-            "3y": -0.55,
-            "ttm": 1.8,
-            "GrowthRate": 0.44
         }
     },
     {
@@ -1715,26 +1665,6 @@
         }
     },
     {
-        "symbol": "ENRIN",
-        "eps": {
-            "quarterly_latest": null,
-            "quarterly_quarter": null,
-            "annual_prev": null,
-            "annual_year": null
-        },
-        "growth": {
-            "estimate": null,
-            "components": null
-        },
-        "compounded_profit_growth": {
-            "10y": null,
-            "5y": null,
-            "3y": null,
-            "ttm": null,
-            "GrowthRate": null
-        }
-    },
-    {
         "symbol": "CHOLAFIN",
         "eps": {
             "quarterly_latest": 13.53,
@@ -1960,31 +1890,6 @@
         }
     },
     {
-        "symbol": "SHREECEM",
-        "eps": {
-            "quarterly_latest": 178.12,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 311.18,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": -0.18433429631300355,
-            "components": {
-                "cagr_3y": -0.21622705691073796,
-                "cagr_5y": -0.06073589285878189,
-                "trend_lr": 0.08609861510526051,
-                "ttm_profit_growth": -0.29
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.03,
-            "5y": -0.06,
-            "3y": -0.22,
-            "ttm": -0.29,
-            "GrowthRate": -0.015
-        }
-    },
-    {
         "symbol": "SIEMENS",
         "eps": {
             "quarterly_latest": 11.88,
@@ -2207,26 +2112,6 @@
             "3y": 0.35,
             "ttm": 0.16,
             "GrowthRate": 0.165
-        }
-    },
-    {
-        "symbol": "SWIGGY",
-        "eps": {
-            "quarterly_latest": -4.8,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": -13.63,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": null,
-            "components": null
-        },
-        "compounded_profit_growth": {
-            "10y": null,
-            "5y": 0.04,
-            "3y": 0.04,
-            "ttm": -0.57,
-            "GrowthRate": 0.04
         }
     },
     {
@@ -2700,31 +2585,6 @@
         }
     },
     {
-        "symbol": "GMRAIRPORT",
-        "eps": {
-            "quarterly_latest": -0.2,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": -0.37,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": -0.34,
-            "components": {
-                "cagr_3y": null,
-                "cagr_5y": null,
-                "trend_lr": null,
-                "ttm_profit_growth": -0.34
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.06,
-            "5y": 0.1,
-            "3y": 0.0,
-            "ttm": -0.34,
-            "GrowthRate": 0.08
-        }
-    },
-    {
         "symbol": "HAVELLS",
         "eps": {
             "quarterly_latest": 5.55,
@@ -2937,31 +2797,6 @@
             "3y": 0.4,
             "ttm": 0.26,
             "GrowthRate": 0.47
-        }
-    },
-    {
-        "symbol": "LUPIN",
-        "eps": {
-            "quarterly_latest": 26.69,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 71.88,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.5211364876574907,
-            "components": {
-                "cagr_3y": 0.3892180523101443,
-                "cagr_5y": 0.6684248716747285,
-                "trend_lr": -0.03768093456855537,
-                "ttm_profit_growth": 0.63
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.03,
-            "5y": 0.55,
-            "3y": 0.6,
-            "ttm": 0.63,
-            "GrowthRate": 0.29
         }
     },
     {
@@ -3662,31 +3497,6 @@
             "3y": 0.06,
             "ttm": -0.16,
             "GrowthRate": 0.08
-        }
-    },
-    {
-        "symbol": "ALKEM",
-        "eps": {
-            "quarterly_latest": 55.56,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 181.11,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.10177172472520961,
-            "components": {
-                "cagr_3y": 0.09582980109476336,
-                "cagr_5y": 0.13952274725942648,
-                "trend_lr": 0.05099519936364816,
-                "ttm_profit_growth": 0.06
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.2,
-            "5y": 0.14,
-            "3y": 0.09,
-            "ttm": 0.06,
-            "GrowthRate": 0.17
         }
     },
     {
@@ -4657,31 +4467,6 @@
             "3y": 1.22,
             "ttm": -0.54,
             "GrowthRate": 0.2
-        }
-    },
-    {
-        "symbol": "AIIL",
-        "eps": {
-            "quarterly_latest": 55.52,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 249.72,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": -0.21,
-            "components": {
-                "cagr_3y": null,
-                "cagr_5y": null,
-                "trend_lr": -0.00730739034655592,
-                "ttm_profit_growth": -0.21
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": null,
-            "5y": null,
-            "3y": null,
-            "ttm": -0.21,
-            "GrowthRate": -0.21
         }
     },
     {

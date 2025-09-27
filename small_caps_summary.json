@@ -225,31 +225,6 @@
         }
     },
     {
-        "symbol": "TATACOMM",
-        "eps": {
-            "quarterly_latest": 6.67,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 64.43,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.08794303651410215,
-            "components": {
-                "cagr_3y": 0.074128165379852,
-                "cagr_5y": 0.08292984608058718,
-                "trend_lr": 1.0146410117684437,
-                "ttm_profit_growth": 0.13
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": 0.67,
-            "5y": 0.33,
-            "3y": -0.03,
-            "ttm": 0.13,
-            "GrowthRate": 0.5
-        }
-    },
-    {
         "symbol": "VOLTAS",
         "eps": {
             "quarterly_latest": 4.24,
