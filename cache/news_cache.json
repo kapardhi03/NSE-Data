@@ -1063,15 +1063,29 @@
     "last_fetched": "2025-09-15T09:15:47.956866Z"
   },
   "symbol::HDFCBANK::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
-    "news": [],
-    "summary": null,
+    "news": [
+      {
+        "title": "Stock Market highlights 8 October 2025: Markets end lower as IT outshines amid pre-earnings caution; Gold hits historic high",
+        "link": "https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-updates-8-october-2025/article70135910.ece",
+        "summary": "Sensex, Nifty, Share Price highlights: Benchmark indices closed in the red on Wednesday after a volatile trading session, with investor caution dominating ahead of the second-quarter earnings season and heightened global uncertainties stemming from the ongoin\u2026",
+        "date": "2025-10-08",
+        "time": "06:45 IST",
+        "source": "BusinessLine",
+        "image": "https://bl-i.thgim.com/public/incoming/wj74tv/article70135750.ece/alternates/LANDSCAPE_1200/CCI_UDHindu_KSL_UPQ3OM8KQ_R1523097076_1_e9b378b1-faba-4d35-98a1-b08676bf52d3.jpg"
+      }
+    ],
+    "summary": "Benchmark indices, including those affecting HDFCBANK, closed lower amid investor caution before the earnings season and global uncertainties.",
     "sentiment": {
-      "polarity": "neutral",
-      "confidence": 0.0,
-      "reason": "no news"
+      "polarity": "negative",
+      "confidence": 0.85,
+      "reason": "The market's decline and investor caution indicate a negative outlook for stocks, including HDFCBANK."
     },
-    "evidence": [],
-    "last_fetched": "2025-09-23T04:00:02.791867Z"
+    "evidence": [
+      "Benchmark indices closed in the red.",
+      "Investor caution is prevalent ahead of earnings season.",
+      "Global uncertainties are affecting market sentiment."
+    ],
+    "last_fetched": "2025-10-14T05:11:35.397584Z"
   },
   "symbol::RELIANCE::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "news": [
