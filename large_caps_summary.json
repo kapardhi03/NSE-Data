@@ -52,8 +52,8 @@
     {
         "symbol": "TCS",
         "eps": {
-            "quarterly_latest": 35.27,
-            "quarterly_quarter": "Jun 2025",
+            "quarterly_latest": 33.37,
+            "quarterly_quarter": "Sep 2025",
             "annual_prev": 134.2,
             "annual_year": "Mar 2025"
         },
@@ -162,7 +162,7 @@
             "components": {
                 "cagr_3y": 1.2713388061341875,
                 "cagr_5y": null,
-                "trend_lr": 1.1194275991244669,
+                "trend_lr": 1.1194275991244673,
                 "ttm_profit_growth": 0.16
             }
         },
@@ -287,7 +287,7 @@
             "components": {
                 "cagr_3y": 0.5313493270570415,
                 "cagr_5y": 0.19671987471662056,
-                "trend_lr": 0.09503722034200912,
+                "trend_lr": 0.09486621546945195,
                 "ttm_profit_growth": -0.01
             }
         },
@@ -512,7 +512,7 @@
             "components": {
                 "cagr_3y": 0.2474017517051541,
                 "cagr_5y": 0.21289696059322671,
-                "trend_lr": 0.17898114009961685,
+                "trend_lr": 0.17898114009961663,
                 "ttm_profit_growth": 0.14
             }
         },
@@ -537,7 +537,7 @@
             "components": {
                 "cagr_3y": 0.25349604760691413,
                 "cagr_5y": 0.6900260130035418,
-                "trend_lr": 0.1269203982096152,
+                "trend_lr": 0.12692039820961498,
                 "ttm_profit_growth": 0.04
             }
         },
@@ -577,8 +577,8 @@
     {
         "symbol": "DMART",
         "eps": {
-            "quarterly_latest": 11.88,
-            "quarterly_quarter": "Jun 2025",
+            "quarterly_latest": 10.53,
+            "quarterly_quarter": "Sep 2025",
             "annual_prev": 41.61,
             "annual_year": "Mar 2025"
         },
@@ -662,7 +662,7 @@
             "components": {
                 "cagr_3y": 0.30453260566632134,
                 "cagr_5y": 0.22625246419338518,
-                "trend_lr": 0.1369780736705135,
+                "trend_lr": 0.13697807367051373,
                 "ttm_profit_growth": 0.19
             }
         },
@@ -687,7 +687,7 @@
             "components": {
                 "cagr_3y": 0.04680558945768043,
                 "cagr_5y": 0.12081061610735944,
-                "trend_lr": 0.12291250973926071,
+                "trend_lr": 0.12291250973926049,
                 "ttm_profit_growth": 0.09
             }
         },
@@ -737,7 +737,7 @@
             "components": {
                 "cagr_3y": 0.3441494487567456,
                 "cagr_5y": 0.13515149827322315,
-                "trend_lr": 0.018214121387099214,
+                "trend_lr": 0.01821412138709899,
                 "ttm_profit_growth": -0.37
             }
         },
@@ -812,7 +812,7 @@
             "components": {
                 "cagr_3y": 0.4767218505870692,
                 "cagr_5y": null,
-                "trend_lr": 0.5079402060586211,
+                "trend_lr": 0.5079402060586216,
                 "ttm_profit_growth": -0.14
             }
         },
@@ -887,7 +887,7 @@
             "components": {
                 "cagr_3y": 0.07171591900773167,
                 "cagr_5y": 0.07807451912672958,
-                "trend_lr": 0.08426562301615736,
+                "trend_lr": 0.08426562301615692,
                 "ttm_profit_growth": -0.05
             }
         },
@@ -987,7 +987,7 @@
             "components": {
                 "cagr_3y": -0.24073727980950255,
                 "cagr_5y": -0.21290227858168576,
-                "trend_lr": 0.021241257137115,
+                "trend_lr": 0.021241257137114777,
                 "ttm_profit_growth": 1.8
             }
         },
@@ -1037,7 +1037,7 @@
             "components": {
                 "cagr_3y": 1.444129838738748,
                 "cagr_5y": 0.7164898764130179,
-                "trend_lr": 0.37733844878953104,
+                "trend_lr": 0.3773384487895308,
                 "ttm_profit_growth": 0.25
             }
         },
@@ -1062,7 +1062,7 @@
             "components": {
                 "cagr_3y": 0.38057746416762983,
                 "cagr_5y": 0.8265926932960528,
-                "trend_lr": 0.9980492971463242,
+                "trend_lr": 0.9980492971463246,
                 "ttm_profit_growth": -0.22
             }
         },
@@ -1087,7 +1087,7 @@
             "components": {
                 "cagr_3y": -0.21119365320548278,
                 "cagr_5y": -0.03446818642400884,
-                "trend_lr": 0.07146185524026194,
+                "trend_lr": 0.07146185524026216,
                 "ttm_profit_growth": -0.22
             }
         },
@@ -1162,7 +1162,7 @@
             "components": {
                 "cagr_3y": 0.024410260531723793,
                 "cagr_5y": null,
-                "trend_lr": 0.030859934108599996,
+                "trend_lr": 0.030859934108599774,
                 "ttm_profit_growth": 0.27
             }
         },
@@ -1232,7 +1232,7 @@
             "components": {
                 "cagr_3y": 0.41217444378559875,
                 "cagr_5y": 0.2088021726797049,
-                "trend_lr": 0.18288447571129152,
+                "trend_lr": 0.1828844757112913,
                 "ttm_profit_growth": 0.16
             }
         },
@@ -1257,7 +1257,7 @@
             "components": {
                 "cagr_3y": -0.08829711011170904,
                 "cagr_5y": 0.15056548151834814,
-                "trend_lr": 0.02048281848840361,
+                "trend_lr": 0.020482818488404053,
                 "ttm_profit_growth": 1.5
             }
         },
@@ -1352,7 +1352,7 @@
             "components": {
                 "cagr_3y": -0.09547683273493823,
                 "cagr_5y": 0.09741935846375127,
-                "trend_lr": 0.10328138817256294,
+                "trend_lr": 0.10327352695142555,
                 "ttm_profit_growth": 0.38
             }
         },
@@ -1477,7 +1477,7 @@
             "components": {
                 "cagr_3y": 0.1715056943915685,
                 "cagr_5y": 0.1686001083895201,
-                "trend_lr": 0.12344079134902186,
+                "trend_lr": 0.12344079134902142,
                 "ttm_profit_growth": -0.07
             }
         },
@@ -1552,7 +1552,7 @@
             "components": {
                 "cagr_3y": 0.4282914406402587,
                 "cagr_5y": null,
-                "trend_lr": 0.5891303469906415,
+                "trend_lr": 0.5891303469906413,
                 "ttm_profit_growth": 0.38
             }
         },
@@ -1577,7 +1577,7 @@
             "components": {
                 "cagr_3y": 0.12627752868855735,
                 "cagr_5y": 0.09170002173690972,
-                "trend_lr": 0.15356624598283464,
+                "trend_lr": 0.15356624598283442,
                 "ttm_profit_growth": -0.01
             }
         },
@@ -1602,7 +1602,7 @@
             "components": {
                 "cagr_3y": 0.06518270828357897,
                 "cagr_5y": 0.09908069531168495,
-                "trend_lr": 0.0910933243017531,
+                "trend_lr": 0.09109332430175288,
                 "ttm_profit_growth": 0.36
             }
         },
@@ -1652,7 +1652,7 @@
             "components": {
                 "cagr_3y": 0.3042415423906213,
                 "cagr_5y": 0.2469935378177821,
-                "trend_lr": -0.029195527349205164,
+                "trend_lr": -0.029195527349205275,
                 "ttm_profit_growth": 0.54
             }
         },
@@ -1702,7 +1702,7 @@
             "components": {
                 "cagr_3y": null,
                 "cagr_5y": null,
-                "trend_lr": 0.3135623677112349,
+                "trend_lr": 0.31356236771123536,
                 "ttm_profit_growth": 0.26
             }
         },
@@ -1772,7 +1772,7 @@
             "components": {
                 "cagr_3y": 0.34964307552640683,
                 "cagr_5y": 0.13274559866083768,
-                "trend_lr": 0.06573266564366453,
+                "trend_lr": 0.06573266564366431,
                 "ttm_profit_growth": 0.21
             }
         },
@@ -1797,7 +1797,7 @@
             "components": {
                 "cagr_3y": 0.6608343148656046,
                 "cagr_5y": 0.8996541360961465,
-                "trend_lr": -0.04534951305433532,
+                "trend_lr": -0.04534951305433521,
                 "ttm_profit_growth": 0.42
             }
         },
@@ -1822,7 +1822,7 @@
             "components": {
                 "cagr_3y": 0.43486832649161955,
                 "cagr_5y": 0.29046204018921906,
-                "trend_lr": 0.19748624518847802,
+                "trend_lr": 0.1974862451884778,
                 "ttm_profit_growth": 0.4
             }
         },
@@ -1922,7 +1922,7 @@
             "components": {
                 "cagr_3y": 0.7099759466766968,
                 "cagr_5y": 0.7752447673725198,
-                "trend_lr": 0.7473821758027561,
+                "trend_lr": 0.7473821758027559,
                 "ttm_profit_growth": 0.34
             }
         },
@@ -1947,16 +1947,16 @@
             "components": {
                 "cagr_3y": 0.210563783793434,
                 "cagr_5y": 1.071809998329066,
-                "trend_lr": 0.9999001398599523,
+                "trend_lr": 1.0831244566655398,
                 "ttm_profit_growth": 0.14
             }
         },
         "compounded_profit_growth": {
             "10y": null,
-            "5y": 0.64,
+            "5y": 0.81,
             "3y": 0.23,
             "ttm": 0.14,
-            "GrowthRate": 0.64
+            "GrowthRate": 0.81
         }
     },
     {
@@ -1972,7 +1972,7 @@
             "components": {
                 "cagr_3y": -0.21622705691073796,
                 "cagr_5y": -0.06073589285878189,
-                "trend_lr": 0.08609861510526051,
+                "trend_lr": 0.08609861510526029,
                 "ttm_profit_growth": -0.29
             }
         },
@@ -2022,7 +2022,7 @@
             "components": {
                 "cagr_3y": 0.5809969880453725,
                 "cagr_5y": 0.38689662236971945,
-                "trend_lr": -0.10371680988414289,
+                "trend_lr": -0.10371680988414311,
                 "ttm_profit_growth": -0.06
             }
         },
@@ -2047,7 +2047,7 @@
             "components": {
                 "cagr_3y": 0.11054704664655612,
                 "cagr_5y": 0.25191690075441175,
-                "trend_lr": 0.15906634377515427,
+                "trend_lr": 0.15906634377515405,
                 "ttm_profit_growth": 0.52
             }
         },
@@ -2072,7 +2072,7 @@
             "components": {
                 "cagr_3y": 0.00951070893174033,
                 "cagr_5y": 0.06326103694772534,
-                "trend_lr": 0.13795995290634022,
+                "trend_lr": 0.13795995290634,
                 "ttm_profit_growth": -0.14
             }
         },
@@ -2197,7 +2197,7 @@
             "components": {
                 "cagr_3y": 0.28910438056045407,
                 "cagr_5y": 0.231713523498978,
-                "trend_lr": 0.10219855937839939,
+                "trend_lr": 0.10219855937839961,
                 "ttm_profit_growth": 0.16
             }
         },
@@ -2292,7 +2292,7 @@
             "components": {
                 "cagr_3y": 0.2359425461380671,
                 "cagr_5y": 0.0374616544373052,
-                "trend_lr": 0.03027436753207824,
+                "trend_lr": 0.03027436753207846,
                 "ttm_profit_growth": 0.23
             }
         },
@@ -2342,7 +2342,7 @@
             "components": {
                 "cagr_3y": 0.09725580283993152,
                 "cagr_5y": 0.21900154275395223,
-                "trend_lr": 0.09765001738574264,
+                "trend_lr": 0.09765001738574242,
                 "ttm_profit_growth": -0.01
             }
         },
@@ -2392,16 +2392,16 @@
             "components": {
                 "cagr_3y": -0.21225457902883205,
                 "cagr_5y": 0.05716129519591595,
-                "trend_lr": 0.06695147033389337,
+                "trend_lr": 0.06695147033389315,
                 "ttm_profit_growth": -0.32
             }
         },
         "compounded_profit_growth": {
             "10y": 0.31,
-            "5y": 1.18,
+            "5y": 1.17,
             "3y": -0.16,
             "ttm": -0.32,
-            "GrowthRate": 0.745
+            "GrowthRate": 0.74
         }
     },
     {
@@ -2587,7 +2587,7 @@
             "components": {
                 "cagr_3y": 0.45299144095683874,
                 "cagr_5y": 0.2317625004489372,
-                "trend_lr": -0.04485779766786169,
+                "trend_lr": -0.044857797667861354,
                 "ttm_profit_growth": 0.33
             }
         },
@@ -2662,7 +2662,7 @@
             "components": {
                 "cagr_3y": 0.09860687746116237,
                 "cagr_5y": 0.0970634817946825,
-                "trend_lr": 0.10722341327218055,
+                "trend_lr": 0.10722341327218077,
                 "ttm_profit_growth": 0.1
             }
         },
@@ -2719,7 +2719,7 @@
         "compounded_profit_growth": {
             "10y": 0.06,
             "5y": 0.1,
-            "3y": 0.0,
+            "3y": -0.12,
             "ttm": -0.34,
             "GrowthRate": 0.08
         }
@@ -2762,7 +2762,7 @@
             "components": {
                 "cagr_3y": 0.15931676345032408,
                 "cagr_5y": 0.15626460064780257,
-                "trend_lr": 0.08430950647067936,
+                "trend_lr": 0.08430950647067958,
                 "ttm_profit_growth": 0.47
             }
         },
@@ -2877,7 +2877,7 @@
             "components": {
                 "cagr_3y": 0.1580482197763775,
                 "cagr_5y": 0.0199174157915587,
-                "trend_lr": -0.06671245643992363,
+                "trend_lr": -0.06671245643992352,
                 "ttm_profit_growth": 0.45
             }
         },
@@ -2902,7 +2902,7 @@
             "components": {
                 "cagr_3y": null,
                 "cagr_5y": null,
-                "trend_lr": 0.24721912892464726,
+                "trend_lr": 0.24721912892464748,
                 "ttm_profit_growth": 0.39
             }
         },
@@ -2952,7 +2952,7 @@
             "components": {
                 "cagr_3y": 0.3892180523101443,
                 "cagr_5y": 0.6684248716747285,
-                "trend_lr": -0.03768093456855537,
+                "trend_lr": -0.03768093456855548,
                 "ttm_profit_growth": 0.63
             }
         },
@@ -3047,7 +3047,7 @@
             "components": {
                 "cagr_3y": 0.020204323121703505,
                 "cagr_5y": 0.10743406492811247,
-                "trend_lr": 0.08931032461139132,
+                "trend_lr": 0.0893103246113911,
                 "ttm_profit_growth": 0.11
             }
         },
@@ -3122,7 +3122,7 @@
             "components": {
                 "cagr_3y": 1.4825450806124043,
                 "cagr_5y": 0.1023327628681987,
-                "trend_lr": 0.07269745184062337,
+                "trend_lr": 0.0726974518406236,
                 "ttm_profit_growth": 1.27
             }
         },
@@ -3147,7 +3147,7 @@
             "components": {
                 "cagr_3y": -0.05204434004947811,
                 "cagr_5y": 0.008225920005655585,
-                "trend_lr": 0.08076945255765677,
+                "trend_lr": 0.08076945255765655,
                 "ttm_profit_growth": -0.15
             }
         },
@@ -3212,7 +3212,7 @@
             "components": {
                 "cagr_3y": 1.1014881178966611,
                 "cagr_5y": 0.11938075314227237,
-                "trend_lr": 0.2613007844146662,
+                "trend_lr": 0.261300784414666,
                 "ttm_profit_growth": 0.28
             }
         },
@@ -3312,7 +3312,7 @@
             "components": {
                 "cagr_3y": 0.38132233904934454,
                 "cagr_5y": 0.4194028030906627,
-                "trend_lr": 0.3503930977336498,
+                "trend_lr": 0.35039309773365,
                 "ttm_profit_growth": 0.16
             }
         },
@@ -3487,7 +3487,7 @@
             "components": {
                 "cagr_3y": 0.44933690559909634,
                 "cagr_5y": 0.6878898960145281,
-                "trend_lr": 0.7085120560749039,
+                "trend_lr": 0.7085120560749041,
                 "ttm_profit_growth": 0.34
             }
         },
@@ -3582,7 +3582,7 @@
             "components": {
                 "cagr_3y": 0.4604017600718133,
                 "cagr_5y": 0.2192722285181241,
-                "trend_lr": -0.07762124075324817,
+                "trend_lr": -0.07762124075324806,
                 "ttm_profit_growth": 0.2
             }
         },
@@ -3607,7 +3607,7 @@
             "components": {
                 "cagr_3y": 0.17995813862247645,
                 "cagr_5y": null,
-                "trend_lr": -0.504418418551153,
+                "trend_lr": -0.5044184185511531,
                 "ttm_profit_growth": 1.07
             }
         },
@@ -3622,14 +3622,19 @@
     {
         "symbol": "HDBFS",
         "eps": {
-            "quarterly_latest": null,
-            "quarterly_quarter": null,
-            "annual_prev": 0,
+            "quarterly_latest": 6.67,
+            "quarterly_quarter": "Mar 2025",
+            "annual_prev": 27.34,
             "annual_year": "Mar 2025"
         },
         "growth": {
-            "estimate": null,
-            "components": null
+            "estimate": 0.13024084942272288,
+            "components": {
+                "cagr_3y": 0.230337189191812,
+                "cagr_5y": null,
+                "trend_lr": 0.2723600454430275,
+                "ttm_profit_growth": -0.12
+            }
         },
         "compounded_profit_growth": {
             "10y": null,
@@ -3677,7 +3682,7 @@
             "components": {
                 "cagr_3y": 0.09582980109476336,
                 "cagr_5y": 0.13952274725942648,
-                "trend_lr": 0.05099519936364816,
+                "trend_lr": 0.050995199363647936,
                 "ttm_profit_growth": 0.06
             }
         },
@@ -3752,7 +3757,7 @@
             "components": {
                 "cagr_3y": -0.49013780167178944,
                 "cagr_5y": -0.2558170756043685,
-                "trend_lr": -0.26697722904032817,
+                "trend_lr": -0.26697722904032806,
                 "ttm_profit_growth": 0.41
             }
         },
@@ -3827,7 +3832,7 @@
             "components": {
                 "cagr_3y": -0.5072703115064328,
                 "cagr_5y": -0.4684357972163734,
-                "trend_lr": -0.2377707466417236,
+                "trend_lr": -0.2377707466417237,
                 "ttm_profit_growth": -0.62
             }
         },
@@ -3877,7 +3882,7 @@
             "components": {
                 "cagr_3y": null,
                 "cagr_5y": null,
-                "trend_lr": 0.03339784744845975,
+                "trend_lr": 0.03339784744845997,
                 "ttm_profit_growth": 0.11
             }
         },
@@ -4027,7 +4032,7 @@
             "components": {
                 "cagr_3y": 0.09589390458462166,
                 "cagr_5y": 0.04143713192794318,
-                "trend_lr": 0.07654020380583915,
+                "trend_lr": 0.07654020380583892,
                 "ttm_profit_growth": -0.05
             }
         },
@@ -4077,7 +4082,7 @@
             "components": {
                 "cagr_3y": -0.1892249866816187,
                 "cagr_5y": -0.1245216792469771,
-                "trend_lr": 0.04317277061340663,
+                "trend_lr": 0.04317277061340641,
                 "ttm_profit_growth": -0.89
             }
         },
@@ -4102,7 +4107,7 @@
             "components": {
                 "cagr_3y": -0.04398036136075556,
                 "cagr_5y": 0.16379091110778488,
-                "trend_lr": 0.30946579243954164,
+                "trend_lr": 0.3094657924395414,
                 "ttm_profit_growth": -0.25
             }
         },
@@ -4162,31 +4167,6 @@
             "3y": 0.25,
             "ttm": -0.08,
             "GrowthRate": 0.255
-        }
-    },
-    {
-        "symbol": "IRCTC",
-        "eps": {
-            "quarterly_latest": 4.13,
-            "quarterly_quarter": "Jun 2025",
-            "annual_prev": 16.44,
-            "annual_year": "Mar 2025"
-        },
-        "growth": {
-            "estimate": 0.1,
-            "components": {
-                "cagr_3y": null,
-                "cagr_5y": null,
-                "trend_lr": 0.1436240181930717,
-                "ttm_profit_growth": 0.1
-            }
-        },
-        "compounded_profit_growth": {
-            "10y": null,
-            "5y": null,
-            "3y": null,
-            "ttm": 0.1,
-            "GrowthRate": 0.1
         }
     },
     {
@@ -4252,7 +4232,7 @@
             "components": {
                 "cagr_3y": 0.08902393713213219,
                 "cagr_5y": 0.11996696397227402,
-                "trend_lr": 0.011677220898675955,
+                "trend_lr": 0.011677220898675733,
                 "ttm_profit_growth": -0.29
             }
         },
@@ -4277,7 +4257,7 @@
             "components": {
                 "cagr_3y": 0.04775471609961546,
                 "cagr_5y": null,
-                "trend_lr": 0.08687137786178578,
+                "trend_lr": 0.08687137786178645,
                 "ttm_profit_growth": 0.38
             }
         },
@@ -4327,7 +4307,7 @@
             "components": {
                 "cagr_3y": 0.17005452962760947,
                 "cagr_5y": 0.1887969881627649,
-                "trend_lr": 0.112997943335994,
+                "trend_lr": 0.11299794333599378,
                 "ttm_profit_growth": 0.25
             }
         },
@@ -4502,7 +4482,7 @@
             "components": {
                 "cagr_3y": 0.19226882869831363,
                 "cagr_5y": 0.244872321570482,
-                "trend_lr": -0.275778927126091,
+                "trend_lr": -0.2757789271260911,
                 "ttm_profit_growth": 0.12
             }
         },
@@ -4552,7 +4532,7 @@
             "components": {
                 "cagr_3y": -0.05362011241958564,
                 "cagr_5y": -0.0234465815770315,
-                "trend_lr": 0.030050882437274495,
+                "trend_lr": 0.030050882437274717,
                 "ttm_profit_growth": 0.0
             }
         },
@@ -4602,7 +4582,7 @@
             "components": {
                 "cagr_3y": 0.35069188347664815,
                 "cagr_5y": -0.07078288169070068,
-                "trend_lr": -0.11708735669806214,
+                "trend_lr": -0.11708735669806225,
                 "ttm_profit_growth": 0.43
             }
         },
@@ -4672,7 +4652,7 @@
             "components": {
                 "cagr_3y": null,
                 "cagr_5y": null,
-                "trend_lr": -0.00730739034655592,
+                "trend_lr": -0.007307390346556808,
                 "ttm_profit_growth": -0.21
             }
         },
