@@ -1074,18 +1074,18 @@
         "image": "https://bl-i.thgim.com/public/incoming/wj74tv/article70135750.ece/alternates/LANDSCAPE_1200/CCI_UDHindu_KSL_UPQ3OM8KQ_R1523097076_1_e9b378b1-faba-4d35-98a1-b08676bf52d3.jpg"
       }
     ],
-    "summary": "Benchmark indices, including those affecting HDFCBANK, closed lower amid investor caution ahead of the earnings season and global uncertainties.",
+    "summary": "Benchmark indices, including those affecting HDFCBANK, closed lower amid investor caution ahead of the second-quarter earnings season and global uncertainties.",
     "sentiment": {
       "polarity": "negative",
       "confidence": 0.8,
-      "reason": "The market's decline indicates investor apprehension, which could negatively impact HDFCBANK's stock performance."
+      "reason": "The decline in benchmark indices indicates a cautious market environment, which can negatively impact investor sentiment towards HDFCBANK."
     },
     "evidence": [
       "Benchmark indices closed in the red.",
       "Investor caution is prevalent ahead of earnings season.",
-      "Global uncertainties are affecting market sentiment."
+      "Global uncertainties are affecting market performance."
     ],
-    "last_fetched": "2025-10-14T16:47:15.121841Z"
+    "last_fetched": "2025-10-15T04:56:34.605208Z"
   },
   "symbol::RELIANCE::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "news": [

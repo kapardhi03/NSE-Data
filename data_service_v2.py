@@ -286,87 +286,138 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 "eps","TTM","EPS_TTM","Graham's Value"]
         return pd.DataFrame(columns=cols)
 
+    # Load fundamentals cache to avoid unnecessary API calls
+    from fundamentals_cache import load_fundamentals_cache
+    fundamentals_cache = load_fundamentals_cache() if not force_refresh else {}
+
     screener_results = fetch_screener_data(syms)
 
     def _work(sym: str) -> Dict[str, Any]:
         client = _client()
+
+        # Check if we can use cached fundamentals (not force refresh and data exists)
+        cached_fund = fundamentals_cache.get(sym, {})
+        use_cache = not force_refresh and cached_fund and all(
+            k in cached_fund for k in ["CMP", "MarketCap", "PE", "Sector"]
+        )
+
         try:
             cache = {}
-            try:
-                equity_info = client.equity_info(sym) or {}
-                cache["equity_info"] = equity_info
-            except Exception:
+
+            # Only fetch fresh data if needed
+            if use_cache:
+                # Use cached fundamentals data
                 equity_info = {}
-                cache["equity_info"] = {}
-
-            try:
-                price_info = client.price_info(sym) or {}
-                cache["price_info"] = price_info
-            except Exception:
                 price_info = {}
-                cache["price_info"] = {}
+                cache["equity_info"] = equity_info
+                cache["price_info"] = price_info
+            else:
+                # Throttle requests to avoid NSE rate limiting (critical!)
+                import time
+                time.sleep(0.15)  # 150ms delay between API calls per worker
 
-            mcap = None
-            try:
-               mcap = cache["equity_info"]["MarketCap"]
-            except Exception:
+                try:
+                    equity_info = client.equity_info(sym) or {}
+                    cache["equity_info"] = equity_info
+                except Exception:
+                    equity_info = {}
+                    cache["equity_info"] = {}
+
+                try:
+                    price_info = client.price_info(sym) or {}
+                    cache["price_info"] = price_info
+                except Exception:
+                    price_info = {}
+                    cache["price_info"] = {}
+
+            # Use cached data when available, fall back to API data
+            if use_cache:
+                mcap = cached_fund.get("MarketCap")
+                cmp = safe_float(cached_fund.get("CMP"))
+                pe_val = safe_float(cached_fund.get("PE"))
+                sector = safe_str(cached_fund.get("Sector"))
+                _52wh = safe_float(cached_fund.get("52WH"))
+                _52wl = safe_float(cached_fund.get("52WL"))
+                VWAP = safe_float(cached_fund.get("VWAP"))
+                totalTradedVolume = safe_float(cached_fund.get("TradeVolume"))
+                pChange = safe_float(cached_fund.get("Change%"))
+                _change_in_val = safe_float(cached_fund.get("CValuation%"))
+                prom_per = safe_float(cached_fund.get("Promotor Holding %"))
+                public_per = safe_float(cached_fund.get("Public Holding %"))
+                prom_pledge = safe_float(cached_fund.get("Promotor Pledge %"))
+                name = sym  # Use symbol as name fallback
+            else:
                 mcap = None
+                try:
+                   mcap = cache["equity_info"]["MarketCap"]
+                except Exception:
+                    mcap = None
 
-            cmp = safe_float(
-                price_info.get("data", {}).get("priceInfo", {}).get("lastPrice")
-                or price_info.get("lastPrice")
-                or price_info.get("last_traded_price")
-            )
+                cmp = safe_float(
+                    price_info.get("data", {}).get("priceInfo", {}).get("lastPrice")
+                    or price_info.get("lastPrice")
+                    or price_info.get("last_traded_price")
+                )
 
-            pe_val = safe_float(cache["equity_info"]["PE"])
+                pe_val = safe_float(cache["equity_info"]["PE"])
 
-            name = safe_str(
-                price_info.get("info", {}).get("companyName")
-                or price_info.get("metadata", {}).get("companyName")
-                or equity_info.get("metadata", {}).get("companyName")
-                or sym
-            )
+                name = safe_str(
+                    price_info.get("info", {}).get("companyName")
+                    or price_info.get("metadata", {}).get("companyName")
+                    or equity_info.get("metadata", {}).get("companyName")
+                    or sym
+                )
 
-            sector = safe_str(
-                cache["equity_info"]["Sector"]
-            )
+                sector = safe_str(
+                    cache["equity_info"]["Sector"]
+                )
 
-            _52wh = safe_float(
-                price_info.get("priceInfo", {}).get("weekHighLow", {}).get("max")
-                or price_info.get("52WeekHigh")
-            )
-            _52wl = safe_float(
-                price_info.get("priceInfo", {}).get("weekHighLow", {}).get("min")
-                or price_info.get("52WeekLow")
-            )
+                _52wh = safe_float(
+                    price_info.get("priceInfo", {}).get("weekHighLow", {}).get("max")
+                    or price_info.get("52WeekHigh")
+                )
+                _52wl = safe_float(
+                    price_info.get("priceInfo", {}).get("weekHighLow", {}).get("min")
+                    or price_info.get("52WeekLow")
+                )
 
-            VWAP = safe_float(cache["price_info"]["VWAP"])
+                VWAP = safe_float(cache["price_info"]["VWAP"])
 
-            totalTradedVolume = safe_float(
-                equity_info.get("tradeData", {})
-                           .get("marketDeptOrderBook", {})
-                           .get("tradeInfo", {})
-                           .get("totalTradedVolume")
-            )
-            pChange = safe_float(
-                equity_info.get("priceInfo", {}).get("pChange")
-                or price_info.get("pChange")
-                or price_info.get("changePercent")
-            )
-            _change_in_val = (cmp - _52wh)/_52wh * 100
+                totalTradedVolume = safe_float(
+                    equity_info.get("tradeData", {})
+                               .get("marketDeptOrderBook", {})
+                               .get("tradeInfo", {})
+                               .get("totalTradedVolume")
+                )
+                pChange = safe_float(
+                    equity_info.get("priceInfo", {}).get("pChange")
+                    or price_info.get("pChange")
+                    or price_info.get("changePercent")
+                )
+                _change_in_val = (cmp - _52wh)/_52wh * 100 if cmp and _52wh and _52wh != 0 else None
 
-            prom_per = public_per = prom_pledge = None
-            try:
-                prompub = client.get_Promotors_and_Public(sym) or {}
-                prom_per = safe_float(str(prompub.get("Promotor") or prompub.get("Promoter") or "").replace("%", ""))
-                public_per = safe_float(str(prompub.get("Public") or "").replace("%", ""))
-            except Exception:
-                pass
-            try:
-                promps = client.get_Promotors_Pledge(sym)
-                prom_pledge = safe_float(str(promps).replace("%", "")) if promps else None
-            except Exception:
-                pass
+                prom_per = public_per = prom_pledge = None
+
+                # Only fetch promoter/public data if not using cache AND not force_refresh
+                # These are expensive calls, skip them on regular loads
+                if not force_refresh:
+                    # Skip these expensive API calls - use cached values only
+                    pass
+                else:
+                    # Only during force_refresh, fetch these slowly
+                    try:
+                        time.sleep(0.2)  # Extra delay for expensive call
+                        prompub = client.get_Promotors_and_Public(sym) or {}
+                        prom_per = safe_float(str(prompub.get("Promotor") or prompub.get("Promoter") or "").replace("%", ""))
+                        public_per = safe_float(str(prompub.get("Public") or "").replace("%", ""))
+                    except Exception:
+                        pass
+                    try:
+                        time.sleep(0.2)  # Extra delay for expensive call
+                        promps = client.get_Promotors_Pledge(sym)
+                        prom_pledge = safe_float(str(promps).replace("%", "")) if promps else None
+                    except Exception:
+                        pass
 
             screener_data = screener_results.get(_normalize_symbol(sym), {}) or {}
             eps = screener_data.get("EPS", None)
@@ -409,7 +460,15 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
 
 
     rows: List[Dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=max_workers) as ex:
+
+    # Reduce max_workers to avoid overwhelming NSE (critical for avoiding IP blocks!)
+    # Use maximum 3 workers to be safe with NSE rate limits
+    safe_workers = min(3, max_workers) if not force_refresh else 2
+
+    print(f"[INFO] Processing {len(syms)} symbols with {safe_workers} workers...")
+    print(f"[INFO] Using cached data for {sum(1 for s in syms if s in fundamentals_cache)} symbols")
+
+    with ThreadPoolExecutor(max_workers=safe_workers) as ex:
         futs = {ex.submit(_work, s): s for s in syms}
         for fut in as_completed(futs):
             try:
@@ -420,12 +479,22 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
                 rows.append({"Symbol": sym, "Name": sym})
 
     # ----------------- POC enrichment (in-place, no extra fetch) -----------------
-    
+
     # NOTE: Uses cached POCs computed by scripts/poc_service (data/poc_cache.json).
     # It does NOT call any external data source here. It uses the CMP already computed above.
+
+    # CRITICAL FIX: Load POC cache ONCE for all symbols instead of loading per symbol!
+    try:
+        from scripts.poc_service import load_poc_cache
+        poc_cache_all = load_poc_cache()  # Load once, use for all symbols
+    except Exception as e:
+        print(f"[WARN] Could not load POC cache: {e}")
+        poc_cache_all = {}
+
     LOOKBACK_SESSIONS = 3  # change if you want more/less POC columns
     DIFF_THRESHOLD = 0.5   # POC closeness threshold (<=)
     CMP_PROX_THRESHOLD = 0.5  # CMP proximity threshold for CMP-near-POC
+
     # Add POC columns to each row dict
     for row in rows:
         # default values
@@ -439,9 +508,9 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
         if not sym:
             continue
 
-        # read cached pocs (fast JSON read; must be produced by nightly scripts/poc_service)
+        # USE pre-loaded cache instead of calling get_cached_poc() which reloads everything!
         try:
-            cache_entry = get_cached_poc(sym)
+            cache_entry = poc_cache_all.get(sym.upper())
         except Exception:
             cache_entry = None
 
@@ -520,8 +589,13 @@ def fetch_rows(symbols: List[str], mcap_cache: Optional[Dict[str, float]] = None
             # fail safe: leave defaults
             pass
 
-    # persist fundamentals cache as before
-    save_fundamentals_cache({row["Symbol"]: row for row in rows if "Symbol" in row})
+    # Skip expensive synchronous cache save - let background updater handle it
+    # Only save on force_refresh to update cache with fresh data
+    if force_refresh:
+        try:
+            save_fundamentals_cache({row["Symbol"]: row for row in rows if "Symbol" in row})
+        except Exception as e:
+            print(f"[WARN] Failed to save fundamentals cache: {e}")
 
     # return enriched DataFrame (same schema plus extra POC columns)
     return pd.DataFrame(rows)
