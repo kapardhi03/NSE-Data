@@ -55,7 +55,6 @@ def render_charts_mode(cached_load_symbol_sets, render_quarterly_ui, compute_qua
         compute_quarterly_returns: Function to compute quarterly returns
     """
 
-    st.set_page_config(page_title="Charts", layout="wide", initial_sidebar_state="auto")
 
     # minimal CSS to keep things tidy but compact
     st.markdown("""

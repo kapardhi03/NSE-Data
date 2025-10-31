@@ -74,7 +74,6 @@ def render_analytics_mode(cached_load_symbol_sets, load_fundamentals_cache, comp
         compute_quarterly_returns: Function to compute quarterly returns
     """
 
-    st.set_page_config(page_title="Stock Analytics", layout="wide")
 
     # ---------- Minimal CSS for compactness ----------
     st.markdown("""
