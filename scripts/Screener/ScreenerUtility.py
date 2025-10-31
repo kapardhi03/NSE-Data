@@ -413,7 +413,8 @@ class ScreenerUtils:
 
         return list(dict.fromkeys(large)), list(dict.fromkeys(cand))
 
-# src = ScreenerUtils()
+src = ScreenerUtils()
+print(src.get_latest_quarter_eps("INFY"))
 # l, c = src.load_symbol_sets()
 # src.export_lstocks_to_json(l, batch_size=10, pause_sec=15)
 # src.export_cstocks_to_json(c, batch_size=10, pause_sec=15)

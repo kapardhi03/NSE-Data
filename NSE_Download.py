@@ -183,3 +183,14 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # # pprint(response)
 # pprint(response["RIOIRIP"])
 # pprint(response["RIOISIP"])
+
+
+#---------------------------- Block Deals  --------------------------#
+# data = nse.get_block_deals()
+# pprint(data)
+
+# data = nse.get_bulk_deals()
+# pprint(data)
+
+data = nse.get_short_selling()
+pprint(data)

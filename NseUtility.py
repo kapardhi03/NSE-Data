@@ -958,3 +958,77 @@ class NseUtils:
         except Exception as e:
             logger.warning("Error fetching ETF list: %s", e)
             return None
+        
+    def get_bulk_deals(self):
+        try:
+            # Calculate date range: past one month
+            to_date = datetime.today()
+            from_date = to_date - timedelta(days=30)
+
+            # Format dates as DD-MM-YYYY for NSE API
+            from_date_str = from_date.strftime("%d-%m-%Y")
+            to_date_str = to_date.strftime("%d-%m-%Y")
+            ref_path = "/report-detail/display-bulk-and-block-deals"
+            url = f"{self.base_url}/api/historicalOR/bulk-block-short-deals?optionType=bulk_deals&from={from_date_str}&to={to_date_str}"
+
+            # Fetch JSON data (assuming your _get_json handles cookies & headers)
+            data = self._get_json(url, ref_path=ref_path)
+
+            # Convert to DataFrame safely
+            df = pd.DataFrame(data.get('data', [])) if isinstance(data, dict) else pd.DataFrame(data)
+
+            return df if not df.empty else None
+
+        except Exception as e:
+            logger.warning("Error fetching block deals: %s", e)
+            return None
+
+    def get_block_deals(self):
+        try:
+            # Calculate date range: past one month
+            to_date = datetime.today()
+            from_date = to_date - timedelta(days=30)
+
+            # Format dates as DD-MM-YYYY for NSE API
+            from_date_str = from_date.strftime("%d-%m-%Y")
+            to_date_str = to_date.strftime("%d-%m-%Y")
+            ref_path = "/report-detail/display-bulk-and-block-deals"
+            url = f"{self.base_url}/api/historicalOR/bulk-block-short-deals?optionType=block_deals&from={from_date_str}&to={to_date_str}"
+
+            # Fetch JSON data (assuming your _get_json handles cookies & headers)
+            data = self._get_json(url, ref_path=ref_path)
+
+            # Convert to DataFrame safely
+            df = pd.DataFrame(data.get('data', [])) if isinstance(data, dict) else pd.DataFrame(data)
+
+            return df if not df.empty else None
+
+        except Exception as e:
+            logger.warning("Error fetching block deals: %s", e)
+            return None
+        
+    def get_short_selling(self):
+        try:
+            # Calculate date range: past one month
+            to_date = datetime.today()
+            from_date = to_date - timedelta(days=30)
+
+            # Format dates as DD-MM-YYYY for NSE API
+            from_date_str = from_date.strftime("%d-%m-%Y")
+            to_date_str = to_date.strftime("%d-%m-%Y")
+            ref_path = "/report-detail/display-bulk-and-block-deals"
+            url = f"{self.base_url}/api/historicalOR/bulk-block-short-deals?optionType=short_selling&from={from_date_str}&to={to_date_str}"
+
+            # Fetch JSON data (assuming your _get_json handles cookies & headers)
+            data = self._get_json(url, ref_path=ref_path)
+
+            # Convert to DataFrame safely
+            df = pd.DataFrame(data.get('data', [])) if isinstance(data, dict) else pd.DataFrame(data)
+
+            return df if not df.empty else None
+
+        except Exception as e:
+            logger.warning("Error fetching block deals: %s", e)
+            return None
+        
+

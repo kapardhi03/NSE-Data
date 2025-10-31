@@ -18,6 +18,9 @@ from typing import Optional
 import requests
 import plotly.graph_objects as go
 
+# Import news tab renderer
+from frontend.tabs import render_news_tab
+
 # Logger
 logger = logging.getLogger(__name__)
 
@@ -849,33 +852,7 @@ def render_data_mode(
 
     # ============== TAB 6: News ====================
     with tabs[5]:
-        # COMMENTED OUT NEWS SECTION (lines ~1052-1401)
-        # import requests
-        # import datetime
-        # from datetime import datetime
-        # import plotly.graph_objects as go
-        # import pandas as pd
-
-        # st.markdown("### 📰 News")
-        # ALLOWED_SECTORS = [
-        #     "Top Indian Market News",
-        #     "Financial Services", "Banking", "Automobile", "Fast Moving Consumer Goods", "Pharma",
-        #     "Information Technology", "Oil Gas and Consumable Fuels", "Power", "Energy"
-        # ]
-
-        # col_s1, col_s2, col_s3 = st.columns([3,1,2])
-        # with col_s1:
-        #     chosen_sector = st.selectbox("Choose sector", ALLOWED_SECTORS, index=0)
-        # with col_s2:
-        #     fetch_sector_news_btn = st.button("🔎 Fetch Sector News")
-        # with col_s3:
-        #     # runtime params for provider
-        #     # Default is empty (no filter). Only valid codes will be passed to backend.
-        #     country_choice = st.selectbox("Country", ["", "IN", "US", "GB"], index=0, format_func=lambda x: ("No country filter" if x == "" else x))
-        #     time_choice = st.selectbox("Time window", ["anytime", "day", "hour"], index=0)
-        #     lang_choice = st.selectbox("Language", ["en", "hi", "es"], index=0)
-
-        # [... rest of commented news section code from lines ~1052-1397 ...]
+        render_news_tab()
 
         # Footer
         st.markdown("---")
