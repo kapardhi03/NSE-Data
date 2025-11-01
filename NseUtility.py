@@ -959,11 +959,11 @@ class NseUtils:
             logger.warning("Error fetching ETF list: %s", e)
             return None
         
-    def get_bulk_deals(self):
+    def get_bulk_deals(self, days_back=30):
         try:
-            # Calculate date range: past one month
+            # Calculate date range based on days_back parameter
             to_date = datetime.today()
-            from_date = to_date - timedelta(days=30)
+            from_date = to_date - timedelta(days=days_back)
 
             # Format dates as DD-MM-YYYY for NSE API
             from_date_str = from_date.strftime("%d-%m-%Y")
@@ -980,14 +980,14 @@ class NseUtils:
             return df if not df.empty else None
 
         except Exception as e:
-            logger.warning("Error fetching block deals: %s", e)
+            logger.warning("Error fetching bulk deals: %s", e)
             return None
 
-    def get_block_deals(self):
+    def get_block_deals(self, days_back=30):
         try:
-            # Calculate date range: past one month
+            # Calculate date range based on days_back parameter
             to_date = datetime.today()
-            from_date = to_date - timedelta(days=30)
+            from_date = to_date - timedelta(days=days_back)
 
             # Format dates as DD-MM-YYYY for NSE API
             from_date_str = from_date.strftime("%d-%m-%Y")
@@ -1007,11 +1007,11 @@ class NseUtils:
             logger.warning("Error fetching block deals: %s", e)
             return None
         
-    def get_short_selling(self):
+    def get_short_selling(self, days_back=30):
         try:
-            # Calculate date range: past one month
+            # Calculate date range based on days_back parameter
             to_date = datetime.today()
-            from_date = to_date - timedelta(days=30)
+            from_date = to_date - timedelta(days=days_back)
 
             # Format dates as DD-MM-YYYY for NSE API
             from_date_str = from_date.strftime("%d-%m-%Y")
@@ -1028,7 +1028,7 @@ class NseUtils:
             return df if not df.empty else None
 
         except Exception as e:
-            logger.warning("Error fetching block deals: %s", e)
+            logger.warning("Error fetching short selling: %s", e)
             return None
         
 

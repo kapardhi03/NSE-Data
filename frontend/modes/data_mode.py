@@ -61,7 +61,7 @@ def render_data_mode(
     """
 
     # Tabs
-    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "🔄 MAE/MAD", "📰 News"])
+    tabs = st.tabs(["📊 Stocks", "💰 Dividends", "🏛️ AGMs", "📈 Buildup", "🔄 MAE/MAD", "📰 News", "💼 Deals"])
 
     # ============== TAB 1: Stocks ==============
     with tabs[0]:
@@ -853,6 +853,143 @@ def render_data_mode(
     # ============== TAB 6: News ====================
     with tabs[5]:
         render_news_tab()
+
+    # ============== TAB 7: Deals ====================
+    with tabs[6]:
+        st.subheader("💼 NSE Deals Analysis")
+
+        # Date range selector
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            date_range = st.selectbox(
+                "📅 Date Range",
+                ["1D", "1W", "1M", "3M", "6M", "1Y"],
+                index=2,
+                help="Select the time period for deals data"
+            )
+
+        with col2:
+            refresh_deals = st.button("🔄 Refresh Deals Data", type="primary")
+
+        with col3:
+            clear_cache = st.button("🗑️ Clear Cache", help="Clear NSE client cache to reload updated methods")
+
+        # Convert date range to days
+        range_mapping = {
+            "1D": 1,
+            "1W": 7,
+            "1M": 30,
+            "3M": 90,
+            "6M": 180,
+            "1Y": 365
+        }
+        days_back = range_mapping[date_range]
+
+        # Clear cache and get fresh NSE client if refresh or clear cache is clicked
+        if refresh_deals or clear_cache:
+            get_nse_client.clear()
+            if clear_cache:
+                st.success("✅ Cache cleared! NSE client will be reloaded with updated methods.")
+
+        # Get NSE client
+        client = get_nse_client()
+
+        if client:
+            # Create three columns for the three deal types
+            col_bulk, col_block, col_short = st.columns(3)
+
+            # Bulk Deals
+            with col_bulk:
+                st.markdown("### 📦 Bulk Deals")
+                try:
+                    if refresh_deals or f"bulk_deals_{date_range}" not in st.session_state:
+                        with st.spinner("Fetching bulk deals..."):
+                            bulk_deals = client.get_bulk_deals(days_back=days_back)
+                            st.session_state[f"bulk_deals_{date_range}"] = bulk_deals
+                    else:
+                        bulk_deals = st.session_state[f"bulk_deals_{date_range}"]
+
+                    if bulk_deals is not None and not bulk_deals.empty:
+                        st.metric("Total Records", len(bulk_deals))
+                        st.dataframe(bulk_deals, use_container_width=True, hide_index=True, height=300)
+
+                        # Download button
+                        csv_bytes = bulk_deals.to_csv(index=False).encode("utf-8")
+                        st.download_button(
+                            "📥 Download Bulk Deals CSV",
+                            data=csv_bytes,
+                            file_name=f"bulk_deals_{date_range}_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+                            mime="text/csv"
+                        )
+                    else:
+                        st.info(f"No bulk deals found for {date_range} period")
+
+                except Exception as e:
+                    st.error(f"Error fetching bulk deals: {str(e)}")
+
+            # Block Deals
+            with col_block:
+                st.markdown("### 🧱 Block Deals")
+                try:
+                    if refresh_deals or f"block_deals_{date_range}" not in st.session_state:
+                        with st.spinner("Fetching block deals..."):
+                            block_deals = client.get_block_deals(days_back=days_back)
+                            st.session_state[f"block_deals_{date_range}"] = block_deals
+                    else:
+                        block_deals = st.session_state[f"block_deals_{date_range}"]
+
+                    if block_deals is not None and not block_deals.empty:
+                        st.metric("Total Records", len(block_deals))
+                        st.dataframe(block_deals, use_container_width=True, hide_index=True, height=300)
+
+                        # Download button
+                        csv_bytes = block_deals.to_csv(index=False).encode("utf-8")
+                        st.download_button(
+                            "📥 Download Block Deals CSV",
+                            data=csv_bytes,
+                            file_name=f"block_deals_{date_range}_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+                            mime="text/csv"
+                        )
+                    else:
+                        st.info(f"No block deals found for {date_range} period")
+
+                except Exception as e:
+                    st.error(f"Error fetching block deals: {str(e)}")
+
+            # Short Selling
+            with col_short:
+                st.markdown("### 📉 Short Selling")
+                try:
+                    if refresh_deals or f"short_selling_{date_range}" not in st.session_state:
+                        with st.spinner("Fetching short selling data..."):
+                            short_selling = client.get_short_selling(days_back=days_back)
+                            st.session_state[f"short_selling_{date_range}"] = short_selling
+                    else:
+                        short_selling = st.session_state[f"short_selling_{date_range}"]
+
+                    if short_selling is not None and not short_selling.empty:
+                        st.metric("Total Records", len(short_selling))
+                        st.dataframe(short_selling, use_container_width=True, hide_index=True, height=300)
+
+                        # Download button
+                        csv_bytes = short_selling.to_csv(index=False).encode("utf-8")
+                        st.download_button(
+                            "📥 Download Short Selling CSV",
+                            data=csv_bytes,
+                            file_name=f"short_selling_{date_range}_{datetime.now(IST).strftime('%Y%m%d_%H%M%S')}.csv",
+                            mime="text/csv"
+                        )
+                    else:
+                        st.info(f"No short selling data found for {date_range} period")
+
+                except Exception as e:
+                    st.error(f"Error fetching short selling data: {str(e)}")
+        else:
+            st.error("Unable to initialize NSE client")
+
+        # Info section
+        st.markdown("---")
+        st.info("💡 **About Deals**: Bulk deals are large transactions (>0.5% of equity), Block deals are off-market transactions, and Short selling shows bearish positions.")
 
         # Footer
         st.markdown("---")

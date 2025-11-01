@@ -192,5 +192,5 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 # data = nse.get_bulk_deals()
 # pprint(data)
 
-data = nse.get_short_selling()
-pprint(data)
+# data = nse.get_short_selling()
+# pprint(data)

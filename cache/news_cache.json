@@ -878,14 +878,14 @@
     "sentiment": {
       "polarity": "positive",
       "confidence": 0.85,
-      "reason": "The news highlights positive market trends and investor confidence, particularly with trade developments and capital investments."
+      "reason": "The news highlights positive developments in the Indian market, including trade optimism and foreign investment."
     },
     "evidence": [
       "Indian equities rebounded due to optimism about a potential India-US trade deal.",
       "Citibank plans to significantly increase its capital deployment in India.",
       "Sensex climbed 411 points, indicating strong market performance."
     ],
-    "last_fetched": "2025-10-31T08:14:19.543422Z"
+    "last_fetched": "2025-10-31T09:13:15.929258Z"
   },
   "sector::Financial Services::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "sector": "Financial Services",
@@ -1074,18 +1074,18 @@
         "image": "https://bl-i.thgim.com/public/incoming/wj74tv/article70135750.ece/alternates/LANDSCAPE_1200/CCI_UDHindu_KSL_UPQ3OM8KQ_R1523097076_1_e9b378b1-faba-4d35-98a1-b08676bf52d3.jpg"
       }
     ],
-    "summary": "Benchmark indices, including those affecting HDFCBANK, closed lower amid investor caution before the earnings season and global uncertainties.",
+    "summary": "Benchmark indices, including those affecting HDFCBANK, closed lower amid investor caution ahead of the earnings season and global uncertainties.",
     "sentiment": {
       "polarity": "negative",
       "confidence": 0.85,
-      "reason": "The market's decline indicates investor apprehension, which could negatively impact HDFCBANK's stock performance."
+      "reason": "The market's decline and investor caution suggest a negative outlook for stocks, including HDFCBANK."
     },
     "evidence": [
       "Benchmark indices closed in the red.",
       "Investor caution is prevalent ahead of earnings season.",
-      "Global uncertainties are affecting market sentiment."
+      "Global uncertainties are impacting market sentiment."
     ],
-    "last_fetched": "2025-10-27T08:52:24.365783Z"
+    "last_fetched": "2025-10-31T08:15:28.365423Z"
   },
   "symbol::RELIANCE::None::anytime::en::www.bloomberg.com,moneycontrol.com,www.investing.com,www.livemint.com,www.reuters.com::10": {
     "news": [
