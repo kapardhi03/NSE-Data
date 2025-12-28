@@ -40,7 +40,7 @@ pre_market_list = ['NIFTY 50', 'Nifty Bank', 'Emerge', 'Securities in F&O', 'Oth
 
 #------------------------  Full List of FNO Symbols --------------------#
 # print(nse.get_fno_full_list())
-# print(nse.get_fno_full_list(list_only=True))
+print(nse.get_fno_full_list(list_only=True))
 # print(f"Most Active Underlying{nse.most_active_underlying()}")
 #---------------------------  Pre Market Data  -------------------------#
 # pprint(nse.pre_market_info('All'))

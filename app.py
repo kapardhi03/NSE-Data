@@ -38,6 +38,7 @@ from frontend.utils.cache_loaders import (
 from frontend.modes.data_mode import render_data_mode
 from frontend.modes.analytics_mode import render_analytics_mode
 from frontend.modes.charts_mode import render_charts_mode
+from frontend.modes.segregated_sectors_mode import render_segregated_sectors_mode
 
 # Import quarterly analysis functions
 from scripts.quaterly_analysis import render_quarterly_ui, compute_quarterly_returns
@@ -75,7 +76,7 @@ if "severity_snapshot" not in st.session_state:
 # ============================================
 # SIDEBAR: MODE SELECTOR
 # ============================================
-mode = st.sidebar.radio("Home", ["Data", "Charts", "Analytics"], index=0)
+mode = st.sidebar.radio("Home", ["Data", "Charts", "Analytics", "Segregated Sectors"], index=0)
 
 # ============================================
 # RENDER SELECTED MODE
@@ -105,3 +106,6 @@ elif mode == "Charts":
         render_quarterly_ui=render_quarterly_ui,
         compute_quarterly_returns=compute_quarterly_returns,
     )
+
+elif mode == "Segregated Sectors":
+    render_segregated_sectors_mode()
