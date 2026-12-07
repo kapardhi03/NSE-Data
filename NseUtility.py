@@ -1031,4 +1031,3 @@ class NseUtils:
             logger.warning("Error fetching short selling: %s", e)
             return None
         
-
